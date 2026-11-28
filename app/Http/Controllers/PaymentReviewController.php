@@ -27,7 +27,9 @@ class PaymentReviewController extends Controller
 
     private function fail(string $message): never
     {
-        throw ValidationException::withMessages(['review' => $message]);
+        throw ValidationException::withMessages([
+            'review' => $message
+        ]);
     }
 
     private function oldReceipt(Request $request, Booking $booking): ?string
@@ -45,19 +47,30 @@ class PaymentReviewController extends Controller
 
         if (
             !is_string($relative)
-            || !preg_match('~\Apayment_receipts/[A-Za-z0-9._-]+\z~', $relative)
+            || !preg_match(
+                '~\Apayment_receipts/[A-Za-z0-9._-]+\z~',
+                $relative
+            )
         ) {
             return null;
         }
 
-        $path = realpath(Storage::disk('public')->path($relative));
-        $base = realpath(Storage::disk('public')->path('payment_receipts'));
+        $path = realpath(
+            Storage::disk('public')->path($relative)
+        );
+
+        $base = realpath(
+            Storage::disk('public')->path('payment_receipts')
+        );
 
         if (
             !$path
             || !$base
             || !is_file($path)
-            || !str_starts_with($path, $base . DIRECTORY_SEPARATOR)
+            || !str_starts_with(
+                $path,
+                $base . DIRECTORY_SEPARATOR
+            )
         ) {
             return null;
         }
@@ -65,15 +78,110 @@ class PaymentReviewController extends Controller
         $info = @getimagesize($path);
 
         return $info
-            && in_array($info['mime'], ['image/jpeg', 'image/png'], true)
+            && in_array(
+                $info['mime'],
+                ['image/jpeg', 'image/png'],
+                true
+            )
             && filesize($path) <= 5 * 1024 * 1024
                 ? $path
                 : null;
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | ĐỌC ẢNH HÓA ĐƠN ĐỐI SOÁT
+    |--------------------------------------------------------------------------
+    | Chỉ đọc ảnh trong thư mục private.
+    | Không thay đổi ảnh gốc, SHA-256 hoặc dữ liệu OCR.
+    */
+
+    private function readReviewReceipt($relativePath): ?array
+    {
+        if (
+            !is_string($relativePath)
+            || !preg_match(
+                '~\Apayment-reviews/[a-f0-9-]+\.(?:jpg|png)\z~',
+                $relativePath
+            )
+        ) {
+            return null;
+        }
+
+        $disk = Storage::disk('local');
+
+        if (!$disk->exists($relativePath)) {
+            return null;
+        }
+
+        $base = realpath(
+            $disk->path('payment-reviews')
+        );
+
+        $path = realpath(
+            $disk->path($relativePath)
+        );
+
+        if (
+            !$base
+            || !$path
+            || !is_file($path)
+            || !is_readable($path)
+            || !str_starts_with(
+                $path,
+                $base . DIRECTORY_SEPARATOR
+            )
+        ) {
+            return null;
+        }
+
+        $bytes = @file_get_contents($path);
+
+        if (
+            !is_string($bytes)
+            || $bytes === ''
+        ) {
+            return null;
+        }
+
+        $info = @getimagesizefromstring($bytes);
+
+        if (
+            !$info
+            || !in_array(
+                $info['mime'],
+                ['image/jpeg', 'image/png'],
+                true
+            )
+        ) {
+            return null;
+        }
+
+        $mime = $info['mime'];
+
+        return [
+            'bytes' => $bytes,
+            'mime' => $mime,
+            'extension' => $mime === 'image/png'
+                ? 'png'
+                : 'jpg',
+            'data_uri' => 'data:'
+                . $mime
+                . ';base64,'
+                . base64_encode($bytes),
+        ];
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | KHÁCH HÀNG XEM YÊU CẦU ĐỐI SOÁT
+    |--------------------------------------------------------------------------
+    */
+
     public function customer(Request $request, Booking $booking)
     {
         $this->owner($request, $booking);
+
         $request->session()->keep('receipt_check');
 
         $reviews = DB::table('payment_review_requests')
@@ -82,7 +190,10 @@ class PaymentReviewController extends Controller
             ->orderByDesc('id')
             ->get();
 
-        $hasReceipt = $this->oldReceipt($request, $booking) !== null;
+        $hasReceipt = $this->oldReceipt(
+            $request,
+            $booking
+        ) !== null;
 
         return view(
             'user.payment-reviews.customer',
@@ -90,13 +201,26 @@ class PaymentReviewController extends Controller
         );
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | KHÁCH HÀNG GỬI YÊU CẦU ĐỐI SOÁT
+    |--------------------------------------------------------------------------
+    */
+
     public function store(Request $request, Booking $booking)
     {
         $this->owner($request, $booking);
+
         $request->session()->keep('receipt_check');
 
         $data = $request->validate([
-            'message' => ['required', 'string', 'min:3', 'max:1000'],
+            'message' => [
+                'required',
+                'string',
+                'min:3',
+                'max:1000'
+            ],
+
             'receipt' => [
                 'nullable',
                 'image',
@@ -110,21 +234,29 @@ class PaymentReviewController extends Controller
             : $this->oldReceipt($request, $booking);
 
         if (!$source) {
-            $this->fail('Vui lòng chọn ảnh bill JPG hoặc PNG, tối đa 5MB.');
+            $this->fail(
+                'Vui lòng chọn ảnh bill JPG hoặc PNG, tối đa 5MB.'
+            );
         }
 
         $info = @getimagesize($source);
 
         if (
             !$info
-            || !in_array($info['mime'], ['image/jpeg', 'image/png'], true)
+            || !in_array(
+                $info['mime'],
+                ['image/jpeg', 'image/png'],
+                true
+            )
         ) {
             $this->fail('Ảnh bill không hợp lệ.');
         }
 
         $privatePath = 'payment-reviews/'
             . Str::uuid()
-            . ($info['mime'] === 'image/png' ? '.png' : '.jpg');
+            . ($info['mime'] === 'image/png'
+                ? '.png'
+                : '.jpg');
 
         if (
             !Storage::disk('local')->put(
@@ -132,7 +264,9 @@ class PaymentReviewController extends Controller
                 file_get_contents($source)
             )
         ) {
-            $this->fail('Chưa lưu được ảnh bill. Vui lòng thử lại.');
+            $this->fail(
+                'Chưa lưu được ảnh bill. Vui lòng thử lại.'
+            );
         }
 
         $report = $request->hasFile('receipt')
@@ -153,7 +287,9 @@ class PaymentReviewController extends Controller
                     ->firstOrFail();
 
                 if ($locked->payment_status === 'paid') {
-                    $this->fail('Đơn này đã được thanh toán.');
+                    $this->fail(
+                        'Đơn này đã được thanh toán.'
+                    );
                 }
 
                 if (
@@ -162,42 +298,75 @@ class PaymentReviewController extends Controller
                         ->where('status', 'pending')
                         ->exists()
                 ) {
-                    $this->fail('Đơn này đã có yêu cầu đang chờ xử lý.');
+                    $this->fail(
+                        'Đơn này đã có yêu cầu đang chờ xử lý.'
+                    );
                 }
 
-                $id = DB::table('payment_review_requests')->insertGetId([
-                    'booking_id' => $locked->id,
-                    'user_id' => $request->user()->id,
-                    'booking_code' => $locked->booking_code,
-                    'expected_amount' => $locked->total_amount,
-                    'receipt_path' => $privatePath,
-                    'receipt_sha256' => hash_file('sha256', $source),
-                    'transaction_code' => $report['transaction_code'] ?? null,
-                    'receipt_content' => $report['read_content'] ?? null,
-                    'ocr_text' => $report['ocr_text'] ?? null,
-                    'message' => $data['message'],
-                    'status' => 'pending',
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
+                $id = DB::table('payment_review_requests')
+                    ->insertGetId([
+                        'booking_id' => $locked->id,
 
-                foreach (User::where('role', 'admin')->get() as $admin) {
+                        'user_id' => $request->user()->id,
+
+                        'booking_code' => $locked->booking_code,
+
+                        'expected_amount' => $locked->total_amount,
+
+                        'receipt_path' => $privatePath,
+
+                        'receipt_sha256' => hash_file(
+                            'sha256',
+                            $source
+                        ),
+
+                        'transaction_code' =>
+                            $report['transaction_code'] ?? null,
+
+                        'receipt_content' =>
+                            $report['read_content'] ?? null,
+
+                        'ocr_text' =>
+                            $report['ocr_text'] ?? null,
+
+                        'message' => $data['message'],
+
+                        'status' => 'pending',
+
+                        'created_at' => now(),
+
+                        'updated_at' => now(),
+                    ]);
+
+                foreach (
+                    User::where('role', 'admin')->get()
+                    as $admin
+                ) {
                     Notification::create([
                         'user_id' => $admin->id,
+
                         'sender_id' => $request->user()->id,
-                        'ticket_id' => $locked->tickets()->first()?->id,
-                        'title' => 'Yêu cầu đối soát thanh toán mới',
+
+                        'ticket_id' =>
+                            $locked->tickets()->first()?->id,
+
+                        'title' =>
+                            'Yêu cầu đối soát thanh toán mới',
+
                         'message' => 'Đơn '
                             . $locked->booking_code
                             . ' có yêu cầu đối soát #'
                             . $id
                             . '. Mở mục Xử lý thanh toán để kiểm tra.',
+
                         'status' => 'unread',
                     ]);
                 }
             }, 3);
+
         } catch (\Throwable $e) {
             Storage::disk('local')->delete($privatePath);
+
             throw $e;
         }
 
@@ -209,13 +378,27 @@ class PaymentReviewController extends Controller
             );
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | ADMIN XEM DANH SÁCH YÊU CẦU
+    |--------------------------------------------------------------------------
+    */
+
     public function index(Request $request)
     {
         $this->admin($request);
 
         $data = $request->validate([
-            'status' => ['nullable', 'in:pending,approved,rejected'],
-            'keyword' => ['nullable', 'string', 'max:80'],
+            'status' => [
+                'nullable',
+                'in:pending,approved,rejected'
+            ],
+
+            'keyword' => [
+                'nullable',
+                'string',
+                'max:80'
+            ],
         ]);
 
         $status = $request->query->has('status')
@@ -233,30 +416,56 @@ class PaymentReviewController extends Controller
         }
 
         if ($keyword !== '') {
-            $query->where('r.booking_code', 'like', '%' . $keyword . '%');
+            $query->where(
+                'r.booking_code',
+                'like',
+                '%' . $keyword . '%'
+            );
         }
 
         $reviews = $query->orderByDesc('r.id')
             ->paginate(15)
             ->withQueryString();
 
-        // Danh sách và chi tiết cùng dùng một file Blade.
         $review = null;
         $booking = null;
 
         return view(
             'admin.payment-reviews.index',
-            compact('reviews', 'status', 'keyword', 'review', 'booking')
+            compact(
+                'reviews',
+                'status',
+                'keyword',
+                'review',
+                'booking'
+            )
         );
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | ADMIN XEM CHI TIẾT YÊU CẦU
+    |--------------------------------------------------------------------------
+    | Bổ sung dữ liệu Base64 để hiển thị hóa đơn trực tiếp.
+    */
 
     public function show(Request $request, int $reviewId)
     {
         $this->admin($request);
 
         $review = DB::table('payment_review_requests as r')
-            ->leftJoin('users as u', 'u.id', '=', 'r.user_id')
-            ->leftJoin('users as a', 'a.id', '=', 'r.reviewed_by')
+            ->leftJoin(
+                'users as u',
+                'u.id',
+                '=',
+                'r.user_id'
+            )
+            ->leftJoin(
+                'users as a',
+                'a.id',
+                '=',
+                'r.reviewed_by'
+            )
             ->select(
                 'r.*',
                 'u.name as customer_name',
@@ -273,12 +482,36 @@ class PaymentReviewController extends Controller
             'tickets.flightSeat',
         ])->find($review->booking_id);
 
-        // Dùng chung file giao diện với trang danh sách.
-        return view(
-            'admin.payment-reviews.index',
-            compact('review', 'booking')
+        // Đọc ảnh hóa đơn từ thư mục private.
+        $receipt = $this->readReviewReceipt(
+            $review->receipt_path
         );
+
+        // Dữ liệu ảnh Base64 dùng trực tiếp trong Blade.
+        $receiptDataUri = $receipt['data_uri'] ?? null;
+
+        return response()
+            ->view(
+                'admin.payment-reviews.index',
+                compact(
+                    'review',
+                    'booking',
+                    'receiptDataUri'
+                )
+            )
+            ->header(
+                'Cache-Control',
+                'private, no-store, max-age=0'
+            );
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | HIỂN THỊ ẢNH HÓA ĐƠN
+    |--------------------------------------------------------------------------
+    | Giữ nguyên quyền Admin và chủ hóa đơn.
+    | Hỗ trợ mở ảnh kích thước đầy đủ bằng preview.
+    */
 
     public function image(Request $request, int $reviewId)
     {
@@ -289,51 +522,190 @@ class PaymentReviewController extends Controller
         abort_unless($review, 404);
 
         abort_unless(
-            $request->user()->role === 'admin'
-            || (int) $request->user()->id === (int) $review->user_id,
+            $request->user()
+            && (
+                $request->user()->role === 'admin'
+                || (int) $request->user()->id
+                    === (int) $review->user_id
+            ),
             403
         );
 
-        abort_unless(
-            preg_match(
-                '~\Apayment-reviews/[a-f0-9-]+\.(?:jpg|png)\z~',
-                $review->receipt_path
-            )
-            && Storage::disk('local')->exists($review->receipt_path),
-            404
+        $receipt = $this->readReviewReceipt(
+            $review->receipt_path
         );
 
-        return response()->file(
-            Storage::disk('local')->path($review->receipt_path),
-            [
-                'X-Content-Type-Options' => 'nosniff',
-                'Cache-Control' => 'private, no-store',
-            ]
+        abort_unless(
+            $receipt !== null,
+            404,
+            'Không tìm thấy hoặc không đọc được ảnh hóa đơn.'
         );
+
+        /*
+         * Khi bấm vào ảnh trên trang Admin:
+         * mở một trang HTML chứa ảnh Base64.
+         */
+
+        if ($request->boolean('preview')) {
+            $html = '<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Hóa đơn chuyển khoản - VietJet</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #111111;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+    <img src="' . $receipt['data_uri'] . '"
+         alt="Hóa đơn chuyển khoản">
+</body>
+</html>';
+
+            return response($html, 200, [
+                'Content-Type' =>
+                    'text/html; charset=UTF-8',
+
+                'Cache-Control' =>
+                    'private, no-store, max-age=0',
+
+                'X-Content-Type-Options' =>
+                    'nosniff',
+
+                'Referrer-Policy' =>
+                    'no-referrer',
+
+                'Content-Security-Policy' =>
+                    "default-src 'none'; img-src data:; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+            ]);
+        }
+
+        /*
+         * Giữ khả năng trả ảnh trực tiếp như trước
+         * cho những giao diện đang sử dụng route này.
+         */
+
+        $mime = $receipt['mime'];
+        $bytes = $receipt['bytes'];
+        $extension = $receipt['extension'];
+
+        // Chuẩn hóa ảnh hiển thị nếu PHP có GD.
+        // Không thay đổi file ảnh gốc.
+
+        if (extension_loaded('gd')) {
+            $image = @imagecreatefromstring($bytes);
+
+            if ($image !== false) {
+                ob_start();
+
+                try {
+                    $encoded = $mime === 'image/png'
+                        ? @imagepng($image)
+                        : @imagejpeg($image, null, 95);
+
+                    $normalized = ob_get_clean();
+
+                } catch (\Throwable $e) {
+                    ob_end_clean();
+
+                    imagedestroy($image);
+
+                    throw $e;
+                }
+
+                imagedestroy($image);
+
+                if (
+                    $encoded
+                    && is_string($normalized)
+                    && $normalized !== ''
+                ) {
+                    $bytes = $normalized;
+                }
+            }
+        }
+
+        return response($bytes, 200, [
+            'Content-Type' => $mime,
+
+            'Content-Disposition' =>
+                'inline; filename="receipt-'
+                . $reviewId
+                . '.'
+                . $extension
+                . '"',
+
+            'Cache-Control' =>
+                'private, no-store, max-age=0',
+
+            'X-Content-Type-Options' =>
+                'nosniff',
+        ]);
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | ADMIN DUYỆT HOẶC TỪ CHỐI YÊU CẦU
+    |--------------------------------------------------------------------------
+    | Giữ nguyên nghiệp vụ thanh toán và kích hoạt vé.
+    */
 
     public function decide(Request $request, int $reviewId)
     {
         $this->admin($request);
 
         $data = $request->validate([
-            'decision' => ['required', 'in:approve,reject'],
-            'note' => ['required', 'string', 'min:3', 'max:1000'],
+            'decision' => [
+                'required',
+                'in:approve,reject'
+            ],
+
+            'note' => [
+                'required',
+                'string',
+                'min:3',
+                'max:1000'
+            ],
+
             'transaction_code' => [
                 'nullable',
                 'required_if:decision,approve',
                 'string',
                 'regex:/\A[A-Za-z0-9-]{6,80}\z/',
             ],
+
             'received_amount' => [
                 'nullable',
                 'required_if:decision,approve',
                 'integer',
                 'min:1',
             ],
-            'bank_confirmed' => $request->input('decision') === 'approve'
-                ? ['required', 'accepted']
-                : ['nullable'],
+
+            'bank_confirmed' =>
+                $request->input('decision') === 'approve'
+                    ? ['required', 'accepted']
+                    : ['nullable'],
         ]);
 
         $initial = DB::table('payment_review_requests')
@@ -349,17 +721,25 @@ class PaymentReviewController extends Controller
                 $request,
                 $data
             ) {
-                // Cùng thứ tự khóa với luồng hết hạn: đơn -> vé -> ghế.
-                $booking = Booking::whereKey($initial->booking_id)
+                // Khóa theo thứ tự đơn -> vé -> ghế.
+
+                $booking = Booking::whereKey(
+                    $initial->booking_id
+                )
                     ->lockForUpdate()
                     ->first();
 
-                $review = DB::table('payment_review_requests')
+                $review = DB::table(
+                    'payment_review_requests'
+                )
                     ->where('id', $reviewId)
                     ->lockForUpdate()
                     ->first();
 
-                if (!$review || $review->status !== 'pending') {
+                if (
+                    !$review
+                    || $review->status !== 'pending'
+                ) {
                     $this->fail(
                         'Yêu cầu đã được xử lý. Không thể xử lý lần nữa.'
                     );
@@ -392,6 +772,7 @@ class PaymentReviewController extends Controller
                     if (
                         (int) $data['received_amount']
                             !== (int) $booking->total_amount
+
                         || (int) $review->expected_amount
                             !== (int) $booking->total_amount
                     ) {
@@ -413,7 +794,10 @@ class PaymentReviewController extends Controller
 
                     if (
                         DB::table('payment_review_requests')
-                            ->where('receipt_sha256', $review->receipt_sha256)
+                            ->where(
+                                'receipt_sha256',
+                                $review->receipt_sha256
+                            )
                             ->where('status', 'approved')
                             ->exists()
                     ) {
@@ -422,7 +806,10 @@ class PaymentReviewController extends Controller
                         );
                     }
 
-                    $tickets = Ticket::where('booking_id', $booking->id)
+                    $tickets = Ticket::where(
+                        'booking_id',
+                        $booking->id
+                    )
                         ->orderBy('id')
                         ->lockForUpdate()
                         ->get();
@@ -430,7 +817,8 @@ class PaymentReviewController extends Controller
                     if (
                         $tickets->isEmpty()
                         || $tickets->contains(
-                            fn ($ticket) => $ticket->ticket_status !== 'pending'
+                            fn ($ticket) =>
+                                $ticket->ticket_status !== 'pending'
                         )
                     ) {
                         $this->fail(
@@ -438,16 +826,23 @@ class PaymentReviewController extends Controller
                         );
                     }
 
-                    $seatIds = $tickets->pluck('flight_seat_id')->unique();
+                    $seatIds = $tickets
+                        ->pluck('flight_seat_id')
+                        ->unique();
 
-                    $seats = FlightSeat::whereIn('id', $seatIds)
+                    $seats = FlightSeat::whereIn(
+                        'id',
+                        $seatIds
+                    )
                         ->orderBy('id')
                         ->lockForUpdate()
                         ->get()
                         ->keyBy('id');
 
                     foreach ($tickets as $ticket) {
-                        $seat = $seats->get($ticket->flight_seat_id);
+                        $seat = $seats->get(
+                            $ticket->flight_seat_id
+                        );
 
                         if (
                             !$seat
@@ -461,8 +856,15 @@ class PaymentReviewController extends Controller
                         }
 
                         if (
-                            Ticket::where('flight_seat_id', $seat->id)
-                                ->where('booking_id', '!=', $booking->id)
+                            Ticket::where(
+                                'flight_seat_id',
+                                $seat->id
+                            )
+                                ->where(
+                                    'booking_id',
+                                    '!=',
+                                    $booking->id
+                                )
                                 ->whereIn(
                                     'ticket_status',
                                     ['pending', 'active', 'used']
@@ -483,6 +885,7 @@ class PaymentReviewController extends Controller
                                 $flight->flight_date->format('Y-m-d')
                                     . ' '
                                     . $flight->departure_time,
+
                                 config('app.timezone')
                             )->isPast()
                         ) {
@@ -494,15 +897,30 @@ class PaymentReviewController extends Controller
 
                     Payment::create([
                         'booking_id' => $booking->id,
-                        'payment_code' => 'PAY' . Str::upper(Str::random(10)),
+
+                        'payment_code' =>
+                            'PAY' . Str::upper(Str::random(10)),
+
                         'amount' => $booking->total_amount,
-                        'payment_method' => 'bank_transfer_review',
+
+                        'payment_method' =>
+                            'bank_transfer_review',
+
                         'payment_status' => 'paid',
+
                         'receipt_image' => null,
-                        'receipt_transaction_code' => $transactionCode,
-                        'receipt_content' => $review->receipt_content,
-                        'receipt_amount' => (int) $data['received_amount'],
+
+                        'receipt_transaction_code' =>
+                            $transactionCode,
+
+                        'receipt_content' =>
+                            $review->receipt_content,
+
+                        'receipt_amount' =>
+                            (int) $data['received_amount'],
+
                         'ocr_text' => $review->ocr_text,
+
                         'paid_at' => now(),
                     ]);
 
@@ -512,50 +930,77 @@ class PaymentReviewController extends Controller
                         'expires_at' => null,
                     ]);
 
-                    Ticket::where('booking_id', $booking->id)
-                        ->update(['ticket_status' => 'active']);
+                    Ticket::where(
+                        'booking_id',
+                        $booking->id
+                    )->update([
+                        'ticket_status' => 'active'
+                    ]);
                 }
 
-                $approved = $data['decision'] === 'approve';
+                $approved =
+                    $data['decision'] === 'approve';
 
                 DB::table('payment_review_requests')
                     ->where('id', $reviewId)
                     ->update([
-                        'status' => $approved ? 'approved' : 'rejected',
-                        'reviewed_by' => $request->user()->id,
+                        'status' => $approved
+                            ? 'approved'
+                            : 'rejected',
+
+                        'reviewed_by' =>
+                            $request->user()->id,
+
                         'reviewed_at' => now(),
+
                         'reviewer_note' => $data['note'],
-                        'approved_transaction_code' => $approved
-                            ? $transactionCode
-                            : null,
-                        'approved_receipt_sha256' => $approved
-                            ? $review->receipt_sha256
-                            : null,
-                        'received_amount' => $approved
-                            ? (int) $data['received_amount']
-                            : null,
+
+                        'approved_transaction_code' =>
+                            $approved
+                                ? $transactionCode
+                                : null,
+
+                        'approved_receipt_sha256' =>
+                            $approved
+                                ? $review->receipt_sha256
+                                : null,
+
+                        'received_amount' =>
+                            $approved
+                                ? (int) $data['received_amount']
+                                : null,
+
                         'updated_at' => now(),
                     ]);
 
                 if (
                     $review->user_id
-                    && User::whereKey($review->user_id)->exists()
+                    && User::whereKey(
+                        $review->user_id
+                    )->exists()
                 ) {
                     Notification::create([
                         'user_id' => $review->user_id,
+
                         'sender_id' => $request->user()->id,
-                        'ticket_id' => $booking?->tickets()->first()?->id,
+
+                        'ticket_id' =>
+                            $booking?->tickets()->first()?->id,
+
                         'title' => $approved
                             ? 'Đối soát thanh toán được duyệt'
                             : 'Kết quả đối soát thanh toán',
+
                         'message' => 'Đơn '
                             . $review->booking_code
                             . ': '
                             . $data['note'],
+
                         'status' => 'unread',
                     ]);
                 }
             }, 3);
+
         } catch (\Illuminate\Database\QueryException $e) {
             if (
                 in_array(
@@ -573,7 +1018,10 @@ class PaymentReviewController extends Controller
         }
 
         return redirect()
-            ->route('admin.payment-reviews.show', $reviewId)
+            ->route(
+                'admin.payment-reviews.show',
+                $reviewId
+            )
             ->with(
                 'success',
                 $data['decision'] === 'approve'

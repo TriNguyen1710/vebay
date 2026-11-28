@@ -25,7 +25,9 @@
             --border: #e5e7eb;
         }
 
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             font-family: Arial, Helvetica, sans-serif;
@@ -35,11 +37,21 @@
             overflow-x: hidden;
         }
 
-        a { text-decoration: none; }
-        button, input, select { font-family: inherit; }
-        button { cursor: pointer; }
+        a {
+            text-decoration: none;
+        }
 
-        /* HEADER */
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* ================= HEADER ================= */
 
         .top-bar {
             background: var(--primary-dark);
@@ -57,13 +69,16 @@
             justify-content: space-between;
         }
 
-        .top-left, .top-right {
+        .top-left,
+        .top-right {
             display: flex;
             align-items: center;
             gap: 20px;
         }
 
-        .top-bar a { color: white; }
+        .top-bar a {
+            color: white;
+        }
 
         .notification-link {
             display: inline-flex;
@@ -90,7 +105,7 @@
             top: 0;
             z-index: 1000;
             background: white;
-            box-shadow: 0 3px 15px rgba(0,0,0,.08);
+            box-shadow: 0 3px 15px rgba(0, 0, 0, .08);
         }
 
         .navbar {
@@ -112,7 +127,9 @@
             white-space: nowrap;
         }
 
-        .logo span { color: var(--secondary); }
+        .logo span {
+            color: var(--secondary);
+        }
 
         .nav-menu {
             display: flex;
@@ -133,7 +150,8 @@
             border-bottom-color: var(--secondary);
         }
 
-        .nav-actions, .user-area {
+        .nav-actions,
+        .user-area {
             display: flex;
             align-items: center;
             gap: 10px;
@@ -145,7 +163,8 @@
             font-weight: bold;
         }
 
-        .btn-login, .btn-register {
+        .btn-login,
+        .btn-register {
             padding: 10px 16px;
             border-radius: 7px;
             font-size: 13px;
@@ -171,7 +190,7 @@
             font-weight: bold;
         }
 
-        /* THÔNG BÁO */
+        /* ================= THÔNG BÁO ================= */
 
         .home-notification {
             max-width: 1240px;
@@ -205,7 +224,7 @@
             border-radius: 6px;
         }
 
-        /* BANNER */
+        /* ================= BANNER ================= */
 
         .hero {
             min-height: 560px;
@@ -216,9 +235,9 @@
             background:
                 linear-gradient(
                     90deg,
-                    rgba(0,43,82,.74),
-                    rgba(0,67,125,.32),
-                    rgba(0,59,112,.04)
+                    rgba(0, 43, 82, .74),
+                    rgba(0, 67, 125, .32),
+                    rgba(0, 59, 112, .04)
                 ),
                 url('/images/hinh1.png');
             background-size: cover;
@@ -248,7 +267,7 @@
             font-size: 50px;
             line-height: 1.08;
             margin-bottom: 18px;
-            text-shadow: 0 4px 18px rgba(0,0,0,.18);
+            text-shadow: 0 4px 18px rgba(0, 0, 0, .18);
         }
 
         .hero-description {
@@ -264,7 +283,8 @@
             flex-wrap: wrap;
         }
 
-        .hero-btn-primary, .hero-btn-secondary {
+        .hero-btn-primary,
+        .hero-btn-secondary {
             display: inline-flex;
             justify-content: center;
             align-items: center;
@@ -282,10 +302,10 @@
         .hero-btn-secondary {
             color: white;
             border: 1px solid white;
-            background: rgba(255,255,255,.14);
+            background: rgba(255, 255, 255, .14);
         }
 
-        /* KHUNG TÌM CHUYẾN */
+        /* ================= KHUNG TÌM CHUYẾN ================= */
 
         .booking-wrapper {
             max-width: 1240px;
@@ -307,8 +327,8 @@
             background:
                 linear-gradient(
                     180deg,
-                    rgba(255,255,255,0),
-                    rgba(255,255,255,.12)
+                    rgba(255, 255, 255, 0),
+                    rgba(255, 255, 255, .12)
                 ),
                 url('/images/hinh2.png');
             background-size: cover;
@@ -316,10 +336,10 @@
         }
 
         .booking-box {
-            background: rgba(255,255,255,.98);
-            border: 1px solid rgba(0,59,112,.08);
+            background: rgba(255, 255, 255, .98);
+            border: 1px solid rgba(0, 59, 112, .08);
             border-radius: 16px;
-            box-shadow: 0 18px 48px rgba(0,45,83,.18);
+            box-shadow: 0 18px 48px rgba(0, 45, 83, .18);
         }
 
         .booking-tabs {
@@ -337,8 +357,13 @@
             border-radius: 16px 0 0 0;
         }
 
-        .booking-body { padding: 26px 28px 28px; }
-        .booking-title { margin-bottom: 22px; }
+        .booking-body {
+            padding: 26px 28px 28px;
+        }
+
+        .booking-title {
+            margin-bottom: 22px;
+        }
 
         .booking-title h2 {
             font-size: 23px;
@@ -351,27 +376,55 @@
             color: var(--muted);
         }
 
-        /* ============================================
-           MỘT CHIỀU: TẤT CẢ NẰM TRÊN MỘT HÀNG
-        ============================================ */
+        /*
+        ====================================================
+        FORM MỚI:
+        - ĐIỂM ĐI VÀ ĐIỂM ĐẾN XẾP DỌC
+        - MỘT CHIỀU / KHỨ HỒI KHÔNG ĐỔI BỐ CỤC
+        - NGÀY VỀ LUÔN CÓ VỊ TRÍ
+        ====================================================
+        */
 
         .quick-search {
             display: grid;
             grid-template-columns:
-                minmax(0, 1.5fr)
-                40px
-                minmax(0, 1.5fr)
-                minmax(0, 1fr)
-                minmax(0, 1.08fr)
-                minmax(125px, .98fr)
-                minmax(130px, 1.15fr);
+                minmax(185px, 1.65fr)
+                38px
+                minmax(105px, .92fr)
+                minmax(115px, 1.03fr)
+                minmax(125px, 1.02fr)
+                minmax(125px, 1.02fr)
+                minmax(135px, 1.07fr);
             gap: 10px;
-            align-items: stretch;
+            align-items: center;
         }
 
-        .quick-search > * { min-width: 0; }
+        .quick-search > * {
+            min-width: 0;
+        }
 
-        /* DROPDOWN */
+        .airport-stack {
+            display: grid;
+            grid-template-rows: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .airport-stack .quick-trigger {
+            min-height: 52px;
+            padding: 7px 32px 7px 11px;
+        }
+
+        .airport-stack .quick-label {
+            font-size: 10px;
+            margin-bottom: 2px;
+        }
+
+        .airport-stack .quick-value {
+            font-size: 12px;
+        }
+
+        /* ================= DROPDOWN ================= */
 
         .quick-dropdown {
             position: relative;
@@ -392,10 +445,12 @@
         .quick-trigger:hover,
         .quick-dropdown.active .quick-trigger {
             border-color: #83b5da;
-            box-shadow: 0 0 0 3px rgba(0,59,112,.06);
+            box-shadow: 0 0 0 3px rgba(0, 59, 112, .06);
         }
 
-        .quick-label, .date-label, .passenger-label {
+        .quick-label,
+        .date-label,
+        .passenger-label {
             display: block;
             color: var(--muted);
             font-size: 11px;
@@ -436,7 +491,7 @@
             border: 1px solid #dbe3ea;
             border-radius: 12px;
             background: white;
-            box-shadow: 0 15px 35px rgba(0,0,0,.14);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .14);
             z-index: 2000;
         }
 
@@ -451,7 +506,8 @@
             font-weight: bold;
         }
 
-        .airport-option, .trip-option {
+        .airport-option,
+        .trip-option {
             width: 100%;
             padding: 11px 12px;
             border: 0;
@@ -493,7 +549,7 @@
             font-weight: 600;
         }
 
-        /* NÚT ĐỔI CHIỀU */
+        /* ================= NÚT ĐỔI CHIỀU ================= */
 
         .swap {
             display: flex;
@@ -524,7 +580,7 @@
             height: 20px;
         }
 
-        /* NGÀY BAY */
+        /* ================= NGÀY BAY ================= */
 
         .date-field {
             min-width: 0;
@@ -540,7 +596,7 @@
 
         .date-field:focus-within {
             border-color: #83b5da;
-            box-shadow: 0 0 0 3px rgba(0,59,112,.06);
+            box-shadow: 0 0 0 3px rgba(0, 59, 112, .06);
         }
 
         .date-input {
@@ -554,16 +610,28 @@
             font-weight: bold;
         }
 
-        .return-date-field.hidden {
-            display: none;
+        /*
+        Ngày về luôn có ô riêng.
+        Một chiều: vô hiệu hóa.
+        Khứ hồi: kích hoạt.
+        */
+
+        .return-date-field.is-disabled {
+            background: #f8fafc;
         }
 
-        /* SỐ LƯỢNG KHÁCH */
+        .return-date-field.is-disabled .date-input {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        /* ================= SỐ LƯỢNG KHÁCH ================= */
 
         .passenger-field {
             min-width: 0;
+            height: 70px;
             min-height: 70px;
-            padding: 9px 10px;
+            padding: 10px 12px;
             border: 1px solid #dce5ee;
             border-radius: 10px;
             background: white;
@@ -627,7 +695,7 @@
             white-space: nowrap;
         }
 
-        /* NÚT TÌM CHUYẾN */
+        /* ================= NÚT TÌM ================= */
 
         .search-button {
             width: 100%;
@@ -636,7 +704,11 @@
             padding: 0 8px;
             border: none;
             border-radius: 10px;
-            background: linear-gradient(135deg, #003b70, #006ac1);
+            background: linear-gradient(
+                135deg,
+                #003b70,
+                #006ac1
+            );
             color: white;
             font-size: 13px;
             font-weight: bold;
@@ -645,78 +717,15 @@
         }
 
         .search-button:hover {
-            background: linear-gradient(135deg, #00294f, #00549a);
-            box-shadow: 0 6px 18px rgba(0,59,112,.2);
+            background: linear-gradient(
+                135deg,
+                #00294f,
+                #00549a
+            );
+            box-shadow: 0 6px 18px rgba(0, 59, 112, .2);
         }
 
-        /* ============================================
-           KHỨ HỒI: 2 HÀNG CÂN ĐỐI
-        ============================================ */
-
-        @media (min-width: 1101px) {
-
-            #quickSearchForm .quick-search.round-trip {
-                display: grid;
-                grid-template-columns: repeat(12, minmax(0, 1fr));
-                gap: 12px;
-            }
-
-            /* HÀNG 1 */
-
-            #quickSearchForm .quick-search.round-trip
-            > #departureDropdown {
-                grid-column: 1 / span 4;
-                grid-row: 1;
-            }
-
-            #quickSearchForm .quick-search.round-trip
-            > .swap {
-                grid-column: 5 / span 1;
-                grid-row: 1;
-            }
-
-            #quickSearchForm .quick-search.round-trip
-            > #arrivalDropdown {
-                grid-column: 6 / span 4;
-                grid-row: 1;
-            }
-
-            #quickSearchForm .quick-search.round-trip
-            > #tripDropdown {
-                grid-column: 10 / span 3;
-                grid-row: 1;
-            }
-
-            /* HÀNG 2 */
-
-            #quickSearchForm .quick-search.round-trip
-            > .departure-date-field {
-                grid-column: 1 / span 3;
-                grid-row: 2;
-            }
-
-            #quickSearchForm .quick-search.round-trip
-            > #quickReturnField {
-                grid-column: 4 / span 3;
-                grid-row: 2;
-            }
-
-            #quickSearchForm .quick-search.round-trip
-            > .passenger-field {
-                grid-column: 7 / span 3;
-                grid-row: 2;
-            }
-
-            #quickSearchForm .quick-search.round-trip
-            > .search-button {
-                grid-column: 10 / span 3;
-                grid-row: 2;
-            }
-        }
-
-        /* =====================================
-           CÁC PHẦN TRANG CHỦ
-        ===================================== */
+        /* ================= CÁC PHẦN TRANG CHỦ ================= */
 
         .section {
             padding: 75px 20px;
@@ -758,7 +767,7 @@
             font-size: 14px;
         }
 
-        /* KHÁM PHÁ */
+        /* ================= KHÁM PHÁ ================= */
 
         .destination-section {
             position: relative;
@@ -768,11 +777,11 @@
             background:
                 linear-gradient(
                     180deg,
-                    rgba(255,255,255,0),
-                    rgba(255,255,255,.18) 16%,
-                    rgba(255,255,255,.52) 38%,
-                    rgba(255,255,255,.78) 65%,
-                    rgba(242,249,255,.88) 100%
+                    rgba(255, 255, 255, 0),
+                    rgba(255, 255, 255, .18) 16%,
+                    rgba(255, 255, 255, .52) 38%,
+                    rgba(255, 255, 255, .78) 65%,
+                    rgba(242, 249, 255, .88) 100%
                 ),
                 url('/images/hinh2.png');
             background-size: cover;
@@ -802,7 +811,7 @@
             border-radius: 14px;
             background-size: cover;
             background-position: center;
-            box-shadow: 0 12px 30px rgba(0,45,83,.17);
+            box-shadow: 0 12px 30px rgba(0, 45, 83, .17);
             transition: .25s;
         }
 
@@ -814,7 +823,11 @@
             content: "";
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(0,0,0,.76), transparent);
+            background: linear-gradient(
+                to top,
+                rgba(0, 0, 0, .76),
+                transparent
+            );
         }
 
         .destination-content {
@@ -844,7 +857,7 @@
             min-height: 36px;
             padding: 0 15px;
             color: white;
-            background: rgba(0,35,68,.28);
+            background: rgba(0, 35, 68, .28);
             border: 1px solid white;
             border-radius: 22px;
             font-size: 13px;
@@ -855,6 +868,12 @@
             background: var(--secondary);
             color: #202020;
         }
+
+        /*
+        BA ẢNH ĐIỂM ĐẾN:
+        Đà Nẵng, Hà Nội, TP. Hồ Chí Minh
+        Giữ nguyên liên kết ảnh từ code gốc.
+        */
 
         .danang {
             background-image: url('https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1000&q=80');
@@ -868,7 +887,7 @@
             background-image: url('https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1000&q=80');
         }
 
-        /* TIỆN ÍCH */
+        /* ================= TIỆN ÍCH ================= */
 
         .service-grid {
             display: grid;
@@ -908,184 +927,15 @@
             font-size: 14px;
         }
 
-        /* NHẬN DIỆN KHUÔN MẶT */
-
-        .face-section {
-            max-width: 1240px;
-            margin: auto;
-            display: grid;
-            grid-template-columns: 1.1fr .9fr;
-            border-radius: 22px;
-            overflow: hidden;
-            background: linear-gradient(120deg, #00294f, #005c9f);
-        }
-
-        .face-content {
-            padding: 60px;
-            color: white;
-        }
-
-        .face-badge {
-            display: inline-block;
-            padding: 7px 13px;
-            margin-bottom: 17px;
-            border-radius: 30px;
-            background: var(--secondary);
-            color: #202020;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .face-content h2 {
-            font-size: 34px;
-            margin-bottom: 16px;
-        }
-
-        .face-content p {
-            color: #e0ecf5;
-            margin-bottom: 25px;
-        }
-
-        .face-features {
-            display: grid;
-            gap: 12px;
-        }
-
-        .face-feature {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .face-check {
-            width: 25px;
-            height: 25px;
-            flex-shrink: 0;
-            border-radius: 50%;
-            background: rgba(255,255,255,.17);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .face-visual {
-            min-height: 380px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .scan-box {
-            width: 220px;
-            height: 270px;
-            border: 3px solid rgba(255,255,255,.8);
-            border-radius: 80px 80px 55px 55px;
-            position: relative;
-        }
-
-        .scan-line {
-            position: absolute;
-            top: 50%;
-            left: 5%;
-            width: 90%;
-            border-top: 3px solid var(--secondary);
-            box-shadow: 0 0 15px var(--secondary);
-        }
-
-        .scan-corner {
-            position: absolute;
-            width: 45px;
-            height: 45px;
-        }
-
-        .corner-1 {
-            left: -18px;
-            top: -18px;
-            border-left: 5px solid var(--secondary);
-            border-top: 5px solid var(--secondary);
-        }
-
-        .corner-2 {
-            right: -18px;
-            top: -18px;
-            border-right: 5px solid var(--secondary);
-            border-top: 5px solid var(--secondary);
-        }
-
-        .corner-3 {
-            left: -18px;
-            bottom: -18px;
-            border-left: 5px solid var(--secondary);
-            border-bottom: 5px solid var(--secondary);
-        }
-
-        .corner-4 {
-            right: -18px;
-            bottom: -18px;
-            border-right: 5px solid var(--secondary);
-            border-bottom: 5px solid var(--secondary);
-        }
-
-        /* QUY TRÌNH */
-
-        .steps {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 12px;
-        }
-
-        .step {
-            position: relative;
-            text-align: center;
-        }
-
-        .step-number {
-            position: relative;
-            z-index: 2;
-            width: 52px;
-            height: 52px;
-            margin: auto;
-            border-radius: 50%;
-            background: var(--primary);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            font-weight: bold;
-        }
-
-        .step:not(:last-child)::after {
-            content: "";
-            position: absolute;
-            top: 25px;
-            left: 60%;
-            width: 80%;
-            height: 2px;
-            background: #d4dbe3;
-        }
-
-        .step h3 {
-            margin-top: 14px;
-            color: var(--primary);
-            font-size: 15px;
-        }
-
-        .step p {
-            margin-top: 5px;
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        /* BANNER DƯỚI */
+        /* ================= BANNER DƯỚI ================= */
 
         .lower-banner {
             min-height: 250px;
             background:
                 linear-gradient(
                     90deg,
-                    rgba(0,43,82,.95),
-                    rgba(0,84,150,.74)
+                    rgba(0, 43, 82, .95),
+                    rgba(0, 84, 150, .74)
                 ),
                 url('/images/hinh2.png');
             background-size: cover;
@@ -1137,7 +987,7 @@
             font-weight: 800;
         }
 
-        /* LIÊN HỆ */
+        /* ================= LIÊN HỆ ================= */
 
         .contact-section {
             background: var(--primary-dark);
@@ -1158,7 +1008,9 @@
             font-size: 31px;
         }
 
-        .contact-heading p { color: #c8d6e1; }
+        .contact-heading p {
+            color: #c8d6e1;
+        }
 
         .contact-grid {
             display: grid;
@@ -1168,9 +1020,9 @@
 
         .contact-card {
             padding: 24px;
-            border: 1px solid rgba(255,255,255,.15);
+            border: 1px solid rgba(255, 255, 255, .15);
             border-radius: 12px;
-            background: rgba(255,255,255,.06);
+            background: rgba(255, 255, 255, .06);
         }
 
         .contact-card h3 {
@@ -1185,7 +1037,7 @@
             line-height: 1.8;
         }
 
-        /* FOOTER */
+        /* ================= FOOTER ================= */
 
         footer {
             background: #031d33;
@@ -1209,7 +1061,9 @@
             font-weight: 800;
         }
 
-        .footer-logo span { color: var(--secondary); }
+        .footer-logo span {
+            color: var(--secondary);
+        }
 
         .footer-description {
             max-width: 420px;
@@ -1234,66 +1088,78 @@
         }
 
         .copyright {
-            border-top: 1px solid rgba(255,255,255,.1);
+            border-top: 1px solid rgba(255, 255, 255, .1);
             padding: 18px 20px;
             text-align: center;
             color: #9bacbb;
             font-size: 13px;
         }
 
-        /* TABLET */
+        /* ================= TABLET ================= */
 
-        @media (min-width: 801px) and (max-width: 1100px) {
+        @media (min-width: 801px) and (max-width: 1024px) {
 
-            .quick-search, .quick-search.round-trip {
-                grid-template-columns: repeat(12, minmax(0,1fr));
+            .quick-search {
+                grid-template-columns: repeat(12, minmax(0, 1fr));
             }
 
-            .quick-search > #departureDropdown,
-            .quick-search > #arrivalDropdown {
+            .quick-search > .airport-stack {
                 grid-column: span 5;
             }
 
             .quick-search > .swap {
-                grid-column: span 2;
+                grid-column: span 1;
             }
 
-            .quick-search > #tripDropdown,
+            .quick-search > #tripDropdown {
+                grid-column: span 3;
+            }
+
+            .quick-search > .passenger-field {
+                grid-column: span 3;
+            }
+
             .quick-search > .departure-date-field,
-            .quick-search > .passenger-field,
+            .quick-search > #quickReturnField,
             .quick-search > .search-button {
                 grid-column: span 4;
             }
 
-            .quick-search.round-trip > #quickReturnField {
-                grid-column: span 4;
+            .nav-menu {
+                display: none;
             }
 
-            .quick-search.round-trip > .search-button {
-                grid-column: span 8;
+            .service-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
-
-            .nav-menu { display: none; }
-            .service-grid { grid-template-columns: repeat(2,1fr); }
         }
 
-        /* MOBILE */
+        /* ================= MOBILE ================= */
 
         @media (max-width: 800px) {
 
-            .top-bar { display: none; }
-            .nav-menu { display: none; }
-            .navbar { min-height: 65px; }
-            .hero h1 { font-size: 38px; }
+            .top-bar {
+                display: none;
+            }
 
-            .quick-search,
-            .quick-search.round-trip {
+            .nav-menu {
+                display: none;
+            }
+
+            .navbar {
+                min-height: 65px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .quick-search {
                 display: grid;
                 grid-template-columns: 1fr;
             }
 
-            .quick-search > *,
-            .quick-search.round-trip > * {
+            .quick-search > * {
                 grid-column: 1 / -1 !important;
                 grid-row: auto !important;
             }
@@ -1303,29 +1169,24 @@
                 transform: rotate(90deg);
             }
 
-            .quick-menu { min-width: 100%; }
+            .quick-menu {
+                min-width: 100%;
+            }
 
             .destination-grid,
-            .face-section,
             .contact-grid {
                 grid-template-columns: 1fr;
             }
 
-            .steps {
+            .footer-container {
                 grid-template-columns: 1fr;
-                gap: 25px;
             }
-
-            .step:not(:last-child)::after { display: none; }
-            .footer-container { grid-template-columns: 1fr; }
 
             .home-notification-box,
             .lower-banner-inner {
                 flex-direction: column;
                 align-items: flex-start;
             }
-
-            .face-content { padding: 35px 25px; }
 
             .booking-wrapper + .destination-section {
                 margin-top: -90px;
@@ -1335,17 +1196,47 @@
 
         @media (max-width: 520px) {
 
-            .hero { min-height: 520px; }
-            .hero h1 { font-size: 31px; }
-            .hero-description { font-size: 15px; }
-            .booking-wrapper { padding: 0 12px; }
-            .booking-body { padding: 20px 16px; }
-            .booking-title h2 { font-size: 21px; }
-            .section-heading h2 { font-size: 27px; }
-            .service-grid { grid-template-columns: 1fr; }
-            .user-name { display: none; }
-            .search-button { min-height: 56px; }
+            .hero {
+                min-height: 520px;
+            }
+
+            .hero h1 {
+                font-size: 31px;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .booking-wrapper {
+                padding: 0 12px;
+            }
+
+            .booking-body {
+                padding: 20px 16px;
+            }
+
+            .booking-title h2 {
+                font-size: 21px;
+            }
+
+            .section-heading h2 {
+                font-size: 27px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-name {
+                display: none;
+            }
+
+            .search-button {
+                min-height: 56px;
+            }
         }
+
     </style>
 </head>
 
@@ -1360,36 +1251,44 @@
 
     if (auth()->check()) {
         $unreadNotificationCount = \App\Models\Notification::where(
-            'user_id', auth()->id()
+            'user_id',
+            auth()->id()
         )->where('status', 'unread')->count();
     }
 @endphp
 
-{{-- TOP BAR --}}
+{{-- ================= TOP BAR ================= --}}
 
 <div class="top-bar">
     <div class="top-bar-inner">
+
         <div class="top-left"></div>
+
         <div class="top-right">
             @auth
                 <a href="{{ route('profile.edit') }}">
                     Thông tin cá nhân
                 </a>
+
                 <a href="{{ route('notifications.index') }}"
                    class="notification-link">
+
                     Thông báo
+
                     @if($unreadNotificationCount > 0)
                         <span class="notification-badge">
                             {{ $unreadNotificationCount }}
                         </span>
                     @endif
+
                 </a>
             @endauth
         </div>
+
     </div>
 </div>
 
-{{-- NAVBAR --}}
+{{-- ================= NAVBAR ================= --}}
 
 <header class="header">
     <nav class="navbar">
@@ -1399,80 +1298,101 @@
         </a>
 
         <div class="nav-menu">
+
             <a href="{{ route('trang-chu') }}" class="nav-link">
                 Trang chủ
             </a>
+
             <a href="{{ route('flights.search.form') }}" class="nav-link">
                 Đặt vé
             </a>
+
             @auth
                 <a href="{{ route('tickets.mine') }}" class="nav-link">
                     Lịch sử vé
                 </a>
+
                 <a href="{{ route('notifications.index') }}"
                    class="nav-link">
                     Thông báo
                 </a>
             @endauth
+
             <a href="{{ route('contact') }}" class="nav-link">
                 Liên hệ
             </a>
+
         </div>
 
         <div class="nav-actions">
+
             @guest
                 <a href="{{ route('dang-nhap') }}" class="btn-login">
                     Đăng nhập
                 </a>
+
                 <a href="{{ route('dang-ky') }}" class="btn-register">
                     Đăng ký
                 </a>
             @else
                 <div class="user-area">
+
                     <span class="user-name">
                         {{ auth()->user()->name }}
                     </span>
+
                     <form action="{{ route('dang-xuat') }}" method="POST">
                         @csrf
                         <button type="submit" class="logout-btn">
                             Đăng xuất
                         </button>
                     </form>
+
                 </div>
             @endguest
+
         </div>
 
     </nav>
 </header>
 
-{{-- THÔNG BÁO MỚI --}}
+{{-- ================= THÔNG BÁO MỚI ================= --}}
 
 @auth
     @if($unreadNotificationCount > 0)
         <div class="home-notification">
+
             <div class="home-notification-box">
+
                 <div class="home-notification-text">
                     <strong>
                         Bạn có {{ $unreadNotificationCount }} thông báo mới.
                     </strong>
                     Vui lòng kiểm tra thông tin liên quan đến chuyến bay.
                 </div>
+
                 <a href="{{ route('notifications.index') }}"
                    class="home-notification-button">
                     Xem thông báo
                 </a>
+
             </div>
+
         </div>
     @endif
 @endauth
 
-{{-- BANNER MÁY BAY --}}
+{{-- ================= BANNER MÁY BAY ================= --}}
 
 <section class="hero">
+
     <div class="hero-container">
+
         <div class="hero-content">
 
-            <div class="hero-tag">BAY CÙNG VIETJET</div>
+            <div class="hero-tag">
+                BAY CÙNG VIETJET
+            </div>
 
             <h1>
                 Khám phá thế giới<br>
@@ -1485,6 +1405,7 @@
             </p>
 
             <div class="hero-buttons">
+
                 <a href="{{ route('flights.search.form') }}"
                    class="hero-btn-primary">
                     Đặt vé ngay
@@ -1501,25 +1422,32 @@
                         Đăng nhập
                     </a>
                 @endauth
+
             </div>
 
         </div>
+
     </div>
+
 </section>
 
-{{-- FORM TÌM CHUYẾN BAY --}}
+{{-- ================= FORM TÌM CHUYẾN BAY ================= --}}
 
 <div class="booking-wrapper">
+
     <div class="booking-box">
 
         <div class="booking-tabs">
-            <div class="booking-tab">Tìm chuyến bay</div>
+            <div class="booking-tab">
+                Tìm chuyến bay
+            </div>
         </div>
 
         <div class="booking-body">
 
             <div class="booking-title">
                 <h2>Bạn muốn đi đâu?</h2>
+
                 <p>
                     Chọn điểm khởi hành, điểm đến, hành trình,
                     ngày bay và số lượng hành khách.
@@ -1550,135 +1478,196 @@
 
                 <div class="quick-search" id="quickSearchGrid">
 
-                    {{-- ĐIỂM ĐI --}}
+                    {{-- ================= SÂN BAY ================= --}}
 
-                    <div class="quick-dropdown" id="departureDropdown">
-                        <button type="button"
-                                class="quick-trigger"
-                                data-dropdown-trigger
-                                aria-expanded="false">
+                    <div class="airport-stack">
 
-                            <span class="quick-label">Điểm khởi hành</span>
-                            <span class="quick-value" id="departureText">
-                                Chọn sân bay đi
-                            </span>
-                            <span class="dropdown-arrow"></span>
-                        </button>
+                        {{-- ĐIỂM KHỞI HÀNH --}}
 
-                        <div class="quick-menu">
-                            <div class="dropdown-title">
-                                Chọn điểm khởi hành
+                        <div class="quick-dropdown" id="departureDropdown">
+
+                            <button type="button"
+                                    class="quick-trigger"
+                                    data-dropdown-trigger
+                                    aria-expanded="false">
+
+                                <span class="quick-label">
+                                    Điểm khởi hành
+                                </span>
+
+                                <span class="quick-value"
+                                      id="departureText">
+                                    Chọn sân bay đi
+                                </span>
+
+                                <span class="dropdown-arrow"></span>
+
+                            </button>
+
+                            <div class="quick-menu">
+
+                                <div class="dropdown-title">
+                                    Chọn điểm khởi hành
+                                </div>
+
+                                @forelse($quickAirports as $airport)
+
+                                    <button type="button"
+                                            class="airport-option departure-option"
+                                            data-id="{{ $airport->id }}"
+                                            data-text="{{ $airport->city }} ({{ $airport->code }})">
+
+                                        <span class="airport-city">
+
+                                            <span>
+                                                {{ $airport->city }}
+                                            </span>
+
+                                            <span class="airport-code">
+                                                {{ $airport->code }}
+                                            </span>
+
+                                        </span>
+
+                                        <span class="airport-name">
+                                            {{ $airport->name }}
+                                        </span>
+
+                                    </button>
+
+                                @empty
+
+                                    <div class="airport-name">
+                                        Chưa có sân bay hoạt động.
+                                    </div>
+
+                                @endforelse
+
                             </div>
 
-                            @forelse($quickAirports as $airport)
-                                <button type="button"
-                                        class="airport-option departure-option"
-                                        data-id="{{ $airport->id }}"
-                                        data-text="{{ $airport->city }} ({{ $airport->code }})">
-
-                                    <span class="airport-city">
-                                        <span>{{ $airport->city }}</span>
-                                        <span class="airport-code">
-                                            {{ $airport->code }}
-                                        </span>
-                                    </span>
-
-                                    <span class="airport-name">
-                                        {{ $airport->name }}
-                                    </span>
-                                </button>
-                            @empty
-                                <div class="airport-name">
-                                    Chưa có sân bay hoạt động.
-                                </div>
-                            @endforelse
                         </div>
+
+                        {{-- ĐIỂM ĐẾN --}}
+
+                        <div class="quick-dropdown" id="arrivalDropdown">
+
+                            <button type="button"
+                                    class="quick-trigger"
+                                    data-dropdown-trigger
+                                    aria-expanded="false">
+
+                                <span class="quick-label">
+                                    Điểm đến
+                                </span>
+
+                                <span class="quick-value"
+                                      id="arrivalText">
+                                    Chọn sân bay đến
+                                </span>
+
+                                <span class="dropdown-arrow"></span>
+
+                            </button>
+
+                            <div class="quick-menu">
+
+                                <div class="dropdown-title">
+                                    Chọn điểm đến
+                                </div>
+
+                                @forelse($quickAirports as $airport)
+
+                                    <button type="button"
+                                            class="airport-option arrival-option"
+                                            data-id="{{ $airport->id }}"
+                                            data-text="{{ $airport->city }} ({{ $airport->code }})">
+
+                                        <span class="airport-city">
+
+                                            <span>
+                                                {{ $airport->city }}
+                                            </span>
+
+                                            <span class="airport-code">
+                                                {{ $airport->code }}
+                                            </span>
+
+                                        </span>
+
+                                        <span class="airport-name">
+                                            {{ $airport->name }}
+                                        </span>
+
+                                    </button>
+
+                                @empty
+
+                                    <div class="airport-name">
+                                        Chưa có sân bay hoạt động.
+                                    </div>
+
+                                @endforelse
+
+                            </div>
+
+                        </div>
+
                     </div>
 
-                    {{-- ĐỔI CHIỀU --}}
+                    {{-- ================= ĐỔI CHIỀU ================= --}}
 
                     <div class="swap">
+
                         <button type="button"
                                 class="swap-button"
                                 id="quickSwapButton"
                                 title="Đổi điểm đi và đến">
 
                             <svg viewBox="0 0 24 24" fill="none">
+
                                 <path
                                     d="M7 7H20M20 7L16.5 3.5M20 7L16.5 10.5"
                                     stroke="currentColor"
                                     stroke-width="1.8"
                                     stroke-linecap="round"
                                 />
+
                                 <path
                                     d="M17 17H4M4 17L7.5 13.5M4 17L7.5 20.5"
                                     stroke="currentColor"
                                     stroke-width="1.8"
                                     stroke-linecap="round"
                                 />
+
                             </svg>
-                        </button>
-                    </div>
 
-                    {{-- ĐIỂM ĐẾN --}}
-
-                    <div class="quick-dropdown" id="arrivalDropdown">
-                        <button type="button"
-                                class="quick-trigger"
-                                data-dropdown-trigger
-                                aria-expanded="false">
-
-                            <span class="quick-label">Điểm đến</span>
-                            <span class="quick-value" id="arrivalText">
-                                Chọn sân bay đến
-                            </span>
-                            <span class="dropdown-arrow"></span>
                         </button>
 
-                        <div class="quick-menu">
-                            <div class="dropdown-title">Chọn điểm đến</div>
-
-                            @forelse($quickAirports as $airport)
-                                <button type="button"
-                                        class="airport-option arrival-option"
-                                        data-id="{{ $airport->id }}"
-                                        data-text="{{ $airport->city }} ({{ $airport->code }})">
-
-                                    <span class="airport-city">
-                                        <span>{{ $airport->city }}</span>
-                                        <span class="airport-code">
-                                            {{ $airport->code }}
-                                        </span>
-                                    </span>
-
-                                    <span class="airport-name">
-                                        {{ $airport->name }}
-                                    </span>
-                                </button>
-                            @empty
-                                <div class="airport-name">
-                                    Chưa có sân bay hoạt động.
-                                </div>
-                            @endforelse
-                        </div>
                     </div>
 
-                    {{-- HÀNH TRÌNH --}}
+                    {{-- ================= HÀNH TRÌNH ================= --}}
 
                     <div class="quick-dropdown" id="tripDropdown">
+
                         <button type="button"
                                 class="quick-trigger"
                                 data-dropdown-trigger
                                 aria-expanded="false">
 
-                            <span class="quick-label">Hành trình</span>
+                            <span class="quick-label">
+                                Hành trình
+                            </span>
+
                             <span class="quick-value" id="tripText">
                                 Một chiều
                             </span>
+
                             <span class="dropdown-arrow"></span>
+
                         </button>
 
                         <div class="quick-menu">
+
                             <button type="button"
                                     class="trip-option selected"
                                     data-trip="one_way"
@@ -1692,35 +1681,12 @@
                                     data-text="Khứ hồi">
                                 Khứ hồi
                             </button>
+
                         </div>
+
                     </div>
 
-                    {{-- NGÀY ĐI --}}
-
-                    <label class="date-field departure-date-field">
-                        <span class="date-label">Ngày đi</span>
-                        <input type="date"
-                               name="flight_date"
-                               id="quickDepartureDate"
-                               class="date-input"
-                               min="{{ date('Y-m-d') }}"
-                               required>
-                    </label>
-
-                    {{-- NGÀY VỀ --}}
-
-                    <label class="date-field return-date-field hidden"
-                           id="quickReturnField">
-                        <span class="date-label">Ngày về</span>
-                        <input type="date"
-                               name="return_date"
-                               id="quickReturnDate"
-                               class="date-input"
-                               min="{{ date('Y-m-d') }}"
-                               disabled>
-                    </label>
-
-                    {{-- SỐ LƯỢNG KHÁCH --}}
+                    {{-- ================= SỐ LƯỢNG KHÁCH ================= --}}
 
                     <div class="passenger-field">
 
@@ -1739,13 +1705,16 @@
 
                             <div class="passenger-display"
                                  aria-live="polite">
+
                                 <span class="passenger-count"
                                       id="passengerCountText">
                                     1
                                 </span>
+
                                 <span class="passenger-unit">
                                     hành khách
                                 </span>
+
                             </div>
 
                             <button type="button"
@@ -1756,239 +1725,264 @@
                             </button>
 
                         </div>
+
                     </div>
 
-                    {{-- NÚT TÌM --}}
+                    {{-- ================= NGÀY ĐI ================= --}}
 
-                    <button type="submit" class="search-button">
+                    <label class="date-field departure-date-field">
+
+                        <span class="date-label">
+                            Ngày đi
+                        </span>
+
+                        <input type="date"
+                               name="flight_date"
+                               id="quickDepartureDate"
+                               class="date-input"
+                               min="{{ date('Y-m-d') }}"
+                               required>
+
+                    </label>
+
+                    {{-- ================= NGÀY VỀ ================= --}}
+
+                    <label class="date-field return-date-field is-disabled"
+                           id="quickReturnField">
+
+                        <span class="date-label">
+                            Ngày về
+                        </span>
+
+                        <input type="date"
+                               name="return_date"
+                               id="quickReturnDate"
+                               class="date-input"
+                               min="{{ date('Y-m-d') }}"
+                               disabled>
+
+                    </label>
+
+                    {{-- ================= NÚT TÌM ================= --}}
+
+                    <button type="submit"
+                            class="search-button">
                         Tìm chuyến bay
                     </button>
 
                 </div>
+
             </form>
+
         </div>
+
     </div>
+
 </div>
 
-{{-- KHÁM PHÁ VIỆT NAM --}}
+{{-- ================= KHÁM PHÁ VIỆT NAM ================= --}}
 
 <section class="section destination-section">
+
     <div class="section-container">
 
         <div class="section-heading">
-            <div class="section-small-title">Điểm đến</div>
+
+            <div class="section-small-title">
+                Điểm đến
+            </div>
+
             <h2>Khám phá Việt Nam</h2>
-            <p>Lựa chọn hành trình phù hợp và bắt đầu chuyến đi.</p>
+
+            <p>
+                Lựa chọn hành trình phù hợp và bắt đầu chuyến đi.
+            </p>
+
         </div>
 
         <div class="destination-grid">
 
+            {{-- ĐÀ NẴNG --}}
+
             <div class="destination danang">
+
                 <div class="destination-content">
+
                     <h3>Đà Nẵng</h3>
-                    <p>Thành phố biển năng động với nhiều điểm đến nổi tiếng.</p>
+
+                    <p>
+                        Thành phố biển năng động với nhiều
+                        điểm đến nổi tiếng.
+                    </p>
+
                     <a href="{{ route('flights.search.form') }}"
                        class="destination-link">
                         Khám phá →
                     </a>
+
                 </div>
+
             </div>
+
+            {{-- HÀ NỘI --}}
 
             <div class="destination hanoi">
+
                 <div class="destination-content">
+
                     <h3>Hà Nội</h3>
-                    <p>Khám phá thủ đô với nét đẹp văn hóa và lịch sử.</p>
+
+                    <p>
+                        Khám phá thủ đô với nét đẹp
+                        văn hóa và lịch sử.
+                    </p>
+
                     <a href="{{ route('flights.search.form') }}"
                        class="destination-link">
                         Khám phá →
                     </a>
+
                 </div>
+
             </div>
 
+            {{-- TP. HỒ CHÍ MINH --}}
+
             <div class="destination hochiminh">
+
                 <div class="destination-content">
+
                     <h3>TP. Hồ Chí Minh</h3>
-                    <p>Trung tâm kinh tế sôi động với nhiều trải nghiệm.</p>
+
+                    <p>
+                        Trung tâm kinh tế sôi động
+                        với nhiều trải nghiệm.
+                    </p>
+
                     <a href="{{ route('flights.search.form') }}"
                        class="destination-link">
                         Khám phá →
                     </a>
+
                 </div>
+
             </div>
 
         </div>
+
     </div>
+
 </section>
 
-{{-- TIỆN ÍCH --}}
+{{-- ================= TIỆN ÍCH ĐẶT VÉ ================= --}}
 
 <section class="section gray" id="tien-ich">
+
     <div class="section-container">
 
         <div class="section-heading">
-            <div class="section-small-title">Tiện ích</div>
-            <h2>Một hệ thống cho toàn bộ hành trình</h2>
+
+            <div class="section-small-title">
+                Đặt vé trực tuyến
+            </div>
+
+            <h2>Chọn chuyến bay phù hợp với bạn</h2>
+
             <p>
-                Các chức năng hỗ trợ khách hàng từ lúc tìm chuyến
-                đến khi hoàn tất chuyến bay.
+                Tìm hành trình nội địa, chọn ghế, thanh toán
+                và quản lý vé dễ dàng ngay trên website Vietjet.
             </p>
+
         </div>
 
         <div class="service-grid">
 
             <div class="service-card">
-                <div class="service-number">01</div>
+
+                <div class="service-number">
+                    01
+                </div>
+
                 <h3>Tìm chuyến bay</h3>
+
                 <p>
-                    Tìm kiếm chuyến bay theo điểm đi, điểm đến
-                    và ngày khởi hành.
+                    Tìm kiếm chuyến bay theo điểm đi,
+                    điểm đến và ngày khởi hành.
                 </p>
+
             </div>
 
             <div class="service-card">
-                <div class="service-number">02</div>
+
+                <div class="service-number">
+                    02
+                </div>
+
                 <h3>Chọn ghế trực tuyến</h3>
+
                 <p>
-                    Xem sơ đồ ghế và lựa chọn vị trí phù hợp
-                    trước khi hoàn tất đặt vé.
+                    Xem sơ đồ ghế và lựa chọn vị trí
+                    phù hợp trước khi hoàn tất đặt vé.
                 </p>
+
             </div>
 
             <div class="service-card">
-                <div class="service-number">03</div>
-                <h3>Thanh toán tiện lợi</h3>
+
+                <div class="service-number">
+                    03
+                </div>
+
+                <h3>Thanh toán bằng VietQR</h3>
+
                 <p>
-                    Hoàn tất thanh toán vé bằng các phương thức
-                    được hệ thống hỗ trợ.
+                    Chuyển khoản theo mã QR,
+                    tải hóa đơn và theo dõi kết quả thanh toán.
                 </p>
+
             </div>
 
             <div class="service-card">
-                <div class="service-number">04</div>
-                <h3>Nhận diện khuôn mặt</h3>
+
+                <div class="service-number">
+                    04
+                </div>
+
+                <h3>Quản lý vé trực tuyến</h3>
+
                 <p>
-                    Đăng ký khuôn mặt khi đặt vé để hỗ trợ
-                    nhân viên xác minh hành khách.
+                    Xem vé điện tử, tra cứu lịch sử đặt vé
+                    và gửi yêu cầu đổi hoặc hủy vé khi cần.
                 </p>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-{{-- NHẬN DIỆN KHUÔN MẶT --}}
-
-<section class="section">
-    <div class="face-section">
-
-        <div class="face-content">
-            <div class="face-badge">
-                NHẬN DIỆN KHUÔN MẶT
-            </div>
-
-            <h2>Hỗ trợ xác minh hành khách nhanh chóng</h2>
-
-            <p>
-                Vietjet tích hợp nhận diện khuôn mặt vào quy trình
-                đặt vé nhằm hỗ trợ nhân viên sân bay đối chiếu
-                hành khách với thông tin đã đăng ký.
-            </p>
-
-            <div class="face-features">
-
-                <div class="face-feature">
-                    <span class="face-check">1</span>
-                    <span>Đăng ký khuôn mặt trong quá trình đặt vé</span>
-                </div>
-
-                <div class="face-feature">
-                    <span class="face-check">2</span>
-                    <span>Đối chiếu khuôn mặt tại khu vực nhân viên</span>
-                </div>
-
-                <div class="face-feature">
-                    <span class="face-check">3</span>
-                    <span>
-                        Chỉ xác nhận hành khách sau khi nhận diện thành công
-                    </span>
-                </div>
 
             </div>
-        </div>
 
-        <div class="face-visual">
-            <div class="scan-box">
-                <span class="scan-corner corner-1"></span>
-                <span class="scan-corner corner-2"></span>
-                <span class="scan-corner corner-3"></span>
-                <span class="scan-corner corner-4"></span>
-                <span class="scan-line"></span>
-            </div>
         </div>
 
     </div>
+
 </section>
 
-{{-- QUY TRÌNH ĐẶT VÉ --}}
-
-<section class="section gray">
-    <div class="section-container">
-
-        <div class="section-heading">
-            <div class="section-small-title">Quy trình</div>
-            <h2>Đặt vé chỉ với 5 bước</h2>
-            <p>Quy trình từ tìm chuyến đến thanh toán.</p>
-        </div>
-
-        <div class="steps">
-            <div class="step">
-                <div class="step-number">1</div>
-                <h3>Tìm chuyến</h3>
-                <p>Chọn điểm đi, điểm đến và ngày bay.</p>
-            </div>
-
-            <div class="step">
-                <div class="step-number">2</div>
-                <h3>Chọn ghế</h3>
-                <p>Lựa chọn ghế phù hợp trên chuyến bay.</p>
-            </div>
-
-            <div class="step">
-                <div class="step-number">3</div>
-                <h3>Thông tin</h3>
-                <p>Nhập thông tin hành khách và CCCD.</p>
-            </div>
-
-            <div class="step">
-                <div class="step-number">4</div>
-                <h3>Khuôn mặt</h3>
-                <p>Đăng ký ảnh khuôn mặt của hành khách.</p>
-            </div>
-
-            <div class="step">
-                <div class="step-number">5</div>
-                <h3>Thanh toán</h3>
-                <p>Xác nhận và hoàn tất thanh toán vé.</p>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-{{-- BANNER DƯỚI --}}
+{{-- ================= BANNER DƯỚI ================= --}}
 
 <section class="lower-banner">
+
     <div class="lower-banner-inner">
 
         <div class="lower-banner-copy">
+
             <div class="lower-banner-label">
                 SẴN SÀNG CẤT CÁNH
             </div>
+
             <h2>Hành trình tiếp theo đang chờ bạn</h2>
+
             <p>
                 Tìm chuyến bay phù hợp, lựa chọn ghế ngồi
-                và tiếp tục hành trình trên hệ thống đặt vé trực tuyến.
+                và tiếp tục hành trình trên hệ thống
+                đặt vé trực tuyến.
             </p>
+
         </div>
 
         <a href="{{ route('flights.search.form') }}"
@@ -1997,105 +1991,155 @@
         </a>
 
     </div>
+
 </section>
 
-{{-- LIÊN HỆ --}}
+{{-- ================= LIÊN HỆ ================= --}}
 
 <section class="section contact-section" id="lien-he">
+
     <div class="contact-container">
 
         <div class="contact-heading">
+
             <h2>Liên hệ hỗ trợ</h2>
+
             <p>
                 Liên hệ Vietjet khi bạn cần hỗ trợ về đặt vé,
                 chuyến bay hoặc thông tin hành khách.
             </p>
+
         </div>
 
         <div class="contact-grid">
+
             <div class="contact-card">
+
                 <h3>Tổng đài hỗ trợ</h3>
+
                 <p>Hotline: 1900 6868</p>
+
                 <p>Hỗ trợ khách hàng mỗi ngày.</p>
+
             </div>
 
             <div class="contact-card">
+
                 <h3>Email</h3>
+
                 <p>hotro@vietjet.vn</p>
+
                 <p>Tiếp nhận yêu cầu hỗ trợ trực tuyến.</p>
+
             </div>
 
             <div class="contact-card">
+
                 <h3>Thời gian hỗ trợ</h3>
+
                 <p>08:00 - 22:00</p>
+
                 <p>Thứ Hai đến Chủ Nhật.</p>
+
             </div>
+
         </div>
 
     </div>
+
 </section>
 
-{{-- FOOTER --}}
+{{-- ================= FOOTER ================= --}}
 
 <footer>
+
     <div class="footer-container">
 
         <div>
+
             <div class="footer-logo">
                 Viet<span>jet</span>
             </div>
+
             <p class="footer-description">
-                Website đặt vé máy bay tích hợp nhận diện khuôn mặt,
-                hỗ trợ khách hàng đặt vé và quản lý hành trình trực tuyến.
+                Website đặt vé máy bay Vietjet, hỗ trợ khách hàng
+                tìm chuyến bay, thanh toán và quản lý
+                hành trình trực tuyến.
             </p>
+
         </div>
 
         <div>
-            <div class="footer-title">Chức năng</div>
+
+            <div class="footer-title">
+                Chức năng
+            </div>
+
             <div class="footer-links">
+
                 <a href="{{ route('flights.search.form') }}">
                     Đặt vé
                 </a>
+
                 @auth
                     <a href="{{ route('tickets.mine') }}">
                         Lịch sử vé
                     </a>
+
                     <a href="{{ route('notifications.index') }}">
                         Thông báo
                     </a>
                 @endauth
+
             </div>
+
         </div>
 
         <div>
-            <div class="footer-title">Hỗ trợ</div>
+
+            <div class="footer-title">
+                Hỗ trợ
+            </div>
+
             <div class="footer-links">
+
                 @auth
                     <a href="{{ route('profile.edit') }}">
                         Thông tin cá nhân
                     </a>
                 @endauth
-                <a href="#lien-he">Liên hệ</a>
+
+                <a href="#lien-he">
+                    Liên hệ
+                </a>
+
             </div>
+
         </div>
 
     </div>
 
     <div class="copyright">
         © {{ date('Y') }} Vietjet -
-        Website đặt vé máy bay tích hợp nhận diện khuôn mặt.
+        Website đặt vé máy bay và quản lý hành trình trực tuyến.
     </div>
+
 </footer>
 
-{{-- JAVASCRIPT --}}
+{{-- ================= JAVASCRIPT ================= --}}
 
 <script>
+
 document.addEventListener('DOMContentLoaded', function () {
+
+    /* ================= DROPDOWN ================= */
 
     const dropdowns = document.querySelectorAll('.quick-dropdown');
 
     function closeDropdowns() {
+
         dropdowns.forEach(function (dropdown) {
+
             dropdown.classList.remove('active');
 
             const trigger = dropdown.querySelector(
@@ -2105,128 +2149,209 @@ document.addEventListener('DOMContentLoaded', function () {
             if (trigger) {
                 trigger.setAttribute('aria-expanded', 'false');
             }
+
         });
+
     }
 
     dropdowns.forEach(function (dropdown) {
+
         const trigger = dropdown.querySelector(
             '[data-dropdown-trigger]'
         );
 
-        if (!trigger) return;
+        if (!trigger) {
+            return;
+        }
 
         trigger.addEventListener('click', function (event) {
+
             event.stopPropagation();
 
             const isActive = dropdown.classList.contains('active');
+
             closeDropdowns();
 
             if (!isActive) {
+
                 dropdown.classList.add('active');
+
                 trigger.setAttribute('aria-expanded', 'true');
+
             }
+
         });
+
     });
 
     document.addEventListener('click', closeDropdowns);
 
     document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') closeDropdowns();
+
+        if (event.key === 'Escape') {
+            closeDropdowns();
+        }
+
     });
 
     document.querySelectorAll('.quick-menu').forEach(function (menu) {
+
         menu.addEventListener('click', function (event) {
             event.stopPropagation();
         });
+
     });
 
-    /* SÂN BAY */
+    /* ================= SÂN BAY ================= */
 
     const departureInput = document.getElementById(
         'quickDepartureInput'
     );
+
     const arrivalInput = document.getElementById(
         'quickArrivalInput'
     );
+
     const departureText = document.getElementById(
         'departureText'
     );
+
     const arrivalText = document.getElementById(
         'arrivalText'
     );
 
-    function updateAirportOptions() {
-        document.querySelectorAll('.departure-option').forEach(
-            function (option) {
-                option.classList.toggle(
-                    'selected',
-                    departureInput.value !== '' &&
-                    option.dataset.id === departureInput.value
-                );
-            }
-        );
+    
+function updateAirportOptions() {
 
-        document.querySelectorAll('.arrival-option').forEach(
-            function (option) {
-                option.classList.toggle(
-                    'selected',
-                    arrivalInput.value !== '' &&
-                    option.dataset.id === arrivalInput.value
-                );
-            }
-        );
+    // Nếu điểm đi và điểm đến trùng nhau
+    // thì tự động xóa điểm đến đã chọn.
+    if (
+        departureInput.value !== '' &&
+        departureInput.value === arrivalInput.value
+    ) {
+        arrivalInput.value = '';
+        arrivalText.textContent = 'Chọn sân bay đến';
     }
+
+    // Danh sách điểm khởi hành
+    document.querySelectorAll('.departure-option').forEach(
+        function (option) {
+
+            // Ẩn sân bay đang được chọn làm điểm đến
+            option.style.display = (
+                arrivalInput.value !== '' &&
+                option.dataset.id === arrivalInput.value
+            ) ? 'none' : '';
+
+            option.classList.toggle(
+                'selected',
+                departureInput.value !== '' &&
+                option.dataset.id === departureInput.value
+            );
+
+        }
+    );
+
+    // Danh sách điểm đến
+    document.querySelectorAll('.arrival-option').forEach(
+        function (option) {
+
+            // Ẩn sân bay đã chọn làm điểm đi
+            option.style.display = (
+                departureInput.value !== '' &&
+                option.dataset.id === departureInput.value
+            ) ? 'none' : '';
+
+            option.classList.toggle(
+                'selected',
+                arrivalInput.value !== '' &&
+                option.dataset.id === arrivalInput.value
+            );
+
+        }
+    );
+
+}
+
+    /* CHỌN ĐIỂM KHỞI HÀNH */
 
     document.querySelectorAll('.departure-option').forEach(
         function (option) {
+
             option.addEventListener('click', function () {
+
                 departureInput.value = this.dataset.id;
+
                 departureText.textContent = this.dataset.text;
+
                 updateAirportOptions();
+
                 closeDropdowns();
+
             });
+
         }
     );
+
+    /* CHỌN ĐIỂM ĐẾN */
 
     document.querySelectorAll('.arrival-option').forEach(
         function (option) {
+
             option.addEventListener('click', function () {
+
                 arrivalInput.value = this.dataset.id;
+
                 arrivalText.textContent = this.dataset.text;
+
                 updateAirportOptions();
+
                 closeDropdowns();
+
             });
+
         }
     );
 
-    /* ĐỔI CHIỀU */
+    /* ================= ĐỔI CHIỀU ================= */
 
     document.getElementById('quickSwapButton')
         .addEventListener('click', function () {
 
             const oldId = departureInput.value;
+
             const oldText = departureText.textContent;
 
             departureInput.value = arrivalInput.value;
+
             departureText.textContent = arrivalText.textContent;
 
             arrivalInput.value = oldId;
+
             arrivalText.textContent = oldText;
 
             updateAirportOptions();
+
         });
 
-    /* HÀNH TRÌNH */
+    /* ================= HÀNH TRÌNH ================= */
 
-    const tripInput = document.getElementById('quickTripInput');
-    const tripText = document.getElementById('tripText');
-    const searchGrid = document.getElementById('quickSearchGrid');
+    const tripInput = document.getElementById(
+        'quickTripInput'
+    );
+
+    const tripText = document.getElementById(
+        'tripText'
+    );
+
     const departureDate = document.getElementById(
         'quickDepartureDate'
     );
+
     const returnField = document.getElementById(
         'quickReturnField'
     );
+
     const returnDate = document.getElementById(
         'quickReturnDate'
     );
@@ -2237,6 +2362,7 @@ document.addEventListener('DOMContentLoaded', function () {
             option.addEventListener('click', function () {
 
                 tripInput.value = this.dataset.trip;
+
                 tripText.textContent = this.dataset.text;
 
                 document.querySelectorAll('.trip-option').forEach(
@@ -2247,117 +2373,197 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 this.classList.add('selected');
 
+                /*
+                KHỨ HỒI:
+                Kích hoạt ô ngày về.
+                Không thay đổi số cột của form.
+                */
+
                 if (this.dataset.trip === 'round_trip') {
-                    searchGrid.classList.add('round-trip');
-                    returnField.classList.remove('hidden');
+
+                    returnField.classList.remove('is-disabled');
 
                     returnDate.disabled = false;
+
                     returnDate.required = true;
+
                     returnDate.min =
                         departureDate.value || departureDate.min;
 
                 } else {
-                    searchGrid.classList.remove('round-trip');
-                    returnField.classList.add('hidden');
+
+                    /*
+                    MỘT CHIỀU:
+                    Giữ ô ngày về nhưng không cho nhập.
+                    Không gửi return_date lên server.
+                    */
+
+                    returnField.classList.add('is-disabled');
 
                     returnDate.disabled = true;
+
                     returnDate.required = false;
+
                     returnDate.value = '';
+
                 }
 
                 closeDropdowns();
+
             });
+
         }
     );
 
-    /* NGÀY BAY */
+    /* ================= NGÀY BAY ================= */
 
     departureDate.addEventListener('change', function () {
-        returnDate.min = this.value;
 
-        if (returnDate.value && returnDate.value < this.value) {
+        returnDate.min = this.value || departureDate.min;
+
+        if (
+            returnDate.value &&
+            returnDate.value < this.value
+        ) {
             returnDate.value = '';
         }
+
     });
 
-    /* SỐ LƯỢNG KHÁCH */
+    /* ================= SỐ LƯỢNG KHÁCH ================= */
 
-    const minusBtn = document.getElementById('passengerMinus');
-    const plusBtn = document.getElementById('passengerPlus');
-    const countText = document.getElementById('passengerCountText');
-    const countInput = document.getElementById('quickPassengerInput');
+    const minusBtn = document.getElementById(
+        'passengerMinus'
+    );
+
+    const plusBtn = document.getElementById(
+        'passengerPlus'
+    );
+
+    const countText = document.getElementById(
+        'passengerCountText'
+    );
+
+    const countInput = document.getElementById(
+        'quickPassengerInput'
+    );
 
     let passengerCount = parseInt(countInput.value, 10) || 1;
 
     function updatePassengers() {
-        passengerCount = Math.max(1, Math.min(5, passengerCount));
+
+        passengerCount = Math.max(
+            1,
+            Math.min(5, passengerCount)
+        );
 
         countText.textContent = passengerCount;
+
         countInput.value = passengerCount;
 
         minusBtn.disabled = passengerCount <= 1;
+
         plusBtn.disabled = passengerCount >= 5;
+
     }
 
     minusBtn.addEventListener('click', function () {
-        passengerCount = Math.max(1, passengerCount - 1);
+
+        passengerCount = Math.max(
+            1,
+            passengerCount - 1
+        );
+
         updatePassengers();
+
     });
 
     plusBtn.addEventListener('click', function () {
-        passengerCount = Math.min(5, passengerCount + 1);
+
+        passengerCount = Math.min(
+            5,
+            passengerCount + 1
+        );
+
         updatePassengers();
+
     });
 
     updatePassengers();
 
-    /* VALIDATE FORM */
+    /* ================= KIỂM TRA FORM ================= */
 
     document.getElementById('quickSearchForm')
         .addEventListener('submit', function (event) {
 
             if (!departureInput.value) {
+
                 event.preventDefault();
+
                 alert('Vui lòng chọn điểm khởi hành.');
+
                 return;
+
             }
 
             if (!arrivalInput.value) {
+
                 event.preventDefault();
+
                 alert('Vui lòng chọn điểm đến.');
+
                 return;
+
             }
 
-            if (departureInput.value === arrivalInput.value) {
+            if (
+                departureInput.value === arrivalInput.value
+            ) {
+
                 event.preventDefault();
+
                 alert(
                     'Điểm khởi hành và điểm đến không được trùng nhau.'
                 );
+
                 return;
+
             }
 
             if (!departureDate.value) {
+
                 event.preventDefault();
+
                 alert('Vui lòng chọn ngày đi.');
+
                 return;
+
             }
 
             if (
                 tripInput.value === 'round_trip' &&
                 !returnDate.value
             ) {
+
                 event.preventDefault();
+
                 alert('Vui lòng chọn ngày về.');
+
                 return;
+
             }
 
             if (
                 tripInput.value === 'round_trip' &&
                 returnDate.value < departureDate.value
             ) {
+
                 event.preventDefault();
+
                 alert('Ngày về không được trước ngày đi.');
+
                 return;
+
             }
 
             const count = Number(countInput.value);
@@ -2367,13 +2573,19 @@ document.addEventListener('DOMContentLoaded', function () {
                 count < 1 ||
                 count > 5
             ) {
+
                 event.preventDefault();
+
                 alert('Số lượng khách phải từ 1 đến 5.');
+
                 return;
+
             }
+
         });
 
 });
+
 </script>
 
 </body>

@@ -1136,7 +1136,7 @@
 
     {{-- CÁC BƯỚC ĐẶT VÉ --}}
 
-    <div class="steps">
+    <!-- <div class="steps">
 
         <div class="step done">
             <div class="step-number">1</div>
@@ -1185,7 +1185,7 @@
             <div class="step-text">Thanh toán</div>
         </div>
 
-    </div>
+    </div> -->
 
     {{-- THÔNG BÁO THÀNH CÔNG --}}
 

@@ -1,13 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 
 <head>
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Chọn phương thức xác nhận</title>
 
@@ -376,6 +373,21 @@
 
 <body>
 
+{{-- ============================================= --}}
+{{-- BỔ SUNG THÔNG BÁO NHÂN VIÊN DÙNG CHUNG --}}
+{{-- ============================================= --}}
+
+<div
+    data-vj-staff-notice-layout="1"
+    style="
+        display: flex;
+        justify-content: flex-end;
+        padding: 12px 24px;
+    "
+>
+    @include('nhanvien.partials.notifications')
+</div>
+
 <div class="page">
 
     <div class="container">
@@ -435,6 +447,7 @@
 
                             <div class="detail">
                                 Mã vé:
+
                                 <strong>
                                     {{ $ticket->ticket_code }}
                                 </strong>
@@ -442,6 +455,7 @@
 
                             <div class="detail">
                                 CCCD / Hộ chiếu:
+
                                 <strong>
                                     {{ $ticket->identity_number ?? '---' }}
                                 </strong>
@@ -451,6 +465,7 @@
 
                                 <div class="detail">
                                     Chuyến bay:
+
                                     <strong>
                                         {{ $ticket->flight->flight_code }}
                                     </strong>
@@ -548,6 +563,7 @@
                                 stroke="currentColor"
                                 stroke-width="1.8"
                             >
+
                                 <rect
                                     x="3"
                                     y="5"
@@ -566,6 +582,7 @@
                                 <path d="M13 9h5"></path>
                                 <path d="M13 12h5"></path>
                                 <path d="M13 15h3"></path>
+
                             </svg>
 
                         </div>
@@ -639,5 +656,4 @@
 </div>
 
 </body>
-
 </html>

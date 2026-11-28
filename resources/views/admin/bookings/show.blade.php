@@ -1206,7 +1206,8 @@
             </div>
 
             <span class="admin-badge">ADMIN</span>
-        </header>
+            @include('admin.partials.notifications')
+</header>
 
         <div class="content">
 

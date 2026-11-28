@@ -1,18 +1,19 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Tra cứu vé - Nhân viên</title>
+
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
         :root {
             --primary: #003b70;
             --primary-dark: #00294f;
@@ -26,30 +27,32 @@
             --success: #198754;
             --danger: #dc3545;
         }
+
         body {
             min-height: 100vh;
             font-family: Arial, Helvetica, sans-serif;
             background: var(--background);
             color: var(--text);
         }
+
         a {
             text-decoration: none;
         }
-        button,
-        input {
+
+        button, input {
             font-family: inherit;
         }
-        /* ================================
-           LAYOUT
-        ================================= */
+
+        /* LAYOUT */
+
         .employee-layout {
             min-height: 100vh;
             display: grid;
             grid-template-columns: 245px 1fr;
         }
-        /* ================================
-           SIDEBAR
-        ================================= */
+
+        /* SIDEBAR */
+
         .sidebar {
             position: fixed;
             top: 0;
@@ -62,6 +65,7 @@
             background: var(--primary-dark);
             color: white;
         }
+
         .logo {
             display: block;
             padding: 0 10px;
@@ -71,9 +75,11 @@
             font-weight: 800;
             letter-spacing: -1px;
         }
+
         .logo span {
             color: var(--secondary);
         }
+
         .employee-label {
             padding: 0 11px;
             margin-bottom: 31px;
@@ -83,6 +89,7 @@
             letter-spacing: 1px;
             text-transform: uppercase;
         }
+
         .menu-title {
             padding: 0 11px;
             margin-bottom: 10px;
@@ -91,10 +98,12 @@
             font-weight: bold;
             letter-spacing: 1.3px;
         }
+
         .menu {
             display: grid;
             gap: 4px;
         }
+
         .menu-link {
             min-height: 44px;
             padding: 0 13px;
@@ -107,11 +116,13 @@
             font-weight: 600;
             transition: 0.2s;
         }
+
         .menu-link:hover,
         .menu-link.active {
             background: rgba(255, 255, 255, 0.1);
             color: white;
         }
+
         .menu-icon {
             width: 17px;
             height: 17px;
@@ -120,6 +131,7 @@
             justify-content: center;
             flex-shrink: 0;
         }
+
         .menu-icon svg {
             width: 17px;
             height: 17px;
@@ -127,33 +139,39 @@
             stroke: currentColor;
             stroke-width: 1.8;
         }
+
         .menu-link.active .menu-icon {
             color: var(--secondary);
         }
+
         .disabled-link {
             opacity: 0.45;
             pointer-events: none;
         }
-        /* ================================
-           SIDEBAR BOTTOM
-        ================================= */
+
+        /* SIDEBAR BOTTOM */
+
         .sidebar-bottom {
             margin-top: auto;
             padding-top: 22px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
+
         .employee-info {
             padding: 0 11px 16px;
         }
+
         .employee-info strong {
             display: block;
             margin-bottom: 4px;
             font-size: 12px;
         }
+
         .employee-info span {
             color: #8fa5b5;
             font-size: 10px;
         }
+
         .logout-btn {
             width: 100%;
             padding: 10px;
@@ -165,20 +183,21 @@
             font-size: 11px;
             font-weight: bold;
         }
+
         .logout-btn:hover {
             background: var(--danger);
             border-color: var(--danger);
         }
-        /* ================================
-           MAIN
-        ================================= */
+
+        /* MAIN */
+
         .main {
             grid-column: 2;
             min-width: 0;
         }
-        /* ================================
-           TOPBAR
-        ================================= */
+
+        /* TOPBAR */
+
         .topbar {
             height: 70px;
             padding: 0 30px;
@@ -188,15 +207,18 @@
             justify-content: space-between;
             align-items: center;
         }
+
         .topbar-left h2 {
             margin-bottom: 3px;
             color: var(--primary);
             font-size: 19px;
         }
+
         .topbar-left p {
             color: var(--muted);
             font-size: 10px;
         }
+
         .employee-badge {
             padding: 7px 11px;
             border: 1px solid #cbdce7;
@@ -206,14 +228,15 @@
             font-size: 10px;
             font-weight: bold;
         }
-        /* ================================
-           CONTENT
-        ================================= */
+
+        /* CONTENT */
+
         .content {
             max-width: 1500px;
             margin: auto;
             padding: 28px 30px 45px;
         }
+
         .page-heading {
             margin-bottom: 20px;
             display: flex;
@@ -221,17 +244,20 @@
             align-items: flex-end;
             gap: 20px;
         }
+
         .page-heading h1 {
             margin-bottom: 6px;
             color: var(--text);
             font-size: 24px;
         }
+
         .page-heading p {
             max-width: 720px;
             color: var(--muted);
             font-size: 11px;
             line-height: 1.6;
         }
+
         .back-btn {
             min-height: 38px;
             padding: 0 15px;
@@ -246,12 +272,13 @@
             font-weight: bold;
             white-space: nowrap;
         }
+
         .back-btn:hover {
             background: #f6f8fa;
         }
-        /* ================================
-           ALERT
-        ================================= */
+
+        /* ALERT */
+
         .alert {
             margin-bottom: 16px;
             padding: 13px 15px;
@@ -259,21 +286,23 @@
             font-size: 10px;
             line-height: 1.6;
         }
+
         .alert-success {
             background: #edf8f2;
             border: 1px solid #badfc9;
             border-left: 4px solid var(--success);
             color: #17643d;
         }
+
         .alert-error {
             background: #fff0f1;
             border: 1px solid #efc0c5;
             border-left: 4px solid var(--danger);
             color: #a52a36;
         }
-        /* ================================
-           SEARCH
-        ================================= */
+
+        /* SEARCH */
+
         .search-card {
             margin-bottom: 16px;
             padding: 18px 20px;
@@ -282,26 +311,32 @@
             background: white;
             box-shadow: 0 3px 12px rgba(20, 45, 65, 0.04);
         }
+
         .search-header {
             margin-bottom: 14px;
         }
+
         .search-header h3 {
             margin-bottom: 4px;
             color: var(--primary);
             font-size: 13px;
         }
+
         .search-header p {
             color: var(--muted);
             font-size: 9px;
         }
+
         .search-form {
             display: flex;
             gap: 9px;
         }
+
         .search-input-wrap {
             position: relative;
             flex: 1;
         }
+
         .search-icon {
             position: absolute;
             top: 50%;
@@ -311,6 +346,7 @@
             transform: translateY(-50%);
             color: #87949d;
         }
+
         .search-icon svg {
             width: 16px;
             height: 16px;
@@ -318,6 +354,7 @@
             stroke: currentColor;
             stroke-width: 1.8;
         }
+
         .search-form input {
             width: 100%;
             height: 43px;
@@ -328,11 +365,13 @@
             color: #394b58;
             font-size: 10px;
         }
+
         .search-form input:focus {
             outline: none;
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(0, 59, 112, 0.06);
         }
+
         .search-btn,
         .reset-btn {
             min-height: 43px;
@@ -345,26 +384,30 @@
             font-weight: 800;
             white-space: nowrap;
         }
+
         .search-btn {
             border: none;
             background: var(--secondary);
             color: var(--primary-dark);
             cursor: pointer;
         }
+
         .search-btn:hover {
             background: #ffc31a;
         }
+
         .reset-btn {
             border: 1px solid var(--border);
             background: white;
             color: var(--primary);
         }
+
         .reset-btn:hover {
             background: #f6f8fa;
         }
-        /* ================================
-           SUMMARY
-        ================================= */
+
+        /* SUMMARY */
+
         .summary {
             margin-bottom: 16px;
             padding: 12px 15px;
@@ -375,13 +418,14 @@
             color: #526b7a;
             font-size: 10px;
         }
+
         .summary strong {
             color: var(--primary);
             font-size: 12px;
         }
-        /* ================================
-           TABLE PANEL
-        ================================= */
+
+        /* TABLE PANEL */
+
         .panel {
             background: white;
             border: 1px solid var(--border);
@@ -389,6 +433,7 @@
             box-shadow: 0 3px 12px rgba(20, 45, 65, 0.04);
             overflow: hidden;
         }
+
         .panel-header {
             min-height: 64px;
             padding: 16px 19px;
@@ -398,15 +443,18 @@
             align-items: center;
             gap: 20px;
         }
+
         .panel-header h3 {
             margin-bottom: 4px;
             color: var(--primary);
             font-size: 13px;
         }
+
         .panel-header p {
             color: var(--muted);
             font-size: 9px;
         }
+
         .count-box {
             padding: 6px 10px;
             border-radius: 5px;
@@ -415,21 +463,24 @@
             font-size: 9px;
             font-weight: bold;
         }
-        /* ================================
-           TABLE
-        ================================= */
+
+        /* TABLE */
+
         .table-wrapper {
             width: 100%;
             overflow-x: auto;
         }
+
         table {
             width: 100%;
             min-width: 1680px;
             border-collapse: collapse;
         }
+
         thead {
             background: #f8fafc;
         }
+
         th {
             padding: 12px 11px;
             text-align: left;
@@ -440,6 +491,7 @@
             white-space: nowrap;
             text-transform: uppercase;
         }
+
         td {
             padding: 13px 11px;
             border-bottom: 1px solid #edf0f2;
@@ -447,15 +499,17 @@
             font-size: 9px;
             vertical-align: middle;
         }
+
         tbody tr:hover {
             background: #fbfcfd;
         }
+
         tbody tr:last-child td {
             border-bottom: none;
         }
-        /* ================================
-           TICKET INFO
-        ================================= */
+
+        /* TICKET INFO */
+
         .ticket-code {
             margin-bottom: 4px;
             color: var(--primary);
@@ -463,11 +517,13 @@
             font-weight: 800;
             white-space: nowrap;
         }
+
         .booking-code {
             color: var(--muted);
             font-size: 8px;
             white-space: nowrap;
         }
+
         .passenger-name {
             margin-bottom: 4px;
             color: var(--primary-dark);
@@ -475,14 +531,17 @@
             font-weight: 700;
             white-space: nowrap;
         }
+
         .passenger-phone {
             color: var(--muted);
             font-size: 8px;
         }
+
         .flight-code {
             color: var(--primary);
             font-weight: 800;
         }
+
         .route-code {
             display: block;
             margin-bottom: 3px;
@@ -490,34 +549,40 @@
             font-weight: 800;
             white-space: nowrap;
         }
+
         .route-city {
             color: var(--muted);
             font-size: 8px;
             white-space: nowrap;
         }
+
         .flight-date {
             color: #435461;
             font-weight: 700;
             white-space: nowrap;
         }
+
         .flight-time {
             display: block;
             margin-top: 3px;
             color: var(--muted);
             font-size: 8px;
         }
+
         .check-in-time {
             min-width: 145px;
             color: #17643d;
             font-weight: 700;
             white-space: nowrap;
         }
+
         .check-in-unavailable {
             color: var(--muted);
             font-size: 8px;
             font-weight: normal;
             white-space: nowrap;
         }
+
         .seat-number {
             min-width: 31px;
             padding: 5px 7px;
@@ -529,24 +594,27 @@
             color: var(--primary);
             font-weight: 800;
         }
+
         .price {
             color: #364c59;
             font-weight: 700;
             white-space: nowrap;
         }
+
         .baggage-weight {
             color: var(--primary-dark);
             font-weight: 800;
             white-space: nowrap;
         }
+
         .baggage-price {
             color: #9b7200;
             font-weight: 800;
             white-space: nowrap;
         }
-        /* ================================
-           BADGES
-        ================================= */
+
+        /* BADGES */
+
         .badge {
             padding: 5px 8px;
             display: inline-flex;
@@ -556,35 +624,41 @@
             font-weight: bold;
             white-space: nowrap;
         }
+
         .badge-vip {
             background: #fff8df;
             color: #856700;
             border: 1px solid #ead58e;
         }
+
         .badge-economy {
             background: var(--primary-light);
             color: var(--primary);
             border: 1px solid #c8dce8;
         }
+
         .status-active {
             background: #fff8df;
             color: #7a6000;
         }
+
         .status-used {
             background: #edf8f2;
             color: #17643d;
         }
+
         .status-cancelled {
             background: #fff0f1;
             color: #b02a37;
         }
+
         .status-pending {
             background: #f0f2f4;
             color: #68747c;
         }
-        /* ================================
-           ACTIONS
-        ================================= */
+
+        /* ACTIONS */
+
         .confirm-btn,
         .done-btn {
             min-height: 38px;
@@ -598,27 +672,31 @@
             justify-content: center;
             text-decoration: none;
         }
+
         .confirm-btn {
             border: none;
             background: var(--success);
             color: white;
             cursor: pointer;
         }
+
         .confirm-btn:hover {
             background: #157347;
         }
+
         .done-btn {
             border: 1px solid #bddfc9;
             background: #edf8f2;
             color: #17643d;
         }
-        /* ================================
-           EMPTY
-        ================================= */
+
+        /* EMPTY */
+
         .empty {
             padding: 52px 20px;
             text-align: center;
         }
+
         .empty-icon {
             width: 48px;
             height: 48px;
@@ -630,6 +708,7 @@
             align-items: center;
             justify-content: center;
         }
+
         .empty-icon svg {
             width: 23px;
             height: 23px;
@@ -637,35 +716,41 @@
             stroke: currentColor;
             stroke-width: 1.6;
         }
+
         .empty h3 {
             margin-bottom: 7px;
             color: var(--primary-dark);
             font-size: 14px;
         }
+
         .empty p {
             margin-bottom: 13px;
             color: var(--muted);
             font-size: 9px;
         }
+
         .empty a {
             color: var(--primary);
             font-size: 9px;
             font-weight: bold;
         }
-        /* ================================
-           FOOTER
-        ================================= */
+
+        /* FOOTER */
+
         .bottom-back {
             margin-top: 20px;
         }
+
         .bottom-back a {
             color: var(--primary);
             font-size: 10px;
             font-weight: bold;
         }
+
         .bottom-back a:hover {
             text-decoration: underline;
         }
+
         .footer {
             margin-top: 28px;
             padding-top: 18px;
@@ -675,33 +760,39 @@
             color: #919ca4;
             font-size: 9px;
         }
-        /* ================================
-           RESPONSIVE
-        ================================= */
+
+        /* RESPONSIVE */
+
         @media (max-width: 900px) {
             .employee-layout {
                 display: block;
             }
+
             .sidebar {
                 position: relative;
                 width: 100%;
                 height: auto;
             }
+
             .menu {
                 grid-template-columns: repeat(2, 1fr);
             }
+
             .main {
                 margin-left: 0;
             }
         }
+
         @media (max-width: 700px) {
             .content {
                 padding: 20px 15px 35px;
             }
+
             .page-heading {
                 align-items: flex-start;
                 flex-direction: column;
             }
+
             .topbar {
                 height: auto;
                 padding: 16px;
@@ -709,36 +800,43 @@
                 align-items: flex-start;
                 flex-direction: column;
             }
+
             .search-form {
                 flex-direction: column;
             }
+
             .search-btn,
             .reset-btn {
                 width: 100%;
             }
+
             .panel-header {
                 align-items: flex-start;
                 flex-direction: column;
             }
+
             .menu {
                 grid-template-columns: 1fr;
             }
         }
-        /* ================================
-           BỘ LỌC TRA CỨU VÉ
-        ================================= */
+
+        /* BỘ LỌC TRA CỨU VÉ */
+
         .search-form.ticket-filter-form {
             display: block;
         }
+
         .ticket-filter-grid {
             display: grid;
             grid-template-columns: 2fr 1.1fr 1.2fr 1.5fr 1fr;
             gap: 14px;
             align-items: end;
         }
+
         .ticket-filter-field {
             min-width: 0;
         }
+
         .ticket-filter-field label {
             display: block;
             margin-bottom: 7px;
@@ -746,6 +844,7 @@
             font-size: 10px;
             font-weight: bold;
         }
+
         .ticket-filter-field select,
         .ticket-filter-field input[type="date"] {
             width: 100%;
@@ -758,48 +857,59 @@
             font-family: inherit;
             font-size: 10px;
         }
+
         .ticket-filter-field select:focus,
         .ticket-filter-field input[type="date"]:focus {
             outline: none;
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(0, 59, 112, 0.06);
         }
+
         .ticket-filter-actions {
             display: flex;
             gap: 9px;
             margin-top: 16px;
         }
+
         .confirmation-panel {
             margin-bottom: 20px;
         }
+
         .confirmation-summary {
             display: flex;
             flex-wrap: wrap;
             gap: 10px 24px;
         }
+
         @media (max-width: 1200px) {
             .ticket-filter-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
             }
         }
+
         @media (max-width: 700px) {
             .ticket-filter-grid {
                 grid-template-columns: 1fr;
             }
+
             .ticket-filter-actions {
                 flex-direction: column;
             }
         }
     </style>
 </head>
+
 <body>
+
 @php
     $selectedFlightDate = request('flight_date', '');
+
     $selectedFlightDate = is_string($selectedFlightDate)
         ? trim($selectedFlightDate)
         : '';
 
     $selectedTicketStatus = request('ticket_status', '');
+
     $selectedTicketStatus = in_array(
         $selectedTicketStatus,
         ['active', 'used'],
@@ -809,11 +919,13 @@
         : '';
 
     $selectedFlightId = request('flight_id', '');
+
     $selectedFlightId = is_string($selectedFlightId)
         ? trim($selectedFlightId)
         : '';
 
     $selectedSeatClass = request('seat_class', '');
+
     $selectedSeatClass = in_array(
         $selectedSeatClass,
         ['economy', 'vip'],
@@ -836,6 +948,7 @@
         $selectedFlightId,
         $selectedSeatClass
     ) {
+
         if (
             $selectedFlightDate !== '' &&
             (
@@ -870,6 +983,7 @@
         }
 
         return true;
+
     })->values();
 
     $unconfirmedTickets = $filteredTickets
@@ -887,10 +1001,13 @@
 @endphp
 
 <div class="employee-layout">
-    {{-- ========================= --}}
+
+    {{-- ============================================= --}}
     {{-- SIDEBAR --}}
-    {{-- ========================= --}}
+    {{-- ============================================= --}}
+
     <aside class="sidebar">
+
         <a
             href="{{ route('nhanvien.trang-chu') }}"
             class="logo"
@@ -907,7 +1024,9 @@
         </div>
 
         <nav class="menu">
+
             {{-- TỔNG QUAN --}}
+
             <a
                 href="{{ route('nhanvien.trang-chu') }}"
                 class="menu-link"
@@ -920,10 +1039,12 @@
                         <rect x="14" y="14" width="7" height="7"/>
                     </svg>
                 </span>
+
                 Tổng quan
             </a>
 
             {{-- TRA CỨU VÉ --}}
+
             <a
                 href="{{ route('nhanvien.tickets.index') }}"
                 class="menu-link active"
@@ -935,10 +1056,12 @@
                         <path d="M8 13h5"/>
                     </svg>
                 </span>
+
                 Tra cứu vé
             </a>
 
             {{-- HÀNH KHÁCH --}}
+
             <a
                 href="{{ route('nhanvien.passengers.unchecked') }}"
                 class="menu-link"
@@ -950,10 +1073,12 @@
                         <path d="M16 11a4 4 0 0 1 5 4"/>
                     </svg>
                 </span>
+
                 Hành khách chưa kiểm tra
             </a>
 
             {{-- FLIGHT --}}
+
             <a
                 href="{{ route('nhanvien.flights.index') }}"
                 class="menu-link"
@@ -963,57 +1088,68 @@
                         <path d="M2 16l20-5-20-5 3 5-3 5z"/>
                     </svg>
                 </span>
+
                 Danh sách chuyến bay
             </a>
-            
-<a
-    href="{{ route('profile.edit') }}"
-    class="menu-link {{ request()->routeIs('profile.edit') ? 'active' : '' }}"
-    @if(request()->routeIs('profile.edit')) aria-current="page" @endif
->
-    <span class="menu-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
-        </svg>
-    </span>
 
-    <span>Thông tin cá nhân</span>
-</a>
+            <a
+                href="{{ route('profile.edit') }}"
+                class="menu-link {{ request()->routeIs('profile.edit') ? 'active' : '' }}"
+                @if(request()->routeIs('profile.edit'))
+                    aria-current="page"
+                @endif
+            >
+                <span class="menu-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+                    </svg>
+                </span>
 
-<a
-    href="{{ route('nhanvien.tickets.statistics') }}"
-    class="menu-link"
->
-    <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-            <path d="M4 20V11"/>
-            <path d="M10 20V5"/>
-            <path d="M16 20V14"/>
-            <path d="M22 20V8"/>
-        </svg>
-    </span>
+                <span>Thông tin cá nhân</span>
+            </a>
 
-    Thống kê vé
-</a>
+            <a
+                href="{{ route('nhanvien.tickets.statistics') }}"
+                class="menu-link"
+            >
+                <span class="menu-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 20V11"/>
+                        <path d="M10 20V5"/>
+                        <path d="M16 20V14"/>
+                        <path d="M22 20V8"/>
+                    </svg>
+                </span>
+
+                Thống kê vé
+            </a>
+
             {{-- FACE --}}
+
         </nav>
 
         {{-- EMPLOYEE INFO --}}
+
         <div class="sidebar-bottom">
+
             <div class="employee-info">
+
                 <strong>
                     {{ auth()->user()->name }}
                 </strong>
+
                 <span>
                     Nhân viên sân bay
                 </span>
+
             </div>
 
             <form
                 action="{{ route('dang-xuat') }}"
                 method="POST"
             >
+
                 @csrf
 
                 <button
@@ -1022,43 +1158,79 @@
                 >
                     Đăng xuất
                 </button>
+
             </form>
+
         </div>
+
     </aside>
 
-    {{-- ========================= --}}
+    {{-- ============================================= --}}
     {{-- MAIN --}}
-    {{-- ========================= --}}
+    {{-- ============================================= --}}
+
     <main class="main">
+
         {{-- TOPBAR --}}
+
         <header class="topbar">
+
             <div class="topbar-left">
+
                 <h2>
                 </h2>
+
                 <p>
                     Tra cứu và xác nhận thông tin vé hành khách
                 </p>
+
             </div>
 
-            <span class="employee-badge">
-                NHÂN VIÊN
-            </span>
+            {{-- ============================================= --}}
+            {{-- PHẦN ĐỒNG BỘ THÔNG BÁO ĐÃ CHỈNH SỬA --}}
+            {{-- ============================================= --}}
+
+            <div
+                data-vj-staff-notice-layout="1"
+                style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-end;
+                    gap: 12px;
+                    flex-shrink: 0;
+                "
+            >
+
+                <span class="employee-badge">
+                    NHÂN VIÊN
+                </span>
+
+                @include('nhanvien.partials.notifications')
+
+            </div>
+
         </header>
 
         <div class="content">
-            {{-- ========================= --}}
+
+            {{-- ============================================= --}}
             {{-- PAGE HEADING --}}
-            {{-- ========================= --}}
+            {{-- ============================================= --}}
+
             <div class="page-heading">
+
                 <div>
+
                     <h1>
                         Tra cứu vé
                     </h1>
+
                     <p>
                         Danh sách các vé đã thanh toán.
                         Có thể tìm kiếm bằng mã vé,
                         mã đặt vé, tên hành khách hoặc CCCD / Hộ chiếu.
                     </p>
+
                 </div>
 
                 <a
@@ -1067,35 +1239,50 @@
                 >
                     ← Quay lại trang nhân viên
                 </a>
+
             </div>
 
-            {{-- ========================= --}}
+            {{-- ============================================= --}}
             {{-- ALERT --}}
-            {{-- ========================= --}}
+            {{-- ============================================= --}}
+
             @if(session('success'))
+
                 <div class="alert alert-success">
+
                     {{ session('success') }}
+
                 </div>
+
             @endif
 
             @if(session('error'))
+
                 <div class="alert alert-error">
+
                     {{ session('error') }}
+
                 </div>
+
             @endif
 
-            {{-- ========================= --}}
+            {{-- ============================================= --}}
             {{-- SEARCH --}}
-            {{-- ========================= --}}
+            {{-- ============================================= --}}
+
             <section class="search-card">
+
                 <div class="search-header">
+
                     <h3>
                         Tìm kiếm và lọc vé
                     </h3>
+
                     <p>
                         Kết hợp từ khóa, ngày bay, trạng thái xác nhận,
                         chuyến bay và hạng ghế để lọc danh sách vé.
                     </p>
+
                 </div>
 
                 <form
@@ -1103,18 +1290,26 @@
                     method="GET"
                     class="search-form ticket-filter-form"
                 >
+
                     <div class="ticket-filter-grid">
+
+                        {{-- TÌM KIẾM --}}
+
                         <div class="ticket-filter-field">
+
                             <label for="keyword">
                                 Tìm kiếm
                             </label>
 
                             <div class="search-input-wrap">
+
                                 <span class="search-icon">
+
                                     <svg viewBox="0 0 24 24">
                                         <circle cx="11" cy="11" r="7"/>
                                         <path d="M20 20l-4-4"/>
                                     </svg>
+
                                 </span>
 
                                 <input
@@ -1124,10 +1319,15 @@
                                     value="{{ $keyword ?? '' }}"
                                     placeholder="Mã vé, mã đặt vé, tên hoặc CCCD..."
                                 >
+
                             </div>
+
                         </div>
 
+                        {{-- NGÀY BAY --}}
+
                         <div class="ticket-filter-field">
+
                             <label for="flight_date">
                                 Ngày bay
                             </label>
@@ -1138,9 +1338,13 @@
                                 name="flight_date"
                                 value="{{ $selectedFlightDate }}"
                             >
+
                         </div>
 
+                        {{-- TRẠNG THÁI CHECK-IN --}}
+
                         <div class="ticket-filter-field">
+
                             <label for="ticket_status">
                                 Trạng thái Check-in
                             </label>
@@ -1149,6 +1353,7 @@
                                 id="ticket_status"
                                 name="ticket_status"
                             >
+
                                 <option value="">
                                     Tất cả
                                 </option>
@@ -1166,10 +1371,15 @@
                                 >
                                     Đã check_in
                                 </option>
+
                             </select>
+
                         </div>
 
+                        {{-- CHUYẾN BAY --}}
+
                         <div class="ticket-filter-field">
+
                             <label for="flight_id">
                                 Chuyến bay
                             </label>
@@ -1178,25 +1388,38 @@
                                 id="flight_id"
                                 name="flight_id"
                             >
+
                                 <option value="">
                                     Tất cả chuyến bay
                                 </option>
 
                                 @foreach($flightFilterOptions as $flightOption)
+
                                     <option
                                         value="{{ $flightOption->id }}"
                                         {{ $selectedFlightId === (string) $flightOption->id ? 'selected' : '' }}
                                     >
+
                                         {{ $flightOption->flight_code }}
+
                                         - {{ $flightOption->departureAirport->city ?? '---' }}
+
                                         → {{ $flightOption->arrivalAirport->city ?? '---' }}
+
                                         ({{ \Carbon\Carbon::parse($flightOption->flight_date)->format('d/m/Y') }})
+
                                     </option>
+
                                 @endforeach
+
                             </select>
+
                         </div>
 
+                        {{-- HẠNG GHẾ --}}
+
                         <div class="ticket-filter-field">
+
                             <label for="seat_class">
                                 Hạng ghế
                             </label>
@@ -1205,6 +1428,7 @@
                                 id="seat_class"
                                 name="seat_class"
                             >
+
                                 <option value="">
                                     Tất cả
                                 </option>
@@ -1222,11 +1446,15 @@
                                 >
                                     VIP
                                 </option>
+
                             </select>
+
                         </div>
+
                     </div>
 
                     <div class="ticket-filter-actions">
+
                         <button
                             type="submit"
                             class="search-btn"
@@ -1240,33 +1468,55 @@
                         >
                             Đặt lại bộ lọc
                         </a>
+
                     </div>
+
                 </form>
+
             </section>
 
-            {{-- ========================= --}}
+            {{-- ============================================= --}}
             {{-- SUMMARY --}}
-            {{-- ========================= --}}
+            {{-- ============================================= --}}
+
             <div class="summary confirmation-summary">
+
                 <span>
+
                     Tổng số vé đang hiển thị:
-                    <strong>{{ $filteredTickets->count() }}</strong>
+
+                    <strong>
+                        {{ $filteredTickets->count() }}
+                    </strong>
+
                 </span>
 
                 <span>
+
                     Chưa xác nhận:
-                    <strong>{{ $unconfirmedTickets->count() }}</strong>
+
+                    <strong>
+                        {{ $unconfirmedTickets->count() }}
+                    </strong>
+
                 </span>
 
                 <span>
+
                     Đã xác nhận:
-                    <strong>{{ $confirmedTickets->count() }}</strong>
+
+                    <strong>
+                        {{ $confirmedTickets->count() }}
+                    </strong>
+
                 </span>
+
             </div>
 
-            {{-- ========================= --}}
+            {{-- ============================================= --}}
             {{-- TABLE --}}
-            {{-- ========================= --}}
+            {{-- ============================================= --}}
+
             @foreach([
                 [
                     'title' => 'Vé chưa xác nhận',
@@ -1279,32 +1529,44 @@
                     'empty' => 'Không có vé đã xác nhận phù hợp',
                 ],
             ] as $ticketSection)
+
                 @php
                     $tableTickets = $ticketSection['tickets'];
                 @endphp
 
                 <section class="panel confirmation-panel">
+
                     <div class="panel-header">
+
                         <div>
+
                             <h3>
                                 {{ $ticketSection['title'] }}
                             </h3>
+
                             <p>
                                 Chỉ hiển thị các vé thuộc
                                 đơn đặt vé đã thanh toán.
                             </p>
+
                         </div>
 
                         <span class="count-box">
                             {{ $tableTickets->count() }} vé
                         </span>
+
                     </div>
 
                     @if($tableTickets->count() > 0)
+
                         <div class="table-wrapper">
+
                             <table>
+
                                 <thead>
+
                                     <tr>
+
                                         <th>STT</th>
                                         <th>Mã vé</th>
                                         <th>Hành khách</th>
@@ -1320,79 +1582,125 @@
                                         <th>Trạng thái</th>
                                         <th>Thời gian check-in</th>
                                         <th>Thao tác</th>
+
                                     </tr>
+
                                 </thead>
 
                                 <tbody>
+
                                 @foreach($tableTickets as $ticket)
+
                                     <tr>
+
                                         {{-- STT --}}
+
                                         <td>
                                             {{ $loop->iteration }}
                                         </td>
 
                                         {{-- TICKET CODE --}}
+
                                         <td>
+
                                             <div class="ticket-code">
                                                 {{ $ticket->ticket_code }}
                                             </div>
 
                                             <div class="booking-code">
+
                                                 Mã đặt:
+
                                                 {{ $ticket->booking->booking_code ?? '---' }}
+
                                             </div>
+
                                         </td>
 
                                         {{-- PASSENGER --}}
+
                                         <td>
+
                                             <div class="passenger-name">
+
                                                 {{ $ticket->passenger_name }}
+
                                             </div>
 
                                             @if($ticket->phone)
+
                                                 <div class="passenger-phone">
+
                                                     {{ $ticket->phone }}
+
                                                 </div>
+
                                             @endif
+
                                         </td>
 
                                         {{-- IDENTITY --}}
+
                                         <td>
+
                                             {{ $ticket->identity_number ?? '---' }}
+
                                         </td>
 
                                         {{-- FLIGHT --}}
+
                                         <td>
+
                                             <span class="flight-code">
+
                                                 {{ $ticket->flight->flight_code ?? '---' }}
+
                                             </span>
+
                                         </td>
 
                                         {{-- ROUTE --}}
+
                                         <td>
+
                                             <span class="route-code">
+
                                                 {{ $ticket->flight->departureAirport->code ?? '---' }}
+
                                                 →
+
                                                 {{ $ticket->flight->arrivalAirport->code ?? '---' }}
+
                                             </span>
 
                                             <span class="route-city">
+
                                                 {{ $ticket->flight->departureAirport->city ?? '---' }}
+
                                                 →
+
                                                 {{ $ticket->flight->arrivalAirport->city ?? '---' }}
+
                                             </span>
+
                                         </td>
 
                                         {{-- DATE --}}
+
                                         <td>
+
                                             @if($ticket->flight)
+
                                                 <span class="flight-date">
+
                                                     {{ \Carbon\Carbon::parse(
                                                         $ticket->flight->flight_date
                                                     )->format('d/m/Y') }}
+
                                                 </span>
 
                                                 <span class="flight-time">
+
                                                     {{
                                                         substr(
                                                             $ticket->flight->departure_time,
@@ -1400,114 +1708,192 @@
                                                             5
                                                         )
                                                     }}
+
                                                 </span>
+
                                             @else
+
                                                 ---
+
                                             @endif
+
                                         </td>
 
                                         {{-- SEAT --}}
+
                                         <td>
+
                                             <span class="seat-number">
+
                                                 {{ $ticket->flightSeat->seat_number ?? '---' }}
+
                                             </span>
+
                                         </td>
 
                                         {{-- CLASS --}}
+
                                         <td>
+
                                             @if($ticket->seat_class === 'vip')
+
                                                 <span class="badge badge-vip">
                                                     VIP
                                                 </span>
+
                                             @else
+
                                                 <span class="badge badge-economy">
                                                     Phổ thông
                                                 </span>
+
                                             @endif
+
                                         </td>
 
                                         {{-- PRICE --}}
+
                                         <td>
+
                                             <span class="price">
+
                                                 {{ number_format(
                                                     $ticket->price,
                                                     0,
                                                     ',',
                                                     '.'
                                                 ) }} đ
+
                                             </span>
+
                                         </td>
 
                                         {{-- BAGGAGE --}}
+
                                         <td>
+
                                             <span class="baggage-weight">
+
                                                 @if((int) $ticket->baggage_weight > 0)
+
                                                     {{ (int) $ticket->baggage_weight }} kg
+
                                                 @else
+
                                                     Không mua thêm
+
                                                 @endif
+
                                             </span>
+
                                         </td>
 
                                         {{-- BAGGAGE PRICE --}}
+
                                         <td>
+
                                             <span class="baggage-price">
+
                                                 {{ number_format(
                                                     (float) $ticket->baggage_price,
                                                     0,
                                                     ',',
                                                     '.'
                                                 ) }} đ
+
                                             </span>
+
                                         </td>
 
                                         {{-- STATUS --}}
+
                                         <td>
+
                                             @if($ticket->ticket_status === 'active')
+
                                                 <span class="badge status-active">
+
                                                     Chưa check-in
+
                                                 </span>
+
                                             @elseif($ticket->ticket_status === 'used')
+
                                                 <span class="badge status-used">
+
                                                     Đã check-in
+
                                                 </span>
+
                                             @elseif($ticket->ticket_status === 'cancelled')
+
                                                 <span class="badge status-cancelled">
+
                                                     Đã hủy
+
                                                 </span>
+
                                             @else
+
                                                 <span class="badge status-pending">
+
                                                     {{ $ticket->ticket_status }}
+
                                                 </span>
+
                                             @endif
+
                                         </td>
 
                                         {{-- CHECK-IN TIME --}}
+
                                         <td>
+
                                             @if($ticket->ticket_status === 'used')
+
                                                 @php
                                                     $checkedInAt = $checkInTimes->get($ticket->id);
                                                 @endphp
 
                                                 @if($checkedInAt)
+
                                                     <span class="check-in-time">
-                                                        {{ \Carbon\Carbon::parse($checkedInAt, config('app.timezone'))->timezone('Asia/Ho_Chi_Minh')->format('d/m/Y H:i:s') }}
+
+                                                        {{ \Carbon\Carbon::parse(
+                                                            $checkedInAt,
+                                                            config('app.timezone')
+                                                        )->timezone('Asia/Ho_Chi_Minh')->format('d/m/Y H:i:s') }}
+
                                                     </span>
+
                                                 @else
+
                                                     <span class="check-in-unavailable">
+
                                                         Chưa có dữ liệu
+
                                                     </span>
+
                                                 @endif
+
                                             @else
+
                                                 <span class="check-in-unavailable">
+
                                                     —
+
                                                 </span>
+
                                             @endif
+
                                         </td>
 
                                         {{-- ACTION --}}
+
                                         <td>
+
                                             @if($ticket->ticket_status === 'active')
+
                                                 <a
                                                     href="{{ route(
                                                         'nhanvien.tickets.verification.choose',
@@ -1515,9 +1901,11 @@
                                                     ) }}"
                                                     class="confirm-btn"
                                                 >
-                                                    Check-in 
+                                                    Check-in
                                                 </a>
+
                                             @elseif($ticket->ticket_status === 'used')
+
                                                 <button
                                                     type="button"
                                                     class="done-btn"
@@ -1525,22 +1913,36 @@
                                                 >
                                                     Đã check-in
                                                 </button>
+
                                             @else
+
                                                 ---
+
                                             @endif
+
                                         </td>
+
                                     </tr>
+
                                 @endforeach
+
                                 </tbody>
+
                             </table>
+
                         </div>
+
                     @else
+
                         <div class="empty">
+
                             <div class="empty-icon">
+
                                 <svg viewBox="0 0 24 24">
                                     <circle cx="11" cy="11" r="7"/>
                                     <path d="M20 20l-4-4"/>
                                 </svg>
+
                             </div>
 
                             <h3>
@@ -1553,32 +1955,49 @@
                             </p>
 
                             <a href="{{ route('nhanvien.tickets.index') }}">
+
                                 Hiện toàn bộ vé
+
                             </a>
+
                         </div>
+
                     @endif
+
                 </section>
+
             @endforeach
 
-            {{-- ========================= --}}
+            {{-- ============================================= --}}
             {{-- BACK --}}
-            {{-- ========================= --}}
+            {{-- ============================================= --}}
+
             <div class="bottom-back">
+
                 <a href="{{ route('nhanvien.trang-chu') }}">
+
                     ← Quay lại trang nhân viên
+
                 </a>
+
             </div>
 
             <footer class="footer">
+
                 <span>
                 </span>
 
                 <span>
                     Tra cứu vé hành khách
                 </span>
+
             </footer>
+
         </div>
+
     </main>
+
 </div>
+
 </body>
 </html>

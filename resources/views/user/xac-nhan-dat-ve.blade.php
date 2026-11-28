@@ -1100,7 +1100,7 @@
 
 <main class="main">
 
-    <div class="steps">
+    <!-- <div class="steps">
         <div class="step done">
             <div class="step-number">1</div>
             <div class="step-text">Chọn chuyến</div>
@@ -1146,7 +1146,7 @@
             <div class="step-number">7</div>
             <div class="step-text">Thanh toán</div>
         </div>
-    </div>
+    </div> -->
 
     @if(session('error'))
         <div class="alert alert-error">

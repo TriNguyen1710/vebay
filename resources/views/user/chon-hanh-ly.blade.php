@@ -19,15 +19,18 @@
             --primary-light: #edf5fb;
             --secondary: #f4b400;
             --white: #ffffff;
-            --background: #f3f6f9;
-            --text: #22313f;
-            --muted: #74818c;
-            --border: #dfe6eb;
+            --background: #f4f7fb;
+            --text: #253647;
+            --muted: #68798c;
+            --border: #dce5ed;
             --success: #198754;
+            --danger: #dc3545;
         }
 
         body {
             font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
             background: var(--background);
             color: var(--text);
         }
@@ -41,129 +44,321 @@
             font-family: inherit;
         }
 
-        .page {
-            min-height: 100vh;
+        button {
+            cursor: pointer;
         }
 
-        .topbar {
-            height: 70px;
-            background: white;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
+        /* =====================================
+           THANH THÔNG TIN VIETJET
+        ===================================== */
+
+        .top-info {
+            background: var(--primary-dark);
+            color: white;
+            font-size: 12px;
         }
 
-        .topbar-inner {
-            width: min(1100px, calc(100% - 40px));
+        .top-info-inner {
+            max-width: 1240px;
+            min-height: 36px;
             margin: auto;
+            padding: 0 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 15px;
+        }
+
+        .top-info-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
             gap: 20px;
+        }
+
+        .top-info a {
+            color: white;
+        }
+
+        .top-info a:hover {
+            color: #ffd568;
+        }
+
+        /* =====================================
+           HEADER VÀ MENU
+        ===================================== */
+
+        .site-header {
+            position: relative;
+            z-index: 4;
+            background: white;
+            box-shadow: 0 3px 15px rgba(0, 32, 61, .08);
+        }
+
+        .navbar {
+            max-width: 1240px;
+            min-height: 76px;
+            margin: auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
         }
 
         .brand {
             color: var(--primary);
-            font-size: 23px;
+            font-size: 27px;
             font-weight: 800;
+            letter-spacing: -1px;
+            white-space: nowrap;
         }
 
         .brand span {
             color: var(--secondary);
         }
 
-        .back-btn {
-            min-height: 38px;
-            padding: 0 16px;
-            border-radius: 6px;
-            background: var(--primary);
-            color: white;
-            display: inline-flex;
+        .nav-menu,
+        .nav-actions {
+            display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: bold;
         }
+
+        .nav-actions {
+            gap: 13px;
+        }
+
+        .nav-link {
+            display: inline-block;
+            color: #344354;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 26px 14px;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+            border-bottom-color: var(--secondary);
+        }
+
+        .user-name {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .logout-btn {
+            padding: 9px 14px;
+            background: var(--danger);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .login-link {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* =====================================
+           BANNER MÁY BAY
+        ===================================== */
+
+        .page-banner {
+            min-height: 232px;
+            color: white;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0, 31, 58, .96),
+                    rgba(0, 59, 112, .58)
+                ),
+                url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1800&q=85');
+
+            background-size: cover;
+            background-position: center;
+        }
+
+        .banner-inner {
+            max-width: 1240px;
+            margin: auto;
+            padding: 38px 20px 90px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+
+        .breadcrumb a {
+            color: #ffd568;
+        }
+
+        .breadcrumb span {
+            color: #e0e9f3;
+        }
+
+        .page-banner h1 {
+            font-size: 34px;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+        .page-banner p {
+            max-width: 660px;
+            color: #e1ebf3;
+            font-size: 14px;
+        }
+
+        /* =====================================
+           NỘI DUNG CHÍNH
+        ===================================== */
 
         .content {
             width: min(1100px, calc(100% - 40px));
-            margin: auto;
-            padding: 32px 0 50px;
+            position: relative;
+            z-index: 2;
+            margin: -49px auto 0;
+            padding-bottom: 54px;
         }
 
         .page-heading {
-            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 23px 27px;
+            margin-bottom: 22px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 6px 24px rgba(0, 34, 65, .075);
         }
 
-        .page-heading h1 {
-            color: var(--primary-dark);
-            font-size: 28px;
-            margin-bottom: 7px;
+        .eyebrow {
+            display: block;
+            margin-bottom: 5px;
+            color: #a27700;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+        }
+
+        .page-heading h2 {
+            color: var(--primary);
+            font-size: 21px;
         }
 
         .page-heading p {
             color: var(--muted);
-            font-size: 12px;
+            font-size: 13px;
+            margin-top: 3px;
         }
+
+        .step-pill {
+            padding: 11px 15px;
+            background: #f4f9fd;
+            border: 1px solid #d8e7f3;
+            border-radius: 7px;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* =====================================
+           KHUNG CHỌN HÀNH LÝ
+        ===================================== */
 
         .card {
             background: white;
             border: 1px solid var(--border);
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(20, 45, 65, .04);
+            border-radius: 12px;
             overflow: hidden;
             margin-bottom: 22px;
+            box-shadow: 0 5px 22px rgba(0, 35, 69, .055);
         }
 
         .card-header {
-            padding: 19px 22px;
-            border-bottom: 1px solid #e8edf1;
+            position: relative;
+            padding: 22px 26px 19px;
+            border-bottom: 1px solid #e8edf3;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20px;
+            bottom: 20px;
+            width: 4px;
+            background: var(--secondary);
+            border-radius: 0 3px 3px 0;
         }
 
         .card-header h2 {
             color: var(--primary);
-            font-size: 16px;
-            margin-bottom: 5px;
+            font-size: 18px;
+            margin-bottom: 4px;
         }
 
         .card-header p {
             color: var(--muted);
-            font-size: 10px;
+            font-size: 12px;
         }
 
         .card-body {
-            padding: 22px;
+            padding: 26px;
         }
+
+        /* =====================================
+           HÀNH LÝ XÁCH TAY
+        ===================================== */
 
         .carry-on-box {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            gap: 20px;
-            padding: 18px;
-            border: 1px solid #cfe0eb;
-            border-radius: 8px;
-            background: var(--primary-light);
+            justify-content: space-between;
+            gap: 18px;
+            padding: 19px 22px;
+            border: 1px solid #d8e7f3;
+            border-radius: 9px;
+            background: #f3f8fc;
         }
 
         .carry-on-title {
-            color: var(--primary-dark);
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 5px;
+            color: var(--primary);
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 3px;
         }
 
         .carry-on-text {
-            color: #607280;
-            font-size: 11px;
+            color: #61778a;
+            font-size: 12px;
         }
 
         .carry-on-weight {
             color: var(--primary);
-            font-size: 22px;
+            font-size: 23px;
             font-weight: 800;
             white-space: nowrap;
         }
+
+        /* =====================================
+           CHIỀU ĐI VÀ CHIỀU VỀ
+        ===================================== */
 
         .trip-section {
             margin-bottom: 26px;
@@ -174,70 +369,109 @@
         }
 
         .trip-title {
-            margin-bottom: 13px;
-            color: var(--primary-dark);
-            font-size: 14px;
-            font-weight: bold;
+            margin-bottom: 14px;
+            padding-left: 10px;
+            border-left: 3px solid var(--primary);
+            color: var(--primary);
+            font-size: 15px;
+            font-weight: 800;
         }
+
+        /* =====================================
+           DANH SÁCH GÓI HÀNH LÝ
+        ===================================== */
 
         .packages {
             display: grid;
-            grid-template-columns: repeat(
-                3,
-                minmax(0, 1fr)
-            );
-            gap: 14px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
         }
 
         .package-option {
             position: relative;
+            display: block;
+            min-width: 0;
         }
 
         .package-option input {
             position: absolute;
+            width: 1px;
+            height: 1px;
             opacity: 0;
-            pointer-events: none;
         }
 
         .package-card {
-            min-height: 125px;
-            padding: 17px;
-            border: 2px solid #e1e7eb;
-            border-radius: 9px;
-            background: white;
-            cursor: pointer;
-            transition: .2s;
+            position: relative;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            gap: 17px;
+            height: 100%;
+            min-height: 154px;
+            padding: 21px 19px;
+            background: white;
+            border: 1px solid #d6e1ea;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .package-card::after {
+            content: '';
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 17px;
+            height: 17px;
+            background: white;
+            border: 2px solid #b3c1ce;
+            border-radius: 50%;
         }
 
         .package-card:hover {
-            border-color: #9db8cb;
+            border-color: #8bb1cf;
+            background: #fbfdff;
         }
 
         .package-option input:checked + .package-card {
+            padding: 20px 18px;
+            background: #f3f8fd;
+            border: 2px solid var(--primary);
+            box-shadow: 0 3px 12px rgba(0, 59, 112, .06);
+        }
+
+        .package-option input:checked + .package-card::after {
             border-color: var(--primary);
-            background: var(--primary-light);
-            box-shadow: 0 0 0 3px rgba(0, 59, 112, .06);
+            background: radial-gradient(
+                circle at center,
+                var(--primary) 0 4px,
+                white 5px
+            );
+        }
+
+        .package-option input:focus-visible + .package-card {
+            outline: 3px solid #98c6ed;
+            outline-offset: 3px;
         }
 
         .package-name {
+            padding-right: 20px;
+            margin-bottom: 6px;
             color: var(--primary-dark);
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 7px;
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1.45;
         }
 
         .package-weight {
-            color: #536675;
-            font-size: 11px;
+            color: #697d8d;
+            font-size: 12px;
         }
 
         .package-price {
-            margin-top: 14px;
+            margin-top: auto;
             color: #b42318;
-            font-size: 15px;
+            font-size: 19px;
             font-weight: 800;
         }
 
@@ -246,67 +480,90 @@
         }
 
         .empty {
-            padding: 18px;
-            border: 1px dashed #cbd5dd;
+            padding: 20px;
+            border: 1px dashed #cbd5df;
             border-radius: 8px;
             color: var(--muted);
-            font-size: 11px;
+            font-size: 13px;
             text-align: center;
         }
 
+        /* =====================================
+           TÓM TẮT PHÍ HÀNH LÝ
+        ===================================== */
+
         .summary {
-            margin-top: 22px;
-            padding: 17px 18px;
+            margin-top: 23px;
+            padding: 18px 21px;
+            background: #fffaec;
+            border: 1px solid #f0dfa8;
+            border-left: 4px solid var(--secondary);
             border-radius: 8px;
-            background: #fff9df;
-            border-left: 3px solid var(--secondary);
         }
 
         .summary-row {
             display: flex;
+            align-items: center;
             justify-content: space-between;
             gap: 20px;
-            font-size: 12px;
-            margin-bottom: 8px;
+            padding: 7px 0;
+            border-bottom: 1px solid #eee4c6;
+            font-size: 13px;
         }
 
         .summary-row:last-child {
-            margin-bottom: 0;
+            border-bottom: 0;
+            padding-bottom: 0;
         }
 
         .summary-label {
-            color: #6b6250;
+            color: #685c42;
         }
 
         .summary-value {
-            color: #3d3520;
-            font-weight: bold;
+            color: #293e51;
+            font-weight: 800;
             text-align: right;
         }
 
+        .summary-row:last-child .summary-value {
+            color: #b42318;
+            font-size: 17px;
+        }
+
+        /* =====================================
+           NÚT QUAY LẠI / TIẾP TỤC
+        ===================================== */
+
         .actions {
-            margin-top: 24px;
             display: flex;
             justify-content: flex-end;
-            gap: 10px;
+            gap: 12px;
+            margin-top: 23px;
+            padding-top: 20px;
+            border-top: 1px solid #dfe6ec;
         }
 
         .btn {
-            min-height: 42px;
-            padding: 0 20px;
-            border: 0;
-            border-radius: 6px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: bold;
+            min-height: 46px;
+            padding: 11px 20px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 800;
         }
 
         .btn-secondary {
-            background: #e9eef2;
-            color: #425361;
+            background: white;
+            color: var(--primary);
+            border-color: #bad0e1;
+        }
+
+        .btn-secondary:hover {
+            background: #f1f7fc;
         }
 
         .btn-primary {
@@ -318,137 +575,208 @@
             background: var(--primary-dark);
         }
 
-        /* BỔ SUNG: THÔNG TIN TỪNG HÀNH KHÁCH */
+        /* =====================================
+           NHIỀU HÀNH KHÁCH
+        ===================================== */
 
         .passenger-card-title {
             display: flex;
-            align-items: center;
             justify-content: space-between;
+            align-items: center;
             flex-wrap: wrap;
             gap: 12px;
         }
 
         .passenger-name {
             color: var(--primary);
-            font-size: 16px;
+            font-size: 18px;
             font-weight: 800;
         }
 
         .passenger-number {
             display: inline-block;
-            padding: 7px 12px;
-            background: #edf5fb;
+            padding: 6px 11px;
+            background: #f2f7fb;
+            border: 1px solid #d7e5f0;
+            border-radius: 6px;
             color: var(--primary);
-            border: 1px solid #d4e2ee;
-            border-radius: 20px;
             font-size: 12px;
-            font-weight: bold;
+            font-weight: 700;
         }
 
         .passenger-note {
-            padding: 13px 15px;
-            margin-bottom: 22px;
-            background: #edf5fb;
-            border-left: 3px solid var(--primary);
-            color: #435c70;
-            font-size: 12px;
-            line-height: 1.6;
+            margin-bottom: 21px;
+            padding: 16px 19px;
+            background: #f2f8fc;
+            border: 1px solid #d4e6f2;
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            color: #435b70;
+            font-size: 13px;
+            line-height: 1.7;
         }
 
         .passenger-baggage-total {
-            margin-top: 20px;
-            padding: 13px 15px;
-            background: #f8fafc;
-            border: 1px solid #e1e7eb;
-            border-radius: 7px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 15px;
+            margin-top: 21px;
+            padding: 15px 19px;
+            background: #f7f9fb;
+            border: 1px solid var(--border);
+            border-radius: 8px;
             font-size: 13px;
         }
 
         .passenger-baggage-total strong {
             color: #b42318;
-            font-size: 16px;
-        }
-
-        .alert-error {
-            padding: 13px 15px;
-            margin-bottom: 20px;
-            background: #fdebed;
-            border: 1px solid #efbcc2;
-            border-radius: 7px;
-            color: #842029;
-            font-size: 13px;
-        }
-
-        .alert-error ul {
-            padding-left: 20px;
-            margin-top: 7px;
+            font-size: 18px;
         }
 
         .total-group-box {
-            margin-top: 22px;
-            padding: 18px;
-            border-radius: 8px;
-            background: #fff9df;
-            border: 1px solid #eadca7;
-            border-left: 4px solid var(--secondary);
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 20px;
+            margin-top: 22px;
+            padding: 21px 23px;
+            background: #fff9e8;
+            border: 1px solid #f0dfa8;
+            border-left: 4px solid var(--secondary);
+            border-radius: 9px;
         }
 
         .total-group-box span {
-            color: #5d522e;
-            font-size: 13px;
-            font-weight: bold;
+            color: #62543b;
+            font-size: 14px;
+            font-weight: 700;
         }
 
         .total-group-box strong {
             color: #b42318;
-            font-size: 20px;
+            font-size: 22px;
             font-weight: 800;
         }
 
-        @media (max-width: 800px) {
-            .packages {
-                grid-template-columns: repeat(
-                    2,
-                    minmax(0, 1fr)
-                );
+        /* =====================================
+           LỖI
+        ===================================== */
+
+        .alert-error {
+            margin-bottom: 20px;
+            padding: 15px 17px;
+            background: #fff1f2;
+            border: 1px solid #f0c5cc;
+            border-radius: 8px;
+            color: #992d39;
+            font-size: 13px;
+        }
+
+        .alert-error ul {
+            margin-top: 7px;
+            padding-left: 20px;
+        }
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        .site-footer {
+            padding: 31px 20px;
+            background: #031d33;
+            color: white;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .footer-logo span {
+            color: var(--secondary);
+        }
+
+        .site-footer p {
+            margin-top: 4px;
+            color: #b5c3d0;
+            font-size: 12px;
+        }
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 950px) {
+            .nav-menu {
+                display: none;
             }
         }
 
-        @media (max-width: 560px) {
-            .topbar-inner,
-            .content {
-                width: min(100% - 24px, 1100px);
+        @media (max-width: 760px) {
+            .packages {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
-            .carry-on-box {
-                align-items: flex-start;
-                flex-direction: column;
+            .page-heading {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .top-info {
+                display: none;
+            }
+
+            .navbar {
+                min-height: 66px;
+            }
+
+            .user-name {
+                display: none;
+            }
+
+            .page-banner h1 {
+                font-size: 27px;
+            }
+
+            .banner-inner {
+                padding: 30px 16px 79px;
+            }
+
+            .content {
+                width: calc(100% - 28px);
+            }
+
+            .card-header,
+            .card-body {
+                padding: 19px 17px;
             }
 
             .packages {
                 grid-template-columns: 1fr;
             }
 
-            .actions {
-                flex-direction: column;
+            .package-card {
+                min-height: 130px;
             }
 
-            .btn {
-                width: 100%;
-            }
-
-            .passenger-baggage-total,
-            .total-group-box {
+            .carry-on-box,
+            .total-group-box,
+            .passenger-baggage-total {
                 flex-direction: column;
                 align-items: flex-start;
+            }
+
+            .actions {
+                flex-direction: column-reverse;
+            }
+
+            .btn,
+            .step-pill {
+                width: 100%;
+                text-align: center;
             }
         }
     </style>
@@ -458,62 +786,162 @@
 
 <div class="page">
 
-    {{-- THANH ĐIỀU HƯỚNG --}}
+    {{-- =====================================
+         THANH THÔNG TIN
+    ===================================== --}}
 
-    <header class="topbar">
+    <div class="top-info">
+        <div class="top-info-inner">
 
-        <div class="topbar-inner">
+            <div class="top-info-group">
+                <span>Website đặt vé máy bay trực tuyến</span>
+                <span>Hỗ trợ: 1900 6868</span>
+            </div>
 
-            <a
-                href="{{ route('trang-chu') }}"
-                class="brand"
-            >
+            <div class="top-info-group">
+                @auth
+                    <a href="{{ route('profile.edit') }}">
+                        Thông tin cá nhân
+                    </a>
+
+                    <a href="{{ route('notifications.index') }}">
+                        Thông báo
+                    </a>
+                @endauth
+            </div>
+
+        </div>
+    </div>
+
+    {{-- =====================================
+         MENU CHÍNH
+    ===================================== --}}
+
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="{{ route('trang-chu') }}" class="brand">
                 Viet<span>jet</span>
             </a>
 
-            <a
-                href="{{ route('passenger.create') }}"
-                class="back-btn"
-            >
-                Quay lại
-            </a>
+            <div class="nav-menu">
 
-        </div>
+                <a href="{{ route('trang-chu') }}" class="nav-link">
+                    Trang chủ
+                </a>
 
+                <a href="{{ route('flights.search.form') }}"
+                   class="nav-link active">
+                    Đặt vé
+                </a>
+
+                @auth
+                    <a href="{{ route('tickets.mine') }}" class="nav-link">
+                        Lịch sử vé
+                    </a>
+
+                    <a href="{{ route('notifications.index') }}" class="nav-link">
+                        Thông báo
+                    </a>
+                @endauth
+
+                <a href="{{ route('contact') }}" class="nav-link">
+                    Liên hệ
+                </a>
+
+            </div>
+
+            <div class="nav-actions">
+
+                @auth
+                    <span class="user-name">
+                        {{ auth()->user()->name }}
+                    </span>
+
+                    <form action="{{ route('dang-xuat') }}" method="POST">
+                        @csrf
+
+                        <button type="submit" class="logout-btn">
+                            Đăng xuất
+                        </button>
+                    </form>
+                @else
+                    <a href="{{ route('dang-nhap') }}" class="login-link">
+                        Đăng nhập
+                    </a>
+                @endauth
+
+            </div>
+
+        </nav>
     </header>
 
-    <main class="content">
+    {{-- =====================================
+         BANNER
+    ===================================== --}}
 
-        {{-- TIÊU ĐỀ --}}
+    <section class="page-banner">
 
-        <div class="page-heading">
+        <div class="banner-inner">
+
+            <div class="breadcrumb">
+                <a href="{{ route('trang-chu') }}">Trang chủ</a>
+                <span>/</span>
+                <a href="{{ route('flights.search.form') }}">Đặt vé</a>
+                <span>/</span>
+                <span>Chọn hành lý</span>
+            </div>
 
             <h1>Chọn hành lý</h1>
 
             <p>
-                Chọn hành lý ký gửi phù hợp
-                trước khi tiếp tục quét khuôn mặt.
+                Lựa chọn hành lý ký gửi phù hợp cho từng hành khách
+                trước khi tiếp tục xác thực khuôn mặt.
             </p>
 
         </div>
 
-        {{-- THÔNG BÁO LỖI --}}
+    </section>
+
+    <main class="content">
+
+        {{-- =====================================
+             GIỚI THIỆU TRANG
+        ===================================== --}}
+
+        <section class="page-heading">
+
+            <div>
+                <span class="eyebrow">Dịch vụ bổ sung</span>
+
+                <h2>Thông tin hành lý</h2>
+
+                <p>
+                    Chọn gói hành lý phù hợp.
+                    Bạn có thể không mua thêm hành lý ký gửi.
+                </p>
+            </div>
+
+            <div class="step-pill">
+                Bước tiếp theo: Quét khuôn mặt
+            </div>
+
+        </section>
+
+        {{-- =====================================
+             HIỂN THỊ LỖI
+        ===================================== --}}
 
         @if(session('error'))
-
             <div class="alert-error">
                 {{ session('error') }}
             </div>
-
         @endif
 
         @if($errors->any())
-
             <div class="alert-error">
 
-                <strong>
-                    Vui lòng kiểm tra lại thông tin:
-                </strong>
+                <strong>Vui lòng kiểm tra lại thông tin:</strong>
 
                 <ul>
                     @foreach($errors->all() as $error)
@@ -522,24 +950,22 @@
                 </ul>
 
             </div>
-
         @endif
 
-        {{-- HÀNH LÝ XÁCH TAY MIỄN PHÍ --}}
+        {{-- =====================================
+             HÀNH LÝ XÁCH TAY MIỄN PHÍ
+        ===================================== --}}
 
         @if($carryOn)
 
             <section class="card">
 
                 <div class="card-header">
-
                     <h2>Hành lý xách tay</h2>
-
                     <p>
-                        Hành lý xách tay đã được
-                        bao gồm miễn phí trong vé.
+                        Hành lý xách tay đã được bao gồm
+                        miễn phí trong vé.
                     </p>
-
                 </div>
 
                 <div class="card-body">
@@ -547,17 +973,14 @@
                     <div class="carry-on-box">
 
                         <div>
-
                             <div class="carry-on-title">
                                 Hành lý xách tay miễn phí
                             </div>
 
                             <div class="carry-on-text">
-                                Mỗi hành khách đều có
-                                hành lý xách tay miễn phí.
-                                Bạn không cần thanh toán thêm.
+                                Mỗi hành khách đều có hành lý xách tay
+                                miễn phí. Bạn không cần thanh toán thêm.
                             </div>
-
                         </div>
 
                         <div class="carry-on-weight">
@@ -572,7 +995,10 @@
 
         @endif
 
-        {{-- FORM CHỌN HÀNH LÝ --}}
+        {{-- =====================================
+             FORM CHỌN HÀNH LÝ
+             GIỮ NGUYÊN ROUTE BAGGAGE.STORE
+        ===================================== --}}
 
         <form
             action="{{ route('baggage.store') }}"
@@ -584,8 +1010,34 @@
             @if($passengerCount === 1)
 
                 {{-- =====================================
-                     MỘT HÀNH KHÁCH: GIỮ LUỒNG CŨ
-                ====================================== --}}
+                     MỘT HÀNH KHÁCH
+                     HỖ TRỢ MỘT CHIỀU / KHỨ HỒI
+                ===================================== --}}
+
+                @php
+                    if ($tripType === 'round_trip') {
+                        $singleLegs = [
+                            [
+                                'title' => 'Hành lý chiều đi',
+                                'field' => 'outbound_baggage_package_id',
+                                'saved' => $outboundBaggage['package_id'] ?? '',
+                            ],
+                            [
+                                'title' => 'Hành lý chiều về',
+                                'field' => 'return_baggage_package_id',
+                                'saved' => $returnBaggage['package_id'] ?? '',
+                            ],
+                        ];
+                    } else {
+                        $singleLegs = [
+                            [
+                                'title' => 'Hành lý ký gửi',
+                                'field' => 'baggage_package_id',
+                                'saved' => $singleBaggage['package_id'] ?? '',
+                            ],
+                        ];
+                    }
+                @endphp
 
                 <section class="card">
 
@@ -602,30 +1054,30 @@
 
                     <div class="card-body">
 
-                        @if($tripType === 'round_trip')
-
-                            {{-- CHIỀU ĐI --}}
+                        @foreach($singleLegs as $leg)
 
                             <div class="trip-section">
 
                                 <div class="trip-title">
-                                    Chiều đi
+                                    {{ $leg['title'] }}
                                 </div>
 
                                 <div class="packages">
+
+                                    {{-- KHÔNG MUA THÊM --}}
 
                                     <label class="package-option">
 
                                         <input
                                             type="radio"
-                                            name="outbound_baggage_package_id"
+                                            name="{{ $leg['field'] }}"
                                             value=""
                                             data-price="0"
                                             data-summary="Không mua thêm"
                                             @checked(
                                                 old(
-                                                    'outbound_baggage_package_id',
-                                                    $outboundBaggage['package_id'] ?? ''
+                                                    $leg['field'],
+                                                    $leg['saved']
                                                 ) == ''
                                             )
                                         >
@@ -650,20 +1102,22 @@
 
                                     </label>
 
+                                    {{-- CÁC GÓI HÀNH LÝ TỪ CSDL --}}
+
                                     @foreach($checkedPackages as $package)
 
                                         <label class="package-option">
 
                                             <input
                                                 type="radio"
-                                                name="outbound_baggage_package_id"
+                                                name="{{ $leg['field'] }}"
                                                 value="{{ $package->id }}"
                                                 data-price="{{ $package->price }}"
                                                 data-summary="{{ $package->name }} - {{ $package->weight }}kg"
                                                 @checked(
                                                     old(
-                                                        'outbound_baggage_package_id',
-                                                        $outboundBaggage['package_id'] ?? ''
+                                                        $leg['field'],
+                                                        $leg['saved']
                                                     ) == $package->id
                                                 )
                                             >
@@ -694,198 +1148,23 @@
 
                             </div>
 
-                            {{-- CHIỀU VỀ --}}
+                        @endforeach
 
-                            <div class="trip-section">
-
-                                <div class="trip-title">
-                                    Chiều về
-                                </div>
-
-                                <div class="packages">
-
-                                    <label class="package-option">
-
-                                        <input
-                                            type="radio"
-                                            name="return_baggage_package_id"
-                                            value=""
-                                            data-price="0"
-                                            data-summary="Không mua thêm"
-                                            @checked(
-                                                old(
-                                                    'return_baggage_package_id',
-                                                    $returnBaggage['package_id'] ?? ''
-                                                ) == ''
-                                            )
-                                        >
-
-                                        <div class="package-card package-free">
-
-                                            <div>
-                                                <div class="package-name">
-                                                    Không mua thêm
-                                                </div>
-
-                                                <div class="package-weight">
-                                                    Không có hành lý ký gửi
-                                                </div>
-                                            </div>
-
-                                            <div class="package-price">
-                                                0đ
-                                            </div>
-
-                                        </div>
-
-                                    </label>
-
-                                    @foreach($checkedPackages as $package)
-
-                                        <label class="package-option">
-
-                                            <input
-                                                type="radio"
-                                                name="return_baggage_package_id"
-                                                value="{{ $package->id }}"
-                                                data-price="{{ $package->price }}"
-                                                data-summary="{{ $package->name }} - {{ $package->weight }}kg"
-                                                @checked(
-                                                    old(
-                                                        'return_baggage_package_id',
-                                                        $returnBaggage['package_id'] ?? ''
-                                                    ) == $package->id
-                                                )
-                                            >
-
-                                            <div class="package-card">
-
-                                                <div>
-                                                    <div class="package-name">
-                                                        {{ $package->name }}
-                                                    </div>
-
-                                                    <div class="package-weight">
-                                                        {{ $package->weight }} kg ký gửi
-                                                    </div>
-                                                </div>
-
-                                                <div class="package-price">
-                                                    {{ number_format($package->price, 0, ',', '.') }}đ
-                                                </div>
-
-                                            </div>
-
-                                        </label>
-
-                                    @endforeach
-
-                                </div>
-
-                            </div>
-
-                        @else
-
-                            {{-- MỘT CHIỀU --}}
-
-                            <div class="packages">
-
-                                <label class="package-option">
-
-                                    <input
-                                        type="radio"
-                                        name="baggage_package_id"
-                                        value=""
-                                        data-price="0"
-                                        data-summary="Không mua thêm"
-                                        @checked(
-                                            old(
-                                                'baggage_package_id',
-                                                $singleBaggage['package_id'] ?? ''
-                                            ) == ''
-                                        )
-                                    >
-
-                                    <div class="package-card package-free">
-
-                                        <div>
-                                            <div class="package-name">
-                                                Không mua thêm
-                                            </div>
-
-                                            <div class="package-weight">
-                                                Không có hành lý ký gửi
-                                            </div>
-                                        </div>
-
-                                        <div class="package-price">
-                                            0đ
-                                        </div>
-
-                                    </div>
-
-                                </label>
-
-                                @foreach($checkedPackages as $package)
-
-                                    <label class="package-option">
-
-                                        <input
-                                            type="radio"
-                                            name="baggage_package_id"
-                                            value="{{ $package->id }}"
-                                            data-price="{{ $package->price }}"
-                                            data-summary="{{ $package->name }} - {{ $package->weight }}kg"
-                                            @checked(
-                                                old(
-                                                    'baggage_package_id',
-                                                    $singleBaggage['package_id'] ?? ''
-                                                ) == $package->id
-                                            )
-                                        >
-
-                                        <div class="package-card">
-
-                                            <div>
-                                                <div class="package-name">
-                                                    {{ $package->name }}
-                                                </div>
-
-                                                <div class="package-weight">
-                                                    {{ $package->weight }} kg ký gửi
-                                                </div>
-                                            </div>
-
-                                            <div class="package-price">
-                                                {{ number_format($package->price, 0, ',', '.') }}đ
-                                            </div>
-
-                                        </div>
-
-                                    </label>
-
-                                @endforeach
-
-                            </div>
-
-                        @endif
+                        {{-- KHÔNG CÓ GÓI HÀNH LÝ --}}
 
                         @if($checkedPackages->isEmpty())
 
-                            <div
-                                class="empty"
-                                style="margin-top:16px;"
-                            >
+                            <div class="empty">
                                 Hiện chưa có gói hành lý ký gửi nào
-                                đang được mở bán.
-
-                                Bạn vẫn có thể tiếp tục
-                                mà không mua hành lý ký gửi.
+                                đang được mở bán. Bạn vẫn có thể
+                                tiếp tục mà không mua hành lý ký gửi.
                             </div>
 
                         @endif
 
-                        {{-- TÓM TẮT MỘT HÀNH KHÁCH --}}
+                        {{-- =====================================
+                             TÓM TẮT MỘT HÀNH KHÁCH
+                        ===================================== --}}
 
                         <div class="summary">
 
@@ -964,12 +1243,16 @@
             @else
 
                 {{-- =====================================
-                     NHIỀU HÀNH KHÁCH: 2–5 NGƯỜI
-                ====================================== --}}
+                     NHIỀU HÀNH KHÁCH: 2 - 5 NGƯỜI
+                ===================================== --}}
 
                 <div class="passenger-note">
+
                     Bạn đang đặt vé cho
-                    <strong>{{ $passengerCount }} hành khách</strong>.
+
+                    <strong>
+                        {{ $passengerCount }} hành khách
+                    </strong>.
 
                     Mỗi người được chọn gói hành lý ký gửi riêng.
 
@@ -978,6 +1261,7 @@
                         hành lý chiều đi và chiều về
                         cho từng người.
                     @endif
+
                 </div>
 
                 @for($i = 0; $i < $passengerCount; $i++)
@@ -985,8 +1269,7 @@
                     @php
                         $person = $passengers[$i] ?? [];
 
-                        $savedBaggage =
-                            $passengerBaggage[$i] ?? [];
+                        $savedBaggage = $passengerBaggage[$i] ?? [];
 
                         $selectedOutbound = old(
                             "baggage.$i.outbound_package_id",
@@ -1002,6 +1285,29 @@
                             "baggage.$i.package_id",
                             $savedBaggage['one_way']['package_id'] ?? ''
                         );
+
+                        if ($tripType === 'round_trip') {
+                            $passengerLegs = [
+                                [
+                                    'title' => 'Hành lý chiều đi',
+                                    'field' => "baggage[$i][outbound_package_id]",
+                                    'selected' => $selectedOutbound,
+                                ],
+                                [
+                                    'title' => 'Hành lý chiều về',
+                                    'field' => "baggage[$i][return_package_id]",
+                                    'selected' => $selectedReturn,
+                                ],
+                            ];
+                        } else {
+                            $passengerLegs = [
+                                [
+                                    'title' => 'Hành lý ký gửi',
+                                    'field' => "baggage[$i][package_id]",
+                                    'selected' => $selectedOneWay,
+                                ],
+                            ];
+                        }
                     @endphp
 
                     <section class="card">
@@ -1011,8 +1317,11 @@
                             <div class="passenger-card-title">
 
                                 <h2 class="passenger-name">
+
                                     Hành khách {{ $i + 1 }}:
+
                                     {{ $person['full_name'] ?? 'Chưa có tên' }}
+
                                 </h2>
 
                                 <span class="passenger-number">
@@ -1022,7 +1331,7 @@
 
                             </div>
 
-                            <p style="margin-top:8px;">
+                            <p style="margin-top: 8px;">
                                 Chọn hành lý ký gửi cho hành khách này.
                             </p>
 
@@ -1030,28 +1339,28 @@
 
                         <div class="card-body">
 
-                            @if($tripType === 'round_trip')
-
-                                {{-- CHIỀU ĐI CỦA HÀNH KHÁCH --}}
+                            @foreach($passengerLegs as $leg)
 
                                 <div class="trip-section">
 
                                     <div class="trip-title">
-                                        Hành lý chiều đi
+                                        {{ $leg['title'] }}
                                     </div>
 
                                     <div class="packages">
+
+                                        {{-- KHÔNG MUA THÊM --}}
 
                                         <label class="package-option">
 
                                             <input
                                                 type="radio"
-                                                name="baggage[{{ $i }}][outbound_package_id]"
+                                                name="{{ $leg['field'] }}"
                                                 value=""
                                                 data-price="0"
                                                 data-summary="Không mua thêm"
                                                 data-passenger="{{ $i }}"
-                                                @checked($selectedOutbound == '')
+                                                @checked($leg['selected'] == '')
                                             >
 
                                             <div class="package-card package-free">
@@ -1074,18 +1383,22 @@
 
                                         </label>
 
+                                        {{-- GÓI HÀNH LÝ TRONG CSDL --}}
+
                                         @foreach($checkedPackages as $package)
 
                                             <label class="package-option">
 
                                                 <input
                                                     type="radio"
-                                                    name="baggage[{{ $i }}][outbound_package_id]"
+                                                    name="{{ $leg['field'] }}"
                                                     value="{{ $package->id }}"
                                                     data-price="{{ $package->price }}"
                                                     data-summary="{{ $package->name }} - {{ $package->weight }}kg"
                                                     data-passenger="{{ $i }}"
-                                                    @checked($selectedOutbound == $package->id)
+                                                    @checked(
+                                                        $leg['selected'] == $package->id
+                                                    )
                                                 >
 
                                                 <div class="package-card">
@@ -1114,193 +1427,25 @@
 
                                 </div>
 
-                                {{-- CHIỀU VỀ CỦA HÀNH KHÁCH --}}
-
-                                <div class="trip-section">
-
-                                    <div class="trip-title">
-                                        Hành lý chiều về
-                                    </div>
-
-                                    <div class="packages">
-
-                                        <label class="package-option">
-
-                                            <input
-                                                type="radio"
-                                                name="baggage[{{ $i }}][return_package_id]"
-                                                value=""
-                                                data-price="0"
-                                                data-summary="Không mua thêm"
-                                                data-passenger="{{ $i }}"
-                                                @checked($selectedReturn == '')
-                                            >
-
-                                            <div class="package-card package-free">
-
-                                                <div>
-                                                    <div class="package-name">
-                                                        Không mua thêm
-                                                    </div>
-
-                                                    <div class="package-weight">
-                                                        Không có hành lý ký gửi
-                                                    </div>
-                                                </div>
-
-                                                <div class="package-price">
-                                                    0đ
-                                                </div>
-
-                                            </div>
-
-                                        </label>
-
-                                        @foreach($checkedPackages as $package)
-
-                                            <label class="package-option">
-
-                                                <input
-                                                    type="radio"
-                                                    name="baggage[{{ $i }}][return_package_id]"
-                                                    value="{{ $package->id }}"
-                                                    data-price="{{ $package->price }}"
-                                                    data-summary="{{ $package->name }} - {{ $package->weight }}kg"
-                                                    data-passenger="{{ $i }}"
-                                                    @checked($selectedReturn == $package->id)
-                                                >
-
-                                                <div class="package-card">
-
-                                                    <div>
-                                                        <div class="package-name">
-                                                            {{ $package->name }}
-                                                        </div>
-
-                                                        <div class="package-weight">
-                                                            {{ $package->weight }} kg ký gửi
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="package-price">
-                                                        {{ number_format($package->price, 0, ',', '.') }}đ
-                                                    </div>
-
-                                                </div>
-
-                                            </label>
-
-                                        @endforeach
-
-                                    </div>
-
-                                </div>
-
-                            @else
-
-                                {{-- MỘT CHIỀU CỦA HÀNH KHÁCH --}}
-
-                                <div class="trip-section">
-
-                                    <div class="trip-title">
-                                        Hành lý ký gửi
-                                    </div>
-
-                                    <div class="packages">
-
-                                        <label class="package-option">
-
-                                            <input
-                                                type="radio"
-                                                name="baggage[{{ $i }}][package_id]"
-                                                value=""
-                                                data-price="0"
-                                                data-summary="Không mua thêm"
-                                                data-passenger="{{ $i }}"
-                                                @checked($selectedOneWay == '')
-                                            >
-
-                                            <div class="package-card package-free">
-
-                                                <div>
-                                                    <div class="package-name">
-                                                        Không mua thêm
-                                                    </div>
-
-                                                    <div class="package-weight">
-                                                        Không có hành lý ký gửi
-                                                    </div>
-                                                </div>
-
-                                                <div class="package-price">
-                                                    0đ
-                                                </div>
-
-                                            </div>
-
-                                        </label>
-
-                                        @foreach($checkedPackages as $package)
-
-                                            <label class="package-option">
-
-                                                <input
-                                                    type="radio"
-                                                    name="baggage[{{ $i }}][package_id]"
-                                                    value="{{ $package->id }}"
-                                                    data-price="{{ $package->price }}"
-                                                    data-summary="{{ $package->name }} - {{ $package->weight }}kg"
-                                                    data-passenger="{{ $i }}"
-                                                    @checked($selectedOneWay == $package->id)
-                                                >
-
-                                                <div class="package-card">
-
-                                                    <div>
-                                                        <div class="package-name">
-                                                            {{ $package->name }}
-                                                        </div>
-
-                                                        <div class="package-weight">
-                                                            {{ $package->weight }} kg ký gửi
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="package-price">
-                                                        {{ number_format($package->price, 0, ',', '.') }}đ
-                                                    </div>
-
-                                                </div>
-
-                                            </label>
-
-                                        @endforeach
-
-                                    </div>
-
-                                </div>
-
-                            @endif
+                            @endforeach
 
                             @if($checkedPackages->isEmpty())
 
                                 <div class="empty">
-                                    Hiện chưa có gói hành lý ký gửi
-                                    nào đang mở bán.
-
-                                    Bạn có thể tiếp tục
+                                    Hiện chưa có gói hành lý ký gửi nào
+                                    đang mở bán. Bạn có thể tiếp tục
                                     mà không mua thêm.
                                 </div>
 
                             @endif
 
-                            {{-- TỔNG TIỀN HÀNH LÝ TỪNG NGƯỜI --}}
+                            {{-- TỔNG PHÍ TỪNG HÀNH KHÁCH --}}
 
                             <div class="passenger-baggage-total">
 
                                 <span>
-                                    Tổng phí hành lý
-                                    hành khách {{ $i + 1 }}
+                                    Tổng phí hành lý hành khách
+                                    {{ $i + 1 }}
                                 </span>
 
                                 <strong id="passengerTotal{{ $i }}">
@@ -1315,7 +1460,7 @@
 
                 @endfor
 
-                {{-- TỔNG PHÍ HÀNH LÝ CẢ NHÓM --}}
+                {{-- TỔNG PHÍ CẢ NHÓM --}}
 
                 <div class="total-group-box">
 
@@ -1332,7 +1477,9 @@
 
             @endif
 
-            {{-- NÚT TIẾP TỤC --}}
+            {{-- =====================================
+                 NÚT THAO TÁC
+            ===================================== --}}
 
             <div class="actions">
 
@@ -1347,7 +1494,7 @@
                     type="submit"
                     class="btn btn-primary"
                 >
-                    Tiếp tục quét khuôn mặt
+                    Tiếp tục quét khuôn mặt →
                 </button>
 
             </div>
@@ -1358,9 +1505,29 @@
 
 </div>
 
-{{-- JAVASCRIPT --}}
+{{-- =====================================
+     FOOTER
+===================================== --}}
+
+<footer class="site-footer">
+
+    <div class="footer-logo">
+        Viet<span>jet</span>
+    </div>
+
+    <p>
+        Website đặt vé máy bay tích hợp nhận diện khuôn mặt.
+    </p>
+
+</footer>
+
+{{-- =====================================
+     JAVASCRIPT TÍNH PHÍ HÀNH LÝ
+     GIỮ NGUYÊN XỬ LÝ CŨ
+===================================== --}}
 
 <script>
+
     /*
     |--------------------------------------------------------------------------
     | ĐỊNH DẠNG TIỀN
@@ -1383,14 +1550,18 @@
         let total = 0;
 
         /*
-         * LUỒNG MỘT HÀNH KHÁCH CŨ
+         * LUỒNG MỘT HÀNH KHÁCH
          */
+
         const single = document.querySelector(
             'input[name="baggage_package_id"]:checked'
         );
 
         if (single) {
-            total += Number(single.dataset.price || 0);
+
+            total += Number(
+                single.dataset.price || 0
+            );
 
             const summary = document.getElementById(
                 'singleSummary'
@@ -1400,6 +1571,7 @@
                 summary.textContent =
                     single.dataset.summary;
             }
+
         }
 
         const outbound = document.querySelector(
@@ -1407,6 +1579,7 @@
         );
 
         if (outbound) {
+
             total += Number(
                 outbound.dataset.price || 0
             );
@@ -1419,6 +1592,7 @@
                 summary.textContent =
                     outbound.dataset.summary;
             }
+
         }
 
         const returnBaggage = document.querySelector(
@@ -1426,6 +1600,7 @@
         );
 
         if (returnBaggage) {
+
             total += Number(
                 returnBaggage.dataset.price || 0
             );
@@ -1438,11 +1613,13 @@
                 summary.textContent =
                     returnBaggage.dataset.summary;
             }
+
         }
 
         /*
          * LUỒNG NHIỀU HÀNH KHÁCH
          */
+
         const passengerCount = @json($passengerCount);
 
         if (passengerCount > 1) {
@@ -1466,9 +1643,11 @@
 
                 selectedPackages.forEach(
                     function (input) {
+
                         passengerTotal += Number(
                             input.dataset.price || 0
                         );
+
                     }
                 );
 
@@ -1478,30 +1657,38 @@
                     );
 
                 if (passengerTotalElement) {
+
                     passengerTotalElement.textContent =
                         formatMoney(passengerTotal);
+
                 }
 
                 total += passengerTotal;
+
             }
+
         }
 
         /*
          * TỔNG PHÍ HÀNH LÝ
          */
+
         const totalElement = document.getElementById(
             'totalBaggagePrice'
         );
 
         if (totalElement) {
+
             totalElement.textContent =
                 formatMoney(total);
+
         }
+
     }
 
     /*
     |--------------------------------------------------------------------------
-    | CẬP NHẬT KHI THAY ĐỔI GÓI HÀNH LÝ
+    | CẬP NHẬT KHI CHỌN GÓI HÀNH LÝ
     |--------------------------------------------------------------------------
     */
 
@@ -1523,6 +1710,7 @@
     */
 
     updateSummary();
+
 </script>
 
 </body>

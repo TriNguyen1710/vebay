@@ -685,53 +685,9 @@
 </head>
 <body>
 
-@php
-    $unreadNotificationCount = \App\Models\Notification::where(
-        'user_id',
-        auth()->id()
-    )
-        ->where('status', 'unread')
-        ->count();
 
-    $adminNotifications = \App\Models\Notification::where(
-        'user_id',
-        auth()->id()
-    )
-        ->orderByDesc('created_at')
-        ->take(5)
-        ->get();
 
-    $latestUnreadNotification = \App\Models\Notification::where(
-        'user_id',
-        auth()->id()
-    )
-        ->where('status', 'unread')
-        ->orderByDesc('created_at')
-        ->first();
-@endphp
 
-@if($latestUnreadNotification)
-    <div
-        class="admin-notification-popup"
-        id="adminNotificationPopup"
-    >
-        <div class="admin-notification-popup-header">
-            🔔 THÔNG BÁO MỚI
-        </div>
-
-        <div class="admin-notification-popup-title">
-            {{ $latestUnreadNotification->title }}
-        </div>
-
-        <div class="admin-notification-popup-message">
-            {{ $latestUnreadNotification->message }}
-        </div>
-
-        <div class="admin-notification-popup-time">
-            {{ $latestUnreadNotification->created_at->diffForHumans() }}
-        </div>
-    </div>
-@endif
 
 <div class="admin-layout">
     <aside class="sidebar">
@@ -819,24 +775,7 @@
                 </span>
                 Quản lý vé
 
-                @if($unreadNotificationCount > 0)
-                    <span style="
-                        margin-left: auto;
-                        background: #f4b400;
-                        color: #00294f;
-                        min-width: 22px;
-                        height: 22px;
-                        padding: 0 6px;
-                        border-radius: 11px;
-                        display: inline-flex;
-                        align-items: center;
-                        justify-content: center;
-                        font-size: 10px;
-                        font-weight: 800;
-                    ">
-                        {{ $unreadNotificationCount }}
-                    </span>
-                @endif
+                
             </a>
 
             <a
@@ -991,59 +930,7 @@
             </div>
 
             <div class="topbar-right">
-                <div class="notification-wrapper">
-                    <button
-                        type="button"
-                        class="notification-button"
-                        id="notificationButton"
-                    >
-                        Thông báo
-
-                        @if($unreadNotificationCount > 0)
-                            <span class="notification-count">
-                                {{ $unreadNotificationCount }}
-                            </span>
-                        @endif
-                    </button>
-
-                    <div
-                        class="notification-dropdown"
-                        id="notificationDropdown"
-                    >
-                        <div class="notification-header">
-                            Thông báo
-                        </div>
-
-                        @forelse($adminNotifications as $notification)
-                            <form
-                                action="{{ route('admin.notifications.read', $notification->id) }}"
-                                method="POST"
-                            >
-                                @csrf
-
-                                <button
-                                    type="submit"
-                                    class="notification-item {{ $notification->status === 'unread' ? 'unread' : '' }}"
-                                    style="width: 100%; border: none; text-align: left; cursor: pointer;"
-                                >
-                                    <div class="notification-title">
-                                        {{ $notification->title }}
-                                    </div>
-                                    <div class="notification-message">
-                                        {{ $notification->message }}
-                                    </div>
-                                    <div class="notification-time">
-                                        {{ $notification->created_at->diffForHumans() }}
-                                    </div>
-                                </button>
-                            </form>
-                        @empty
-                            <div class="notification-empty">
-                                Chưa có thông báo.
-                            </div>
-                        @endforelse
-                    </div>
-                </div>
+                @include('admin.partials.notifications')
 
                 <span class="admin-badge">
                     ADMIN
@@ -1759,45 +1646,7 @@
     </main>
 </div>
 
-<script>
-    const notificationButton = document.getElementById('notificationButton');
-    const notificationDropdown = document.getElementById('notificationDropdown');
 
-    if (notificationButton && notificationDropdown) {
-        notificationButton.setAttribute('aria-expanded', 'false');
-        notificationButton.setAttribute('aria-controls', 'notificationDropdown');
-
-        notificationButton.addEventListener('click', function (event) {
-            event.stopPropagation();
-
-            const isOpen = notificationDropdown.classList.toggle('show');
-
-            notificationButton.setAttribute('aria-expanded', String(isOpen));
-        });
-
-        document.addEventListener('click', function (event) {
-            if (!notificationDropdown.contains(event.target)) {
-                notificationDropdown.classList.remove('show');
-                notificationButton.setAttribute('aria-expanded', 'false');
-            }
-        });
-
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape') {
-                notificationDropdown.classList.remove('show');
-                notificationButton.setAttribute('aria-expanded', 'false');
-            }
-        });
-    }
-
-    const adminNotificationPopup = document.getElementById('adminNotificationPopup');
-
-    if (adminNotificationPopup) {
-        setTimeout(function () {
-            adminNotificationPopup.style.display = 'none';
-        }, 5000);
-    }
-</script>
 
 </body>
 </html>

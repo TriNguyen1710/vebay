@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Hủy vé máy bay - Vietjet</title>
 
     <style>
@@ -20,19 +19,19 @@
             --secondary: #f4b400;
             --danger: #dc3545;
             --danger-dark: #b4232f;
-            --background: #f3f6fa;
+            --background: #f4f7fb;
             --white: #ffffff;
-            --text: #243746;
-            --muted: #74818c;
-            --border: #dfe6eb;
+            --text: #253648;
+            --muted: #718096;
+            --border: #dce5ed;
             --success: #198754;
         }
 
         body {
             min-height: 100vh;
-            font-family: Arial, Helvetica, sans-serif;
             background: var(--background);
             color: var(--text);
+            font: 14px/1.6 Arial, Helvetica, sans-serif;
         }
 
         a {
@@ -41,23 +40,65 @@
 
         button,
         input {
-            font-family: inherit;
+            font: inherit;
         }
 
-        /* HEADER */
+        button {
+            cursor: pointer;
+        }
 
-        .header {
+        /* ========================================
+           THANH THÔNG TIN TRÊN CÙNG
+        ======================================== */
+
+        .top-bar {
             background: var(--primary-dark);
             color: white;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.12);
+            font-size: 12px;
         }
 
-        .header-inner {
-            max-width: 1100px;
+        .top-bar-inner {
+            max-width: 1240px;
+            min-height: 36px;
+            padding: 0 20px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .top-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .top-bar a {
+            color: #e6edf5;
+        }
+
+        .top-bar a:hover {
+            color: var(--secondary);
+        }
+
+        /* ========================================
+           HEADER VÀ MENU VIETJET
+        ======================================== */
+
+        .header {
+            position: relative;
+            z-index: 5;
+            background: white;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, .08);
+        }
+
+        .navbar {
+            max-width: 1240px;
             min-height: 76px;
             margin: auto;
-            padding: 0 22px;
-
+            padding: 0 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -65,196 +106,274 @@
         }
 
         .logo {
-            color: white;
-            font-size: 29px;
+            color: var(--primary);
+            font-size: 27px;
             font-weight: 800;
             letter-spacing: -1px;
+            white-space: nowrap;
         }
 
         .logo span {
             color: var(--secondary);
         }
 
-        .back-link {
-            color: #dbe8f2;
+        .nav-menu {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            display: inline-block;
+            padding: 27px 14px;
+            color: #344354;
+            font-size: 14px;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+            border-bottom-color: var(--secondary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-name {
+            color: var(--primary);
             font-size: 13px;
             font-weight: bold;
-            transition: 0.2s;
+            white-space: nowrap;
         }
 
-        .back-link:hover {
-            color: var(--secondary);
+        .logout-btn {
+            padding: 9px 14px;
+            border: 0;
+            border-radius: 6px;
+            background: var(--danger);
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
         }
 
-        /* BANNER */
+        .logout-btn:hover {
+            background: var(--danger-dark);
+        }
+
+        .login-link {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* ========================================
+           BANNER MÁY BAY
+        ======================================== */
 
         .page-banner {
-            min-height: 220px;
+            min-height: 230px;
+            color: white;
             background:
                 linear-gradient(
-                    105deg,
-                    rgba(0, 35, 67, 0.96),
-                    rgba(0, 59, 112, 0.80)
+                    90deg,
+                    rgba(0, 31, 58, .96),
+                    rgba(0, 59, 112, .56)
                 ),
                 url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1800&q=85');
 
             background-size: cover;
             background-position: center;
-            color: white;
         }
 
         .banner-inner {
-            max-width: 1100px;
+            max-width: 1240px;
             margin: auto;
-            padding: 37px 22px 80px;
+            padding: 37px 20px 85px;
         }
 
         .breadcrumb {
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
             gap: 9px;
-            margin-bottom: 17px;
+            margin-bottom: 15px;
             font-size: 12px;
         }
 
         .breadcrumb a {
-            color: #ffd56a;
+            color: #ffd568;
         }
 
         .breadcrumb span {
-            color: #dae7f1;
+            color: #e2ebf3;
         }
 
-        .banner-inner h1 {
-            font-size: 31px;
-            margin-bottom: 10px;
-            font-weight: 800;
+        .page-banner h1 {
+            margin-bottom: 9px;
+            font-size: 34px;
+            line-height: 1.3;
         }
 
-        .banner-inner p {
-            color: #dce9f3;
-            font-size: 13px;
+        .page-banner p {
+            max-width: 720px;
+            color: #e1ebf4;
+            font-size: 14px;
             line-height: 1.7;
-            max-width: 650px;
         }
 
-        /* MAIN */
+        /* ========================================
+           NỘI DUNG CHÍNH
+        ======================================== */
 
         .main {
-            max-width: 970px;
-            margin: -52px auto 70px;
-            padding: 0 20px;
             position: relative;
-            z-index: 5;
+            z-index: 2;
+            max-width: 1140px;
+            margin: -47px auto 65px;
+            padding: 0 20px;
+        }
+
+        .page-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 22px;
+            padding: 23px 25px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 7px 24px rgba(0, 33, 65, .07);
+        }
+
+        .page-summary h2 {
+            color: var(--primary);
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .page-summary p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .back-top {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 41px;
+            padding: 10px 16px;
+            background: white;
+            border: 1px solid #c5d9e8;
+            border-radius: 6px;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .back-top:hover {
+            background: #edf5fb;
+        }
+
+        /* ========================================
+           BỐ CỤC HAI CỘT
+        ======================================== */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 405px;
+            align-items: start;
+            gap: 22px;
+        }
+
+        .left-column {
+            min-width: 0;
         }
 
         .card {
+            margin-bottom: 20px;
             background: white;
             border: 1px solid var(--border);
-            border-radius: 15px;
-            box-shadow: 0 10px 35px rgba(20, 45, 65, 0.09);
+            border-radius: 12px;
             overflow: hidden;
+            box-shadow: 0 4px 18px rgba(0, 35, 68, .045);
         }
 
         .card-header {
-            padding: 25px 29px;
-            background: white;
-            border-bottom: 1px solid #e8edf1;
-        }
-
-        .card-title {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 8px;
-        }
-
-        .card-icon {
-            width: 45px;
-            height: 45px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 11px;
-            background: #fff0f1;
-            color: var(--danger);
-            font-size: 23px;
-            font-weight: bold;
+            padding: 20px 23px;
+            border-bottom: 1px solid #e8edf2;
         }
 
         .card-header h2 {
             color: var(--primary);
-            font-size: 22px;
-            font-weight: 800;
+            font-size: 18px;
+            margin-bottom: 5px;
         }
 
         .card-header p {
             color: var(--muted);
             font-size: 12px;
-            line-height: 1.7;
-            margin-left: 57px;
         }
 
         .card-body {
-            padding: 27px 29px 30px;
+            padding: 23px;
         }
 
-        /* SECTION */
+        /* ========================================
+           THÔNG TIN VÉ
+        ======================================== */
 
-        .section-heading {
+        .ticket-heading {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 15px;
+            margin-bottom: 17px;
         }
 
-        .section-title {
+        .ticket-heading h3 {
             color: var(--primary);
-            font-size: 16px;
-            font-weight: 800;
+            font-size: 15px;
         }
 
-        .section-subtitle {
-            color: var(--muted);
-            font-size: 11px;
-            margin-top: 5px;
-            line-height: 1.5;
-        }
-
-        .ticket-badge {
-            background: #edf5fb;
-            color: var(--primary);
-            border: 1px solid #c9ddeb;
+        .ticket-code {
             padding: 7px 11px;
-            font-size: 10px;
-            font-weight: 800;
+            border: 1px solid #d0e2ef;
             border-radius: 6px;
+            background: #f1f7fc;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
         }
-
-        /* TICKET SUMMARY */
 
         .ticket-summary {
-            margin-bottom: 24px;
-            background: #f9fbfd;
-            border: 1px solid #dfe7ed;
-            border-radius: 11px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 9px;
             overflow: hidden;
         }
 
         .ticket-top {
+            padding: 14px 19px;
             background: var(--primary);
             color: white;
-            padding: 15px 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 15px;
+            gap: 10px;
         }
 
         .ticket-top-logo {
-            font-size: 19px;
+            font-size: 18px;
             font-weight: 800;
         }
 
@@ -263,47 +382,53 @@
         }
 
         .ticket-top-text {
+            color: #dbe8f2;
             font-size: 10px;
-            color: #d7e5f0;
-            letter-spacing: 1px;
-            font-weight: bold;
+            font-weight: 700;
+            letter-spacing: .8px;
         }
 
-        /* FLIGHT ROUTE */
+        /* ========================================
+           HÀNH TRÌNH BAY
+        ======================================== */
 
         .flight-route {
             display: grid;
-            grid-template-columns: 1fr 150px 1fr;
+            grid-template-columns: minmax(0, 1fr) 95px minmax(0, 1fr);
             align-items: center;
-            gap: 16px;
-            padding: 26px 23px;
-            background: #fff;
-            border-bottom: 1px solid #e8edf1;
+            gap: 10px;
+            padding: 22px 19px;
+            border-bottom: 1px solid #e8edf2;
         }
 
-        .airport:last-child {
+        .airport {
+            min-width: 0;
+        }
+
+        .airport-arrival {
             text-align: right;
         }
 
         .airport-label {
-            color: #8a98a3;
+            display: block;
+            margin-bottom: 6px;
+            color: #8493a2;
             font-size: 10px;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-            font-weight: bold;
+            font-weight: 700;
         }
 
         .airport-city {
             color: var(--primary);
-            font-size: 23px;
+            font-size: 20px;
             font-weight: 800;
+            line-height: 1.3;
             margin-bottom: 6px;
         }
 
         .airport-time {
-            color: #40566a;
+            color: #42586c;
             font-size: 13px;
-            font-weight: bold;
+            font-weight: 800;
         }
 
         .flight-middle {
@@ -312,26 +437,26 @@
 
         .flight-symbol {
             color: var(--primary);
-            font-size: 21px;
-            margin-bottom: 8px;
+            font-size: 19px;
+            margin-bottom: 7px;
         }
 
         .flight-line {
-            height: 2px;
-            background: #bfd1de;
             position: relative;
-            margin-bottom: 9px;
+            height: 2px;
+            margin-bottom: 8px;
+            background: #c5d5e1;
         }
 
         .flight-line::before,
         .flight-line::after {
-            content: "";
-            width: 7px;
-            height: 7px;
+            content: '';
+            position: absolute;
+            top: -3px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             background: var(--primary);
-            position: absolute;
-            top: -2px;
         }
 
         .flight-line::before {
@@ -343,36 +468,44 @@
         }
 
         .flight-code {
-            color: var(--muted);
+            color: #657b8e;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
+            overflow-wrap: anywhere;
         }
+
+        /* ========================================
+           CHI TIẾT VÉ
+        ======================================== */
 
         .ticket-details {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            padding: 12px 22px 18px;
-            gap: 8px 18px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 22px;
+            row-gap: 5px;
+            padding: 18px 20px;
+            background: #fafcfe;
         }
 
         .detail-item {
-            padding: 12px 0;
+            padding: 8px 0;
+            min-width: 0;
         }
 
         .detail-label {
             display: block;
-            color: var(--muted);
+            margin-bottom: 5px;
+            color: #8390a0;
             font-size: 10px;
+            font-weight: 700;
             text-transform: uppercase;
-            margin-bottom: 7px;
-            font-weight: bold;
         }
 
         .detail-value {
-            color: var(--primary-dark);
+            color: #294259;
             font-size: 13px;
             font-weight: 800;
-            word-break: break-word;
+            overflow-wrap: anywhere;
         }
 
         .detail-value.price {
@@ -381,95 +514,65 @@
 
         .seat-tag {
             color: var(--primary);
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 800;
         }
 
-        /* REFUND */
+        /* ========================================
+           KHUNG SỐ TIỀN HOÀN
+        ======================================== */
 
-        .refund-highlight {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            align-items: center;
-            gap: 20px;
-
-            padding: 22px 24px;
-            margin-bottom: 27px;
-
-            background: #fffaf0;
-            border: 1px solid #ead58e;
-            border-left: 5px solid var(--secondary);
+        .refund-panel {
+            margin-bottom: 20px;
+            padding: 21px 23px;
+            background: #fffaec;
+            border: 1px solid #eadba8;
+            border-left: 4px solid var(--secondary);
             border-radius: 10px;
         }
 
         .refund-label {
-            color: #6d5a24;
-            font-size: 12px;
-            font-weight: bold;
-            margin-bottom: 7px;
-        }
-
-        .refund-percentage {
-            color: #8c6c19;
-            font-size: 12px;
-            line-height: 1.6;
+            display: block;
+            color: #64522c;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 10px;
         }
 
         .refund-amount {
+            display: block;
+            margin-bottom: 10px;
             color: #b42318;
-            font-size: 27px;
+            font-size: 29px;
+            line-height: 1.3;
             font-weight: 800;
-            white-space: nowrap;
+        }
+
+        .refund-percentage {
+            color: #846620;
+            font-size: 12px;
+            margin-bottom: 8px;
         }
 
         .refund-help {
-            color: #786d55;
-            font-size: 11px;
-            line-height: 1.6;
-            margin-top: 10px;
-        }
-
-        /* FORM */
-
-        .form-section {
-            border: 1px solid var(--border);
-            border-radius: 11px;
-            padding: 23px;
-            margin-bottom: 20px;
-        }
-
-        .form-section-header {
-            margin-bottom: 21px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #e8edf1;
-        }
-
-        .form-title {
-            color: var(--primary);
-            font-size: 16px;
-            font-weight: 800;
-            margin-bottom: 6px;
-        }
-
-        .form-description {
-            color: var(--muted);
+            color: #796b4c;
             font-size: 12px;
-            line-height: 1.6;
+            line-height: 1.7;
         }
+
+        /* ========================================
+           FORM NGÂN HÀNG
+        ======================================== */
 
         .form-group {
-            margin-bottom: 19px;
-        }
-
-        .form-group:last-child {
-            margin-bottom: 0;
+            margin-bottom: 20px;
         }
 
         .form-group label {
             display: block;
             margin-bottom: 8px;
             color: #364b5c;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
         }
 
@@ -479,28 +582,27 @@
 
         .form-group input {
             width: 100%;
-            height: 47px;
+            height: 48px;
             padding: 0 14px;
-            background: #fff;
-            border: 1px solid #d5dee5;
+            background: white;
+            border: 1px solid #d3dfe8;
             border-radius: 7px;
             outline: none;
             color: #273b4b;
             font-size: 13px;
-            transition: 0.2s;
         }
 
         .form-group input:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(0,59,112,0.10);
+            box-shadow: 0 0 0 3px rgba(0, 59, 112, .08);
         }
 
         .form-group input::placeholder {
-            color: #a0abb4;
+            color: #9aa7b4;
         }
 
         .error {
-            margin-top: 7px;
+            margin-top: 6px;
             color: var(--danger);
             font-size: 11px;
         }
@@ -508,58 +610,45 @@
         .error-summary {
             padding: 14px 16px;
             margin-bottom: 20px;
-            border: 1px solid #f1bcc3;
             background: #fff1f2;
+            border: 1px solid #efc3ca;
             border-radius: 7px;
-            color: #9d2331;
-            font-size: 12px;
-            line-height: 1.6;
-        }
-
-        /* NOTICES */
-
-        .notice {
-            display: flex;
-            align-items: flex-start;
-            gap: 11px;
-
-            padding: 15px 17px;
-            margin: 20px 0;
-
-            border-radius: 8px;
-            background: #edf5fb;
-            border: 1px solid #cfdeea;
-
-            color: #38546a;
+            color: #962a36;
             font-size: 12px;
             line-height: 1.7;
         }
 
-        .notice-icon {
-            flex-shrink: 0;
-            width: 23px;
-            height: 23px;
-            border-radius: 50%;
-            background: var(--primary);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 13px;
+        /* ========================================
+           THÔNG BÁO QUY TRÌNH
+        ======================================== */
+
+        .notice {
+            padding: 15px 17px;
+            margin-bottom: 18px;
+            background: #f1f7fc;
+            border: 1px solid #d5e4f0;
+            border-left: 3px solid var(--primary);
+            border-radius: 7px;
+            color: #476175;
+            font-size: 12px;
+            line-height: 1.75;
+        }
+
+        .notice strong {
+            color: var(--primary);
         }
 
         .warning-box {
-            padding: 16px 18px;
-            margin-top: 15px;
-            background: #fff4f4;
-            border: 1px solid #f0c7cb;
-            border-left: 4px solid var(--danger);
-            border-radius: 8px;
+            padding: 15px 17px;
+            margin-bottom: 18px;
+            background: #fff7f7;
+            border: 1px solid #f0d1d5;
+            border-left: 3px solid var(--danger);
+            border-radius: 7px;
         }
 
         .warning-title {
-            color: #a72b37;
+            color: #9e2b37;
             font-size: 12px;
             font-weight: 800;
             margin-bottom: 6px;
@@ -567,70 +656,72 @@
 
         .warning-box p {
             color: #79545b;
-            font-size: 11px;
-            line-height: 1.7;
+            font-size: 12px;
+            line-height: 1.75;
         }
 
-        /* ACTIONS */
+        /* ========================================
+           NÚT THAO TÁC
+        ======================================== */
 
         .actions {
             display: flex;
             align-items: center;
             justify-content: flex-end;
-            gap: 12px;
-            margin-top: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 17px;
+            border-top: 1px solid #e7edf2;
         }
 
         .btn {
-            min-height: 46px;
-            padding: 0 22px;
-            border-radius: 7px;
-
             display: inline-flex;
             align-items: center;
             justify-content: center;
-
-            font-size: 13px;
-            font-weight: bold;
+            min-height: 43px;
+            padding: 11px 17px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 800;
+            text-align: center;
             cursor: pointer;
-            transition: 0.2s;
         }
 
         .btn-back {
-            border: 1px solid #d2dee6;
-            background: #fff;
+            background: white;
             color: var(--primary);
+            border-color: #bfd4e3;
         }
 
         .btn-back:hover {
-            background: #f0f5f9;
+            background: #f0f6fb;
         }
 
         .btn-cancel {
-            border: none;
+            color: white;
             background: var(--danger);
-            color: #fff;
-            box-shadow: 0 4px 13px rgba(220,53,69,0.16);
         }
 
         .btn-cancel:hover {
             background: var(--danger-dark);
         }
 
-        /* FOOTER */
+        /* ========================================
+           FOOTER
+        ======================================== */
 
         .footer {
-            margin-top: 55px;
+            padding: 34px 20px;
             background: #031d33;
             color: white;
-            padding: 25px 20px;
             text-align: center;
         }
 
         .footer-logo {
-            font-size: 22px;
+            font-size: 23px;
             font-weight: 800;
-            margin-bottom: 7px;
+            margin-bottom: 6px;
         }
 
         .footer-logo span {
@@ -638,94 +729,117 @@
         }
 
         .footer p {
-            color: #b3c2ce;
+            color: #b7c5d1;
             font-size: 12px;
         }
 
-        /* RESPONSIVE */
+        /* ========================================
+           RESPONSIVE
+        ======================================== */
 
-        @media (max-width: 750px) {
+        @media (max-width: 1050px) {
+            .content-grid {
+                grid-template-columns: minmax(0, 1fr) 370px;
+                gap: 17px;
+            }
+
+            .nav-link {
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .left-column {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                align-items: start;
+                gap: 16px;
+            }
+
+            .left-column .card,
+            .left-column .refund-panel {
+                margin-bottom: 0;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .top-bar {
+                display: none;
+            }
+
+            .navbar {
+                min-height: 66px;
+            }
+
+            .user-name {
+                display: none;
+            }
+
+            .page-banner h1 {
+                font-size: 27px;
+            }
+
+            .banner-inner {
+                padding: 30px 16px 78px;
+            }
+
+            .main {
+                padding: 0 14px;
+            }
+
+            .page-summary {
+                padding: 19px 17px;
+            }
+
+            .back-top {
+                width: 100%;
+            }
+
+            .left-column {
+                display: block;
+            }
+
+            .left-column .card,
+            .left-column .refund-panel {
+                margin-bottom: 18px;
+            }
+
+            .card-header,
+            .card-body {
+                padding: 18px 16px;
+            }
+
             .flight-route {
-                grid-template-columns: 1fr 80px 1fr;
+                grid-template-columns: 1fr 65px 1fr;
+                gap: 7px;
+                padding: 17px 13px;
             }
 
             .airport-city {
-                font-size: 19px;
+                font-size: 17px;
+            }
+
+            .airport-label,
+            .flight-code {
+                font-size: 10px;
             }
 
             .ticket-details {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .refund-highlight {
-                grid-template-columns: 1fr;
-                gap: 9px;
+                padding: 15px;
+                gap: 6px 12px;
             }
 
             .refund-amount {
                 font-size: 25px;
-            }
-        }
-
-        @media (max-width: 520px) {
-            .header-inner {
-                padding: 0 16px;
-            }
-
-            .logo {
-                font-size: 24px;
-            }
-
-            .back-link {
-                font-size: 10px;
-            }
-
-            .banner-inner h1 {
-                font-size: 25px;
-            }
-
-            .main {
-                padding: 0 12px;
-            }
-
-            .card-header {
-                padding: 20px;
-            }
-
-            .card-header p {
-                margin-left: 0;
-            }
-
-            .card-body {
-                padding: 20px 15px;
-            }
-
-            .flight-route {
-                grid-template-columns: 1fr;
-                gap: 16px;
-                text-align: center;
-                padding: 20px;
-            }
-
-            .airport:last-child {
-                text-align: center;
-            }
-
-            .flight-middle {
-                padding: 0 25%;
-            }
-
-            .ticket-details {
-                grid-template-columns: repeat(2, 1fr);
-                padding: 12px 17px;
-            }
-
-            .refund-highlight {
-                padding: 18px;
-            }
-
-            .form-section {
-                padding: 17px;
             }
 
             .actions {
@@ -741,39 +855,108 @@
 
 <body>
 
-{{-- ===================================================== --}}
-{{-- HEADER VIETJET --}}
-{{-- ===================================================== --}}
+{{-- ========================================
+     THANH THÔNG TIN
+======================================== --}}
+
+<div class="top-bar">
+    <div class="top-bar-inner">
+
+        <div class="top-group">
+            <span>Website đặt vé máy bay trực tuyến</span>
+            <span>Hỗ trợ: 1900 6868</span>
+        </div>
+
+        <div class="top-group">
+            @auth
+                <a href="{{ route('profile.edit') }}">
+                    Thông tin cá nhân
+                </a>
+
+                <a href="{{ route('notifications.index') }}">
+                    Thông báo
+                </a>
+            @endauth
+        </div>
+
+    </div>
+</div>
+
+{{-- ========================================
+     MENU CHÍNH
+======================================== --}}
 
 <header class="header">
-    <div class="header-inner">
+    <nav class="navbar">
 
-        <a
-            href="{{ route('trang-chu') }}"
-            class="logo"
-        >
+        <a href="{{ route('trang-chu') }}" class="logo">
             Viet<span>jet</span>
         </a>
 
-        <a
-            href="{{ route('tickets.mine') }}"
-            class="back-link"
-        >
-            ← Quay lại lịch sử vé
-        </a>
+        <div class="nav-menu">
 
-    </div>
+            <a href="{{ route('trang-chu') }}" class="nav-link">
+                Trang chủ
+            </a>
+
+            <a href="{{ route('flights.search.form') }}" class="nav-link">
+                Đặt vé
+            </a>
+
+            @auth
+                <a href="{{ route('tickets.mine') }}" class="nav-link active">
+                    Lịch sử vé
+                </a>
+
+                <a href="{{ route('notifications.index') }}" class="nav-link">
+                    Thông báo
+                </a>
+            @endauth
+
+            <a href="{{ route('contact') }}" class="nav-link">
+                Liên hệ
+            </a>
+
+        </div>
+
+        <div class="nav-actions">
+
+            @auth
+
+                <span class="user-name">
+                    {{ auth()->user()->name }}
+                </span>
+
+                <form action="{{ route('dang-xuat') }}" method="POST">
+                    @csrf
+
+                    <button type="submit" class="logout-btn">
+                        Đăng xuất
+                    </button>
+                </form>
+
+            @else
+
+                <a href="{{ route('dang-nhap') }}" class="login-link">
+                    Đăng nhập
+                </a>
+
+            @endauth
+
+        </div>
+
+    </nav>
 </header>
 
-{{-- ===================================================== --}}
-{{-- BANNER --}}
-{{-- ===================================================== --}}
+{{-- ========================================
+     BANNER MÁY BAY
+======================================== --}}
 
 <section class="page-banner">
-
     <div class="banner-inner">
 
         <div class="breadcrumb">
+
             <a href="{{ route('trang-chu') }}">
                 Trang chủ
             </a>
@@ -787,257 +970,263 @@
             <span>/</span>
 
             <span>Hủy vé</span>
+
         </div>
 
         <h1>Yêu cầu hủy vé</h1>
 
         <p>
-            Kiểm tra thông tin chuyến bay và số tiền dự kiến hoàn
+            Kiểm tra thông tin chuyến bay, số tiền
+            dự kiến hoàn và tài khoản ngân hàng
             trước khi xác nhận hủy vé.
         </p>
 
     </div>
-
 </section>
 
-{{-- ===================================================== --}}
-{{-- MAIN --}}
-{{-- ===================================================== --}}
+{{-- ========================================
+     NỘI DUNG CHÍNH
+======================================== --}}
 
 <main class="main">
 
-    <section class="card">
+    {{-- KHUNG GIỚI THIỆU --}}
 
-        {{-- ============================================== --}}
-        {{-- HEADER CARD --}}
-        {{-- ============================================== --}}
+    <section class="page-summary">
 
-        <div class="card-header">
+        <div>
 
-            <div class="card-title">
-                <div class="card-icon">
-                    ×
-                </div>
-
-                <h2>
-                    Xác nhận thông tin hủy vé
-                </h2>
-            </div>
+            <h2>Xác nhận thông tin hủy vé</h2>
 
             <p>
-                Bạn đang thực hiện yêu cầu hủy cho một vé cụ thể.
-                Nếu trong đơn có nhiều hành khách,
-                các vé còn lại không bị hủy theo thao tác này.
+                Yêu cầu chỉ áp dụng cho vé đang chọn.
+                Nếu đơn có nhiều hành khách,
+                các vé còn lại không bị hủy.
             </p>
 
         </div>
 
-        <div class="card-body">
+        <a href="{{ route('tickets.mine') }}"
+           class="back-top">
+            ← Quay lại Lịch sử vé
+        </a>
 
-            {{-- ========================================== --}}
-            {{-- THÔNG TIN VÉ --}}
-            {{-- ========================================== --}}
+    </section>
 
-            <div class="section-heading">
+    {{-- ========================================
+         BỐ CỤC HAI CỘT
+    ======================================== --}}
 
-                <div>
-                    <h3 class="section-title">
-                        Thông tin vé cần hủy
-                    </h3>
+    <div class="content-grid">
 
-                    <p class="section-subtitle">
-                        Kiểm tra mã vé, hành khách và lịch bay.
+        {{-- ========================================
+             CỘT TRÁI: VÉ VÀ SỐ TIỀN HOÀN
+        ======================================== --}}
+
+        <div class="left-column">
+
+            <section class="card">
+
+                <div class="card-header">
+                    <h2>Thông tin vé cần hủy</h2>
+
+                    <p>
+                        Kiểm tra kỹ thông tin hành khách
+                        và chuyến bay trước khi tiếp tục.
                     </p>
                 </div>
 
-                <span class="ticket-badge">
-                    {{ $ticket->ticket_code }}
-                </span>
+                <div class="card-body">
 
-            </div>
+                    <div class="ticket-heading">
 
-            <div class="ticket-summary">
+                        <h3>Chi tiết vé máy bay</h3>
 
-                {{-- HEADER VÉ --}}
-
-                <div class="ticket-top">
-
-                    <div class="ticket-top-logo">
-                        Viet<span>jet</span>
-                    </div>
-
-                    <div class="ticket-top-text">
-                        ELECTRONIC TICKET
-                    </div>
-
-                </div>
-
-                {{-- HÀNH TRÌNH --}}
-
-                <div class="flight-route">
-
-                    <div class="airport">
-
-                        <div class="airport-label">
-                            Điểm khởi hành
-                        </div>
-
-                        <div class="airport-city">
-                            {{ $ticket->flight->departureAirport->city }}
-                        </div>
-
-                        <div class="airport-time">
-                            {{ substr($ticket->flight->departure_time, 0, 5) }}
-                        </div>
-
-                    </div>
-
-                    <div class="flight-middle">
-
-                        <div class="flight-symbol">
-                            ✈
-                        </div>
-
-                        <div class="flight-line"></div>
-
-                        <div class="flight-code">
-                            {{ $ticket->flight->flight_code }}
-                        </div>
-
-                    </div>
-
-                    <div class="airport">
-
-                        <div class="airport-label">
-                            Điểm đến
-                        </div>
-
-                        <div class="airport-city">
-                            {{ $ticket->flight->arrivalAirport->city }}
-                        </div>
-
-                        <div class="airport-time">
-                            {{ substr($ticket->flight->arrival_time, 0, 5) }}
-                        </div>
-
-                    </div>
-
-                </div>
-
-                {{-- CHI TIẾT VÉ --}}
-
-                <div class="ticket-details">
-
-                    <div class="detail-item">
-                        <span class="detail-label">
-                            Mã vé
-                        </span>
-
-                        <span class="detail-value">
+                        <span class="ticket-code">
                             {{ $ticket->ticket_code }}
                         </span>
+
                     </div>
 
-                    <div class="detail-item">
-                        <span class="detail-label">
-                            Hành khách
-                        </span>
+                    <div class="ticket-summary">
 
-                        <span class="detail-value">
-                            {{ $ticket->passenger_name }}
-                        </span>
-                    </div>
+                        {{-- HEADER VÉ --}}
 
-                    <div class="detail-item">
-                        <span class="detail-label">
-                            Số ghế
-                        </span>
+                        <div class="ticket-top">
 
-                        <span class="seat-tag">
-                            {{ $ticket->flightSeat->seat_number }}
-                        </span>
-                    </div>
+                            <div class="ticket-top-logo">
+                                Viet<span>jet</span>
+                            </div>
 
-                    <div class="detail-item">
-                        <span class="detail-label">
-                            Ngày bay
-                        </span>
+                            <div class="ticket-top-text">
+                                ELECTRONIC TICKET
+                            </div>
 
-                        <span class="detail-value">
-                            {{ $ticket->flight->flight_date->format('d/m/Y') }}
-                        </span>
-                    </div>
+                        </div>
 
-                    <div class="detail-item">
-                        <span class="detail-label">
-                            Hạng ghế
-                        </span>
+                        {{-- ========================================
+                             HÀNH TRÌNH
+                        ======================================== --}}
 
-                        <span class="detail-value">
-                            {{ $ticket->seat_class === 'vip' ? 'VIP' : 'Phổ thông' }}
-                        </span>
-                    </div>
+                        <div class="flight-route">
 
-                    <div class="detail-item">
-                        <span class="detail-label">
-                            Giá vé
-                        </span>
+                            <div class="airport">
 
-                        <span class="detail-value price">
-                            {{
-                                number_format(
-                                    $ticket->price,
-                                    0,
-                                    ',',
-                                    '.'
-                                )
-                            }} đ
-                        </span>
-                    </div>
+                                <span class="airport-label">
+                                    Điểm khởi hành
+                                </span>
 
-                </div>
+                                <div class="airport-city">
+                                    {{ $ticket->flight->departureAirport->city }}
+                                </div>
 
-            </div>
+                                <div class="airport-time">
+                                    {{ substr($ticket->flight->departure_time, 0, 5) }}
+                                </div>
 
-            {{-- ========================================== --}}
-            {{-- SỐ TIỀN HOÀN --}}
-            {{-- ========================================== --}}
+                            </div>
 
-            <div class="refund-highlight">
+                            <div class="flight-middle">
 
-                <div>
-                    <div class="refund-label">
-                        Số tiền dự kiến hoàn
-                    </div>
+                                <div class="flight-symbol">
+                                    ✈
+                                </div>
 
-                    <div class="refund-percentage">
-                        Tỷ lệ hoàn tiền hiện tại:
-                        <strong>
-                            {{
-                                rtrim(
-                                    rtrim(
+                                <div class="flight-line"></div>
+
+                                <div class="flight-code">
+                                    {{ $ticket->flight->flight_code }}
+                                </div>
+
+                            </div>
+
+                            <div class="airport airport-arrival">
+
+                                <span class="airport-label">
+                                    Điểm đến
+                                </span>
+
+                                <div class="airport-city">
+                                    {{ $ticket->flight->arrivalAirport->city }}
+                                </div>
+
+                                <div class="airport-time">
+                                    {{ substr($ticket->flight->arrival_time, 0, 5) }}
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        {{-- ========================================
+                             CHI TIẾT VÉ
+                        ======================================== --}}
+
+                        <div class="ticket-details">
+
+                            <div class="detail-item">
+
+                                <span class="detail-label">
+                                    Mã vé
+                                </span>
+
+                                <span class="detail-value">
+                                    {{ $ticket->ticket_code }}
+                                </span>
+
+                            </div>
+
+                            <div class="detail-item">
+
+                                <span class="detail-label">
+                                    Hành khách
+                                </span>
+
+                                <span class="detail-value">
+                                    {{ $ticket->passenger_name }}
+                                </span>
+
+                            </div>
+
+                            <div class="detail-item">
+
+                                <span class="detail-label">
+                                    Số ghế
+                                </span>
+
+                                <span class="seat-tag">
+                                    {{ $ticket->flightSeat->seat_number }}
+                                </span>
+
+                            </div>
+
+                            <div class="detail-item">
+
+                                <span class="detail-label">
+                                    Ngày bay
+                                </span>
+
+                                <span class="detail-value">
+                                    {{ $ticket->flight->flight_date->format('d/m/Y') }}
+                                </span>
+
+                            </div>
+
+                            <div class="detail-item">
+
+                                <span class="detail-label">
+                                    Hạng ghế
+                                </span>
+
+                                <span class="detail-value">
+                                    {{
+                                        $ticket->seat_class === 'vip'
+                                            ? 'VIP'
+                                            : 'Phổ thông'
+                                    }}
+                                </span>
+
+                            </div>
+
+                            <div class="detail-item">
+
+                                <span class="detail-label">
+                                    Giá vé
+                                </span>
+
+                                <span class="detail-value price">
+                                    {{
                                         number_format(
-                                            (float) $refundPercentage,
-                                            2,
-                                            '.',
-                                            ''
-                                        ),
-                                        '0'
-                                    ),
-                                    '.'
-                                )
-                            }}%
-                        </strong>
+                                            $ticket->price,
+                                            0,
+                                            ',',
+                                            '.'
+                                        )
+                                    }} đ
+                                </span>
+
+                            </div>
+
+                        </div>
+
                     </div>
 
-                    <p class="refund-help">
-                        Số tiền được tính từ giá vé và tỷ lệ hoàn tiền
-                        do Admin thiết lập. Đây là số tiền dự kiến,
-                        chưa phải giao dịch chuyển khoản hoàn tiền.
-                    </p>
                 </div>
 
-                <div class="refund-amount">
+            </section>
+
+            {{-- ========================================
+                 SỐ TIỀN DỰ KIẾN HOÀN
+                 GIỮ NGUYÊN BIẾN TỪ CONTROLLER
+            ======================================== --}}
+
+            <section class="refund-panel">
+
+                <span class="refund-label">
+                    Số tiền dự kiến hoàn
+                </span>
+
+                <strong class="refund-amount">
                     {{
                         number_format(
                             $refundAmount,
@@ -1046,80 +1235,110 @@
                             '.'
                         )
                     }} đ
+                </strong>
+
+                <div class="refund-percentage">
+
+                    Tỷ lệ hoàn tiền hiện tại:
+
+                    <strong>
+                        {{
+                            rtrim(
+                                rtrim(
+                                    number_format(
+                                        (float) $refundPercentage,
+                                        2,
+                                        '.',
+                                        ''
+                                    ),
+                                    '0'
+                                ),
+                                '.'
+                            )
+                        }}%
+                    </strong>
+
                 </div>
+
+                <p class="refund-help">
+                    Số tiền được tính từ giá vé
+                    và tỷ lệ hoàn tiền do Admin thiết lập.
+                    Đây chỉ là số tiền dự kiến,
+                    chưa phải giao dịch hoàn tiền thực tế.
+                </p>
+
+            </section>
+
+        </div>
+
+        {{-- ========================================
+             CỘT PHẢI: THÔNG TIN HOÀN TIỀN
+        ======================================== --}}
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <h2>Thông tin nhận hoàn tiền</h2>
+
+                <p>
+                    Nhập chính xác tài khoản ngân hàng
+                    để Admin xử lý yêu cầu hoàn tiền.
+                </p>
 
             </div>
 
-            {{-- ========================================== --}}
-            {{-- LỖI FORM --}}
-            {{-- ========================================== --}}
+            <div class="card-body">
 
-            @if($errors->any())
+                {{-- ========================================
+                     HIỂN THỊ LỖI
+                ======================================== --}}
 
-                <div class="error-summary">
-                    <strong>
-                        Vui lòng kiểm tra lại thông tin:
-                    </strong>
+                @if($errors->any())
 
-                    @foreach($errors->all() as $error)
-                        <div>• {{ $error }}</div>
-                    @endforeach
-                </div>
+                    <div class="error-summary">
 
-            @endif
+                        <strong>
+                            Vui lòng kiểm tra lại thông tin:
+                        </strong>
 
-            @if(session('error'))
-                <div class="error-summary">
-                    {{ session('error') }}
-                </div>
-            @endif
-
-            {{-- ========================================== --}}
-            {{-- FORM YÊU CẦU HỦY VÉ --}}
-            {{-- ========================================== --}}
-
-            {{--
-                GIỮ NGUYÊN:
-                - route ticket.cancel.submit
-                - $ticket->id
-                - POST
-                - @csrf
-                - refund_bank_name
-                - refund_account_number
-                - refund_account_name
-
-                KHÔNG THAY LOGIC HỦY VÉ.
-            --}}
-
-            <form
-                action="{{ route('ticket.cancel.submit', $ticket->id) }}"
-                method="POST"
-                onsubmit="return confirm('Bạn chắc chắn muốn hủy vé này? Ghế sẽ được giải phóng ngay.');"
-            >
-                @csrf
-
-                <div class="form-section">
-
-                    <div class="form-section-header">
-
-                        <h3 class="form-title">
-                            Thông tin tài khoản nhận hoàn tiền
-                        </h3>
-
-                        <p class="form-description">
-                            Nhập chính xác thông tin ngân hàng
-                            để Admin xử lý yêu cầu hoàn tiền.
-                        </p>
+                        @foreach($errors->all() as $error)
+                            <div>• {{ $error }}</div>
+                        @endforeach
 
                     </div>
+
+                @endif
+
+                @if(session('error'))
+
+                    <div class="error-summary">
+                        {{ session('error') }}
+                    </div>
+
+                @endif
+
+                {{-- ========================================
+                     FORM HỦY VÉ
+                     GIỮ NGUYÊN ROUTE VÀ CÁC INPUT
+                ======================================== --}}
+
+                <form
+                    action="{{ route('ticket.cancel.submit', $ticket->id) }}"
+                    method="POST"
+                    onsubmit="return confirm('Bạn chắc chắn muốn hủy vé này? Ghế sẽ được giải phóng ngay.');"
+                >
+                    @csrf
 
                     {{-- TÊN NGÂN HÀNG --}}
 
                     <div class="form-group">
 
                         <label for="refund_bank_name">
+
                             Tên ngân hàng
                             <span class="required">*</span>
+
                         </label>
 
                         <input
@@ -1146,8 +1365,10 @@
                     <div class="form-group">
 
                         <label for="refund_account_number">
+
                             Số tài khoản ngân hàng
                             <span class="required">*</span>
+
                         </label>
 
                         <input
@@ -1175,8 +1396,10 @@
                     <div class="form-group">
 
                         <label for="refund_account_name">
+
                             Tên chủ tài khoản
                             <span class="required">*</span>
+
                         </label>
 
                         <input
@@ -1198,19 +1421,12 @@
 
                     </div>
 
-                </div>
+                    {{-- ========================================
+                         THÔNG BÁO QUY TRÌNH
+                    ======================================== --}}
 
-                {{-- ====================================== --}}
-                {{-- THÔNG BÁO QUY TRÌNH HOÀN TIỀN --}}
-                {{-- ====================================== --}}
+                    <div class="notice">
 
-                <div class="notice">
-
-                    <div class="notice-icon">
-                        i
-                    </div>
-
-                    <div>
                         Sau khi gửi yêu cầu, vé sẽ chuyển sang
                         trạng thái <strong>Đã hủy</strong>.
 
@@ -1220,62 +1436,66 @@
                         Trạng thái hoàn tiền sẽ hiển thị là
                         <strong>Chờ Admin xác nhận</strong>
                         cho đến khi được xử lý.
+
                     </div>
 
-                </div>
+                    {{-- ========================================
+                         CẢNH BÁO TRƯỚC KHI HỦY
+                    ======================================== --}}
 
-                {{-- CẢNH BÁO --}}
+                    <div class="warning-box">
 
-                <div class="warning-box">
+                        <div class="warning-title">
+                            Lưu ý trước khi hủy vé
+                        </div>
 
-                    <div class="warning-title">
-                        Lưu ý trước khi hủy vé
+                        <p>
+                            Việc hủy vé sẽ giải phóng ghế đang chọn.
+                            Bạn nên kiểm tra chính xác mã vé
+                            và tên hành khách trước khi tiếp tục.
+
+                            Với đơn nhiều hành khách,
+                            thao tác này chỉ áp dụng
+                            cho vé đang được hiển thị.
+                        </p>
+
                     </div>
 
-                    <p>
-                        Việc hủy vé sẽ giải phóng ghế đang chọn.
-                        Bạn nên kiểm tra chính xác mã vé
-                        và tên hành khách trước khi tiếp tục.
+                    {{-- ========================================
+                         NÚT XÁC NHẬN HỦY VÉ
+                    ======================================== --}}
 
-                        Với đơn nhiều hành khách, thao tác này
-                        chỉ áp dụng cho vé đang được hiển thị.
-                    </p>
+                    <div class="actions">
 
-                </div>
+                        <a
+                            href="{{ route('tickets.mine') }}"
+                            class="btn btn-back"
+                        >
+                            Quay lại
+                        </a>
 
-                {{-- ====================================== --}}
-                {{-- NÚT XÁC NHẬN --}}
-                {{-- ====================================== --}}
+                        <button
+                            type="submit"
+                            class="btn btn-cancel"
+                        >
+                            Xác nhận hủy vé
+                        </button>
 
-                <div class="actions">
+                    </div>
 
-                    <a
-                        href="{{ route('tickets.mine') }}"
-                        class="btn btn-back"
-                    >
-                        Quay lại lịch sử vé
-                    </a>
+                </form>
 
-                    <button
-                        type="submit"
-                        class="btn btn-cancel"
-                    >
-                        Xác nhận hủy vé
-                    </button>
+            </div>
 
-                </div>
+        </section>
 
-            </form>
-
-        </div>
-
-    </section>
+    </div>
 
 </main>
 
-{{-- ===================================================== --}}
-{{-- FOOTER --}}
-{{-- ===================================================== --}}
+{{-- ========================================
+     FOOTER
+======================================== --}}
 
 <footer class="footer">
 

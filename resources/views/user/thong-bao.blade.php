@@ -1,19 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Thông báo - VietJet</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông báo của tôi - VietJet</title>
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -23,20 +16,20 @@
         :root {
             --primary: #003b70;
             --primary-dark: #00294f;
-            --secondary: #f4b400;
-            --success: #198754;
-            --danger: #dc3545;
+            --yellow: #f4b400;
+            --background: #f4f7fb;
             --white: #ffffff;
-            --light: #f4f7fb;
-            --text: #1f2937;
-            --muted: #6b7280;
-            --border: #dfe6ed;
+            --text: #283849;
+            --muted: #718094;
+            --border: #e0e7ef;
+            --success: #198754;
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--light);
+            min-height: 100vh;
+            background: var(--background);
             color: var(--text);
+            font: 14px/1.55 Arial, Helvetica, sans-serif;
         }
 
         a {
@@ -44,17 +37,18 @@
         }
 
         button {
-            font-family: inherit;
+            font: inherit;
+            cursor: pointer;
         }
 
-        /* =====================================================
-           TOP BAR
-        ===================================================== */
+        /* =========================================
+           THANH THÔNG TIN
+        ========================================= */
 
         .top-bar {
             background: var(--primary-dark);
             color: white;
-            font-size: 13px;
+            font-size: 12px;
         }
 
         .top-bar-inner {
@@ -62,58 +56,59 @@
             min-height: 36px;
             margin: auto;
             padding: 0 20px;
-
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
+            gap: 16px;
         }
 
         .top-group {
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
             gap: 20px;
         }
 
         .top-bar a {
-            color: white;
-            opacity: 0.9;
+            color: #e6eff7;
         }
 
-        /* =====================================================
-           HEADER
-        ===================================================== */
+        .top-bar a:hover {
+            color: var(--yellow);
+        }
+
+        /* =========================================
+           MENU CHÍNH
+        ========================================= */
 
         .header {
             background: white;
-
-            box-shadow:
-                0 3px 15px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            z-index: 2;
         }
 
         .navbar {
             max-width: 1240px;
-            min-height: 76px;
+            min-height: 73px;
             margin: auto;
             padding: 0 20px;
-
             display: flex;
             align-items: center;
             justify-content: space-between;
-
-            gap: 30px;
+            gap: 20px;
         }
 
         .logo {
             color: var(--primary);
-
             font-size: 27px;
             font-weight: 800;
-
             letter-spacing: -1px;
+            white-space: nowrap;
         }
 
         .logo span {
-            color: var(--secondary);
+            color: var(--yellow);
         }
 
         .nav-menu {
@@ -122,453 +117,481 @@
         }
 
         .nav-link {
-            padding: 27px 15px;
-
-            color: #293241;
-
-            font-size: 15px;
-            font-weight: 600;
-
+            display: inline-block;
+            padding: 25px 14px;
             border-bottom: 3px solid transparent;
-
-            transition: 0.2s;
+            color: #354253;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
         }
 
         .nav-link:hover,
         .nav-link.active {
             color: var(--primary);
-            border-bottom-color: var(--secondary);
+            border-bottom-color: var(--yellow);
         }
 
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 13px;
         }
 
         .user-name {
             color: var(--primary);
-
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
+            white-space: nowrap;
         }
 
         .logout-btn {
-            border: none;
-
-            background: var(--danger);
-            color: white;
-
+            border: 0;
+            border-radius: 5px;
             padding: 9px 14px;
-            border-radius: 6px;
-
-            cursor: pointer;
+            background: #dc3545;
+            color: white;
+            font-size: 12px;
             font-weight: bold;
         }
 
-        /* =====================================================
+        .logout-btn:hover {
+            background: #b92334;
+        }
+
+        /* =========================================
            BANNER
-        ===================================================== */
+        ========================================= */
 
         .page-banner {
-            min-height: 230px;
-
+            color: white;
             background:
                 linear-gradient(
                     90deg,
-                    rgba(0, 31, 58, 0.95),
-                    rgba(0, 59, 112, 0.52)
+                    rgba(0, 32, 60, .96),
+                    rgba(0, 55, 104, .75)
                 ),
                 url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1800&q=85');
 
             background-size: cover;
             background-position: center;
-
-            color: white;
         }
 
         .banner-inner {
             max-width: 1240px;
             margin: auto;
-
-            padding: 47px 20px 82px;
+            padding: 32px 20px 66px;
         }
 
         .breadcrumb {
             display: flex;
             align-items: center;
-            gap: 8px;
-
-            margin-bottom: 17px;
-
-            font-size: 13px;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-bottom: 13px;
+            font-size: 12px;
         }
 
         .breadcrumb a {
-            color: #ffd356;
+            color: #ffd45c;
         }
 
         .breadcrumb span {
-            color: #e5ebf0;
+            color: #e3ebf4;
         }
 
         .page-banner h1 {
-            font-size: 36px;
-
-            margin-bottom: 8px;
+            font-size: 30px;
+            line-height: 1.3;
+            margin-bottom: 7px;
         }
 
         .page-banner p {
-            max-width: 650px;
-
-            color: #e3ebf3;
-
-            font-size: 15px;
-            line-height: 1.6;
+            max-width: 640px;
+            color: #e0e9f1;
+            font-size: 13px;
         }
 
-        /* =====================================================
-           MAIN
-        ===================================================== */
+        /* =========================================
+           BỐ CỤC CHÍNH
+        ========================================= */
 
         .main {
-            max-width: 1000px;
-
-            margin: -48px auto 70px;
+            max-width: 1140px;
             padding: 0 20px;
-
+            margin: -36px auto 65px;
             position: relative;
-            z-index: 10;
+            z-index: 1;
         }
 
-        /* =====================================================
-           PAGE HEADER
-        ===================================================== */
-
         .page-card {
-            background: white;
-
-            padding: 23px 25px;
-
-            margin-bottom: 20px;
-
-            border-radius: 14px;
-
-            box-shadow:
-                0 7px 28px rgba(0, 0, 0, 0.08);
-
             display: flex;
-            justify-content: space-between;
             align-items: center;
-
-            gap: 20px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 21px 25px;
+            margin-bottom: 20px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 4px 17px rgba(0, 35, 70, .06);
         }
 
         .page-card h2 {
             color: var(--primary);
-
-            font-size: 20px;
-
-            margin-bottom: 5px;
+            font-size: 19px;
+            margin-bottom: 4px;
         }
 
         .page-card p {
             color: var(--muted);
-
             font-size: 12px;
-            line-height: 1.5;
         }
 
-        .notification-count {
-            min-width: 105px;
+        .summary-count {
+            text-align: right;
+        }
 
-            padding: 10px 14px;
-
-            background: #edf5fb;
-
-            border: 1px solid #cedfea;
-            border-radius: 7px;
-
+        .summary-count strong {
+            display: block;
             color: var(--primary);
+            font-size: 14px;
+        }
 
+        .summary-count span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* =========================================
+           KHUNG THÔNG BÁO HAI CỘT
+        ========================================= */
+
+        .notification-layout {
+            display: grid;
+            grid-template-columns: 230px minmax(0, 1fr);
+            gap: 18px;
+            align-items: start;
+        }
+
+        /* =========================================
+           DANH MỤC BÊN TRÁI
+        ========================================= */
+
+        .sidebar {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            overflow: hidden;
+        }
+
+        .sidebar-title {
+            padding: 17px 18px;
+            border-bottom: 1px solid var(--border);
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .filter-menu {
+            padding: 8px;
+        }
+
+        .filter-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+            padding: 11px 12px;
+            border: 0;
+            border-radius: 5px;
+            background: transparent;
+            color: #536273;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .filter-btn:hover {
+            background: #f4f7fa;
+            color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background: #eaf2f9;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .filter-number {
+            min-width: 23px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: #f0f2f5;
+            color: #64748b;
             text-align: center;
-
             font-size: 11px;
             font-weight: bold;
         }
 
-        /* =====================================================
-           ALERT
-        ===================================================== */
-
-        .alert {
-            padding: 14px 16px;
-
-            margin-bottom: 18px;
-
-            background: #edf8f2;
-
-            border: 1px solid #badfc9;
-            border-left: 4px solid var(--success);
-
-            border-radius: 7px;
-
-            color: #17643d;
-
-            font-size: 12px;
+        .filter-btn.active .filter-number {
+            background: #d9e8f4;
+            color: var(--primary);
         }
 
-        /* =====================================================
-           NOTIFICATION
-        ===================================================== */
+        .sidebar-note {
+            padding: 16px 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .sidebar-note h3 {
+            color: var(--primary);
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .sidebar-note p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           HỘP THƯ THÔNG BÁO
+        ========================================= */
+
+        .inbox {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            overflow: hidden;
+            min-width: 0;
+            box-shadow: 0 3px 13px rgba(0, 32, 62, .025);
+        }
+
+        .inbox-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .inbox-header h2 {
+            color: var(--primary);
+            font-size: 16px;
+            margin-bottom: 3px;
+        }
+
+        .inbox-header p {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .visible-count {
+            color: var(--muted);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        /* =========================================
+           TỪNG DÒNG THÔNG BÁO
+        ========================================= */
 
         .notification {
-            position: relative;
-
+            display: grid;
+            grid-template-columns: 9px minmax(0, 1fr);
+            gap: 13px;
+            padding: 18px 22px;
             background: white;
+            border-bottom: 1px solid #e9edf2;
+            transition: background .2s;
+        }
 
-            border: 1px solid var(--border);
-            border-radius: 10px;
+        .notification:last-of-type {
+            border-bottom: 0;
+        }
 
-            margin-bottom: 14px;
-
-            box-shadow:
-                0 3px 14px rgba(0, 0, 0, 0.04);
-
-            overflow: hidden;
+        .notification:hover {
+            background: #fafbfd;
         }
 
         .notification.unread {
-            border-left: 4px solid var(--secondary);
+            background: #f4f9fe;
         }
 
-        .notification.read {
-            border-left: 4px solid #c8d0d7;
-        }
-
-        .notification-body {
-            padding: 20px 22px;
-        }
-
-        /* =====================================================
-           NOTIFICATION TOP
-        ===================================================== */
-
-        .notification-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-
-            gap: 20px;
-
-            margin-bottom: 11px;
-        }
-
-        .notification-title-area {
-            display: flex;
-            align-items: flex-start;
-            gap: 11px;
+        .notification.unread:hover {
+            background: #eef6fd;
         }
 
         .notification-indicator {
-            width: 10px;
-            height: 10px;
-
-            margin-top: 5px;
-
-            flex-shrink: 0;
-
+            width: 8px;
+            height: 8px;
+            margin-top: 6px;
             border-radius: 50%;
-
-            background: #bcc5cc;
+            background: #c5ced7;
         }
 
-        .unread .notification-indicator {
-            background: var(--secondary);
-
-            box-shadow:
-                0 0 0 4px rgba(244, 180, 0, 0.13);
+        .notification.unread .notification-indicator {
+            background: var(--primary);
         }
 
-        .notification-title {
-            color: #263746;
-
-            font-size: 16px;
-            font-weight: 800;
-
-            line-height: 1.4;
+        .notification-content {
+            min-width: 0;
         }
 
-        .unread .notification-title {
-            color: var(--primary);
-        }
+        /* TIÊU ĐỀ + NGÀY GỬI */
 
-        /* =====================================================
-           STATUS
-        ===================================================== */
-
-        .notification-status {
-            flex-shrink: 0;
-
-            padding: 5px 9px;
-
-            border-radius: 4px;
-
-            font-size: 9px;
-            font-weight: 800;
-        }
-
-        .notification-status.new {
-            background: #fff7dd;
-            color: #7b641b;
-
-            border: 1px solid #ead99e;
-        }
-
-        .notification-status.seen {
-            background: #f0f2f4;
-            color: #65717b;
-
-            border: 1px solid #dce1e5;
-        }
-
-        /* =====================================================
-           MESSAGE
-        ===================================================== */
-
-        .notification-message {
-            color: #4d5b67;
-
-            font-size: 13px;
-            line-height: 1.7;
-
-            margin-left: 21px;
-            margin-bottom: 14px;
-        }
-
-        /* =====================================================
-           FOOTER OF NOTIFICATION
-        ===================================================== */
-
-        .notification-footer {
-            margin-left: 21px;
-
-            padding-top: 13px;
-
-            border-top: 1px solid #edf0f3;
-
+        .notification-top {
             display: flex;
+            align-items: flex-start;
             justify-content: space-between;
-            align-items: center;
-
             gap: 15px;
         }
 
-        .notification-time {
-            color: #7b8790;
-
-            font-size: 10px;
+        .notification-title {
+            color: #364656;
+            font-size: 15px;
+            line-height: 1.4;
+            font-weight: 700;
+            overflow-wrap: anywhere;
         }
 
-        .read-text {
-            color: var(--success);
+        .notification.unread .notification-title {
+            color: var(--primary);
+            font-weight: 800;
+        }
 
-            font-size: 10px;
+        .notification-date {
+            flex-shrink: 0;
+            padding-top: 2px;
+            color: #8895a5;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        /* NỘI DUNG:
+           KHÔNG DÙNG white-space: pre-wrap
+           ĐỂ TRÁNH LỖI KHOẢNG TRẮNG LỚN */
+
+        .notification-message {
+            margin-top: 7px;
+            margin-bottom: 0;
+            color: #536273;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .notification.unread .notification-message {
+            color: #344c60;
+        }
+
+        /* TRẠNG THÁI + HÀNH ĐỘNG */
+
+        .notification-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 11px;
+            min-height: 27px;
+        }
+
+        .notification-state {
+            color: #8190a0;
+            font-size: 11px;
+        }
+
+        .notification.unread .notification-state {
+            color: var(--primary);
             font-weight: bold;
         }
-
-        /* =====================================================
-           BUTTON
-        ===================================================== */
 
         .read-button {
-            border: 1px solid #b9cbd9;
-
+            padding: 7px 11px;
+            border: 1px solid #bed1df;
+            border-radius: 5px;
             background: white;
             color: var(--primary);
-
-            padding: 8px 12px;
-
-            border-radius: 5px;
-
-            cursor: pointer;
-
-            font-size: 10px;
+            font-size: 11px;
             font-weight: bold;
-
-            transition: 0.2s;
+            transition: .2s;
         }
 
         .read-button:hover {
             background: var(--primary);
             color: white;
-
             border-color: var(--primary);
         }
 
-        /* =====================================================
-           EMPTY
-        ===================================================== */
+        /* =========================================
+           THÔNG BÁO THÀNH CÔNG
+        ========================================= */
+
+        .alert {
+            padding: 12px 15px;
+            margin-bottom: 17px;
+            border: 1px solid #c2e4ce;
+            border-left: 3px solid var(--success);
+            border-radius: 6px;
+            background: #ecf8f0;
+            color: #17643d;
+            font-size: 12px;
+        }
+
+        /* =========================================
+           DANH SÁCH RỖNG
+        ========================================= */
 
         .empty {
-            background: white;
-
-            padding: 55px 25px;
-
-            border-radius: 14px;
-
-            box-shadow:
-                0 6px 25px rgba(0, 0, 0, 0.06);
-
+            padding: 45px 22px;
             text-align: center;
         }
 
-        .empty-mark {
-            width: 58px;
-            height: 58px;
-
-            margin: 0 auto 17px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 50%;
-
-            background: #edf5fb;
+        .empty h3 {
             color: var(--primary);
-
-            font-size: 15px;
-            font-weight: 800;
-        }
-
-        .empty h2 {
-            color: var(--primary);
-
-            font-size: 20px;
-
+            font-size: 17px;
             margin-bottom: 7px;
         }
 
         .empty p {
             color: var(--muted);
-
             font-size: 12px;
-            line-height: 1.6;
         }
 
-        /* =====================================================
-           BACK
-        ===================================================== */
+        .filter-empty {
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .filter-empty p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .filter-empty[hidden],
+        .notification[hidden] {
+            display: none !important;
+        }
+
+        /* =========================================
+           QUAY LẠI
+        ========================================= */
 
         .bottom-actions {
-            margin-top: 20px;
+            margin-top: 22px;
         }
 
         .back-button {
             color: var(--primary);
-
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
         }
 
@@ -576,55 +599,54 @@
             text-decoration: underline;
         }
 
-        /* =====================================================
+        /* =========================================
            FOOTER
-        ===================================================== */
+        ========================================= */
 
         footer {
             background: #031d33;
             color: white;
-
-            padding: 35px 20px;
-
+            padding: 33px 20px;
             text-align: center;
         }
 
         .footer-logo {
             font-size: 23px;
             font-weight: 800;
-
-            margin-bottom: 7px;
+            margin-bottom: 6px;
         }
 
         .footer-logo span {
-            color: var(--secondary);
+            color: var(--yellow);
         }
 
         footer p {
-            color: #aebdca;
-            font-size: 13px;
+            color: #b9c8d5;
+            font-size: 12px;
         }
 
-        /* =====================================================
+        /* =========================================
            RESPONSIVE
-        ===================================================== */
+        ========================================= */
 
-        @media (max-width: 800px) {
-
+        @media (max-width: 950px) {
             .nav-menu {
                 display: none;
             }
 
+            .notification-layout {
+                grid-template-columns: 195px minmax(0, 1fr);
+                gap: 14px;
+            }
         }
 
-        @media (max-width: 650px) {
-
+        @media (max-width: 700px) {
             .top-bar {
                 display: none;
             }
 
             .navbar {
-                min-height: 65px;
+                min-height: 66px;
             }
 
             .user-name {
@@ -632,63 +654,78 @@
             }
 
             .page-banner h1 {
-                font-size: 29px;
+                font-size: 26px;
+            }
+
+            .banner-inner {
+                padding: 30px 16px 65px;
+            }
+
+            .main {
+                padding: 0 13px;
             }
 
             .page-card {
-                flex-direction: column;
-                align-items: flex-start;
+                padding: 18px;
+            }
+
+            .notification-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-menu {
+                display: flex;
+                overflow-x: auto;
+            }
+
+            .filter-btn {
+                width: auto;
+                flex-shrink: 0;
+                white-space: nowrap;
+                gap: 9px;
+            }
+
+            .sidebar-note {
+                display: none;
+            }
+
+            .notification {
+                padding: 16px;
+                gap: 10px;
             }
 
             .notification-top {
                 flex-direction: column;
-                gap: 10px;
+                gap: 4px;
             }
 
-            .notification-message,
-            .notification-footer {
-                margin-left: 0;
+            .notification-date {
+                white-space: normal;
             }
 
-            .notification-footer {
-                flex-direction: column;
-                align-items: flex-start;
+            .inbox-header {
+                padding: 16px;
             }
-
         }
-
     </style>
-
 </head>
-
 
 <body>
 
-{{-- ========================================================= --}}
-{{-- TOP BAR --}}
-{{-- ========================================================= --}}
+{{-- =========================================
+     THANH THÔNG TIN
+========================================= --}}
 
 <div class="top-bar">
-
     <div class="top-bar-inner">
 
         <div class="top-group">
-
-            <span>
-                Website đặt vé máy bay trực tuyến
-            </span>
-
-            <span>
-                Hỗ trợ: 1900 6868
-            </span>
-
+            <span>Website đặt vé máy bay trực tuyến</span>
+            <span>Hỗ trợ: 1900 6868</span>
         </div>
 
-
         <div class="top-group">
-
             @auth
-
                 <a href="{{ route('profile.edit') }}">
                     Thông tin cá nhân
                 </a>
@@ -696,109 +733,77 @@
                 <a href="{{ route('notifications.index') }}">
                     Thông báo
                 </a>
-
             @endauth
-
-            
         </div>
 
     </div>
-
 </div>
 
-
-{{-- ========================================================= --}}
-{{-- HEADER --}}
-{{-- ========================================================= --}}
+{{-- =========================================
+     HEADER
+========================================= --}}
 
 <header class="header">
-
     <nav class="navbar">
 
-        <a
-            href="{{ route('trang-chu') }}"
-            class="logo"
-        >
+        <a href="{{ route('trang-chu') }}" class="logo">
             Viet<span>Jet</span>
         </a>
 
-
         <div class="nav-menu">
 
-            <a
-                href="{{ route('trang-chu') }}"
-                class="nav-link"
-            >
+            <a href="{{ route('trang-chu') }}"
+               class="nav-link">
                 Trang chủ
             </a>
 
-            <a
-                href="{{ route('flights.search.form') }}"
-                class="nav-link"
-            >
+            <a href="{{ route('flights.search.form') }}"
+               class="nav-link">
                 Đặt vé
             </a>
 
-            <a
-                href="{{ route('tickets.mine') }}"
-                class="nav-link"
-            >
+            <a href="{{ route('tickets.mine') }}"
+               class="nav-link">
                 Lịch sử vé
             </a>
 
-            <a
-                href="{{ route('notifications.index') }}"
-                class="nav-link active"
-            >
+            <a href="{{ route('notifications.index') }}"
+               class="nav-link active">
                 Thông báo
             </a>
-<a href="{{ route('contact') }}" class="nav-link">
+
+            <a href="{{ route('contact') }}"
+               class="nav-link">
                 Liên hệ
             </a>
+
         </div>
 
-
         <div class="nav-actions">
-
             @auth
-
                 <span class="user-name">
                     {{ auth()->user()->name }}
                 </span>
 
-
-                <form
-                    action="{{ route('dang-xuat') }}"
-                    method="POST"
-                >
-
+                <form action="{{ route('dang-xuat') }}"
+                      method="POST">
                     @csrf
 
-
-                    <button
-                        type="submit"
-                        class="logout-btn"
-                    >
+                    <button type="submit" class="logout-btn">
                         Đăng xuất
                     </button>
-
                 </form>
-
             @endauth
-
         </div>
 
     </nav>
-
 </header>
 
-
-{{-- ========================================================= --}}
-{{-- BANNER --}}
-{{-- ========================================================= --}}
+{{-- =========================================
+     BANNER
+========================================= --}}
 
 <section class="page-banner">
-
     <div class="banner-inner">
 
         <div class="breadcrumb">
@@ -809,219 +814,297 @@
 
             <span>/</span>
 
-            <span>
-                Thông báo
-            </span>
+            <span>Thông báo</span>
 
         </div>
 
-
-        <h1>
-            Thông báo của tôi
-        </h1>
-
+        <h1>Thông báo của tôi</h1>
 
         <p>
-            Theo dõi các thông báo và nhắc nhở liên quan
-            đến chuyến bay của bạn.
+            Theo dõi các cập nhật về đặt vé, thanh toán
+            và những thông tin liên quan đến chuyến bay của bạn.
         </p>
 
     </div>
-
 </section>
 
+{{-- =========================================
+     THỐNG KÊ DỮ LIỆU
+========================================= --}}
 
-{{-- ========================================================= --}}
-{{-- MAIN --}}
-{{-- ========================================================= --}}
+@php
+    $notificationItems =
+        $notifications instanceof \Illuminate\Pagination\AbstractPaginator
+            ? collect($notifications->items())
+            : collect($notifications);
+
+    $totalNotifications = $notificationItems->count();
+
+    $unreadNotifications = $notificationItems
+        ->where('status', 'unread')
+        ->count();
+
+    $readNotifications =
+        $totalNotifications - $unreadNotifications;
+@endphp
 
 <main class="main">
 
-    {{-- ========================================================= --}}
-    {{-- PAGE INFO --}}
-    {{-- ========================================================= --}}
+    {{-- =========================================
+         KHUNG TIÊU ĐỀ
+    ========================================= --}}
 
     <section class="page-card">
 
         <div>
-
-            <h2>
-                Trung tâm thông báo
-            </h2>
+            <h2>Trung tâm thông báo</h2>
 
             <p>
-                Các cập nhật và nhắc nhở từ hệ thống SkyGo.
+                Các thông báo và nhắc nhở từ hệ thống VietJet.
             </p>
-
         </div>
 
+        <div class="summary-count">
+            <strong>
+                {{ $totalNotifications }} thông báo
+            </strong>
 
-        <div class="notification-count">
-
-            {{ $notifications->count() }}
-            thông báo
-
+            <span>
+                {{ $unreadNotifications }} chưa đọc
+            </span>
         </div>
 
     </section>
 
-
-    {{-- ========================================================= --}}
-    {{-- SUCCESS --}}
-    {{-- ========================================================= --}}
+    {{-- =========================================
+         THÔNG BÁO THÀNH CÔNG
+    ========================================= --}}
 
     @if(session('success'))
-
-        <div class="alert">
+        <div class="alert" role="status">
             {{ session('success') }}
         </div>
-
     @endif
 
+    <div class="notification-layout">
 
-    {{-- ========================================================= --}}
-    {{-- NOTIFICATIONS --}}
-    {{-- ========================================================= --}}
+        {{-- =========================================
+             DANH MỤC THÔNG BÁO
+        ========================================= --}}
 
-    @forelse($notifications as $notification)
+        <aside class="sidebar">
 
-        <article
-            class="notification
-            {{ $notification->status === 'unread'
-                ? 'unread'
-                : 'read' }}"
-        >
+            <div class="sidebar-title">
+                Danh mục thông báo
+            </div>
 
-            <div class="notification-body">
+            <div class="filter-menu">
 
-                {{-- ================================================= --}}
-                {{-- TOP --}}
-                {{-- ================================================= --}}
+                <button
+                    type="button"
+                    class="filter-btn active"
+                    data-filter="all"
+                    aria-pressed="true"
+                >
+                    <span>Tất cả thông báo</span>
 
-                <div class="notification-top">
+                    <span class="filter-number">
+                        {{ $totalNotifications }}
+                    </span>
+                </button>
 
-                    <div class="notification-title-area">
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="unread"
+                    aria-pressed="false"
+                >
+                    <span>Chưa đọc</span>
 
-                        <span class="notification-indicator"></span>
+                    <span class="filter-number">
+                        {{ $unreadNotifications }}
+                    </span>
+                </button>
 
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="read"
+                    aria-pressed="false"
+                >
+                    <span>Đã đọc</span>
 
-                        <div class="notification-title">
-                            {{ $notification->title }}
+                    <span class="filter-number">
+                        {{ $readNotifications }}
+                    </span>
+                </button>
+
+            </div>
+
+            <div class="sidebar-note">
+                <h3>Quản lý thông báo</h3>
+
+                <p>
+                    Thông báo chưa đọc được làm nổi bật.
+                    Bạn có thể đánh dấu đã đọc sau khi xem nội dung.
+                </p>
+            </div>
+
+        </aside>
+
+        {{-- =========================================
+             DANH SÁCH THÔNG BÁO
+        ========================================= --}}
+
+        <section class="inbox">
+
+            <div class="inbox-header">
+
+                <div>
+                    <h2 id="list-heading">
+                        Tất cả thông báo
+                    </h2>
+
+                    <p>
+                        Danh sách thông báo của tài khoản bạn.
+                    </p>
+                </div>
+
+                <span
+                    class="visible-count"
+                    id="visible-count"
+                >
+                    {{ $totalNotifications }} thông báo
+                </span>
+
+            </div>
+
+            @forelse($notificationItems as $notification)
+
+                @php
+                    $isUnread =
+                        $notification->status === 'unread';
+                @endphp
+
+                <article
+                    class="notification {{ $isUnread ? 'unread' : 'read' }}"
+                    data-notification
+                    data-status="{{ $isUnread ? 'unread' : 'read' }}"
+                >
+
+                    <span
+                        class="notification-indicator"
+                        aria-hidden="true"
+                    ></span>
+
+                    <div class="notification-content">
+
+                        {{-- TIÊU ĐỀ VÀ THỜI GIAN --}}
+
+                        <div class="notification-top">
+
+                            <h3 class="notification-title">
+                                {{ $notification->title }}
+                            </h3>
+
+                            <time
+                                class="notification-date"
+                                datetime="{{ $notification->created_at->toIso8601String() }}"
+                            >
+                                {{
+                                    $notification->created_at
+                                        ->copy()
+                                        ->timezone('Asia/Ho_Chi_Minh')
+                                        ->format('H:i - d/m/Y')
+                                }}
+                            </time>
+
+                        </div>
+
+                        {{-- NỘI DUNG ĐƯỢC CĂN GỌN:
+                             XÓA KHOẢNG TRẮNG THỪA
+                             NHƯNG VẪN GIỮ XUỐNG DÒNG THỰC TẾ --}}
+
+                        <p class="notification-message">{!! nl2br(e(trim((string) $notification->message))) !!}</p>
+
+                        {{-- TRẠNG THÁI VÀ NÚT XỬ LÝ --}}
+
+                        <div class="notification-footer">
+
+                            @if($isUnread)
+
+                                <span class="notification-state">
+                                    Chưa đọc
+                                </span>
+
+                                <form
+                                    action="{{ route('notifications.read', $notification->id) }}"
+                                    method="POST"
+                                >
+                                    @csrf
+
+                                    <button
+                                        type="submit"
+                                        class="read-button"
+                                    >
+                                        Đánh dấu đã đọc
+                                    </button>
+                                </form>
+
+                            @else
+
+                                <span class="notification-state">
+                                    Đã đọc
+                                </span>
+
+                            @endif
+
                         </div>
 
                     </div>
 
+                </article>
 
-                    @if($notification->status === 'unread')
+            @empty
 
-                        <span class="notification-status new">
-                            MỚI
-                        </span>
+                <div class="empty">
 
-                    @else
+                    <h3>Chưa có thông báo</h3>
 
-                        <span class="notification-status seen">
-                            ĐÃ ĐỌC
-                        </span>
-
-                    @endif
-
-                </div>
-
-
-                {{-- ================================================= --}}
-                {{-- MESSAGE --}}
-                {{-- ================================================= --}}
-
-                <div class="notification-message">
-                    {{ $notification->message }}
-                </div>
-
-
-                {{-- ================================================= --}}
-                {{-- FOOTER --}}
-                {{-- ================================================= --}}
-
-                <div class="notification-footer">
-
-                    <div class="notification-time">
-
-                        Gửi lúc:
-
-                        {{ $notification->created_at
-                            ->timezone('Asia/Ho_Chi_Minh')
-                            ->format('H:i d/m/Y') }}
-
-                    </div>
-
-
-                    @if($notification->status === 'unread')
-
-                        <form
-                            action="{{ route(
-                                'notifications.read',
-                                $notification->id
-                            ) }}"
-                            method="POST"
-                        >
-
-                            @csrf
-
-
-                            <button
-                                type="submit"
-                                class="read-button"
-                            >
-                                Đánh dấu đã đọc
-                            </button>
-
-                        </form>
-
-                    @else
-
-                        <span class="read-text">
-                            Đã đọc
-                        </span>
-
-                    @endif
+                    <p>
+                        Khi có thông tin mới về đặt vé,
+                        thanh toán hoặc chuyến bay,
+                        thông báo sẽ xuất hiện tại đây.
+                    </p>
 
                 </div>
 
-            </div>
+            @endforelse
 
-        </article>
+            {{-- KHÔNG CÓ THÔNG BÁO THEO BỘ LỌC --}}
 
-    @empty
+            @if($totalNotifications > 0)
 
-        {{-- ===================================================== --}}
-        {{-- EMPTY --}}
-        {{-- ===================================================== --}}
+                <div
+                    class="filter-empty"
+                    id="filter-empty"
+                    hidden
+                >
+                    <p>
+                        Không có thông báo nào
+                        ở trạng thái đã chọn.
+                    </p>
+                </div>
 
-        <section class="empty">
-
-            <div class="empty-mark">
-                SG
-            </div>
-
-
-            <h2>
-                Chưa có thông báo
-            </h2>
-
-
-            <p>
-                Khi có thông tin mới liên quan đến chuyến bay,
-                thông báo sẽ xuất hiện tại đây.
-            </p>
+            @endif
 
         </section>
 
-    @endforelse
+    </div>
 
-
-    {{-- ========================================================= --}}
-    {{-- BACK --}}
-    {{-- ========================================================= --}}
+    {{-- =========================================
+         QUAY LẠI
+    ========================================= --}}
 
     <div class="bottom-actions">
 
@@ -1036,10 +1119,9 @@
 
 </main>
 
-
-{{-- ========================================================= --}}
-{{-- FOOTER --}}
-{{-- ========================================================= --}}
+{{-- =========================================
+     FOOTER
+========================================= --}}
 
 <footer>
 
@@ -1053,6 +1135,108 @@
 
 </footer>
 
-</body>
+{{-- =========================================
+     LỌC THÔNG BÁO
+     CHỈ LỌC Ở GIAO DIỆN
+     KHÔNG THAY ĐỔI CƠ SỞ DỮ LIỆU
+========================================= --}}
 
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const filterButtons = document.querySelectorAll(
+            '[data-filter]'
+        );
+
+        const notificationItems = document.querySelectorAll(
+            '[data-notification]'
+        );
+
+        const listHeading = document.getElementById(
+            'list-heading'
+        );
+
+        const visibleCount = document.getElementById(
+            'visible-count'
+        );
+
+        const filterEmpty = document.getElementById(
+            'filter-empty'
+        );
+
+        const titles = {
+            all: 'Tất cả thông báo',
+            unread: 'Thông báo chưa đọc',
+            read: 'Thông báo đã đọc'
+        };
+
+        function applyFilter(filter) {
+
+            let count = 0;
+
+            filterButtons.forEach(function (button) {
+
+                const selected =
+                    button.dataset.filter === filter;
+
+                button.classList.toggle(
+                    'active',
+                    selected
+                );
+
+                button.setAttribute(
+                    'aria-pressed',
+                    selected ? 'true' : 'false'
+                );
+
+            });
+
+            notificationItems.forEach(function (item) {
+
+                const matches =
+                    filter === 'all'
+                    || item.dataset.status === filter;
+
+                item.hidden = !matches;
+
+                if (matches) {
+                    count++;
+                }
+
+            });
+
+            if (listHeading) {
+                listHeading.textContent =
+                    titles[filter] || titles.all;
+            }
+
+            if (visibleCount) {
+                visibleCount.textContent =
+                    count + ' thông báo';
+            }
+
+            if (filterEmpty) {
+                filterEmpty.hidden = count > 0;
+            }
+        }
+
+        filterButtons.forEach(function (button) {
+
+            button.addEventListener(
+                'click',
+                function () {
+
+                    applyFilter(
+                        button.dataset.filter
+                    );
+
+                }
+            );
+
+        });
+
+    });
+</script>
+
+</body>
 </html>

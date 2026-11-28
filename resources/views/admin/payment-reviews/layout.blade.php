@@ -951,7 +951,8 @@
 
             <a href="{{ route('tickets.mine') }}">Vé của tôi</a>
         @endif
-    </header>
+        @include('admin.partials.notifications')
+</header>
 
     <main class="content">
         @if(session('success'))

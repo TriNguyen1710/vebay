@@ -232,6 +232,37 @@
             font-weight: bold;
         }
 
+
+        /* CHỈ BỔ SUNG NÚT XEM LỊCH SỬ YÊU CẦU THANH TOÁN */
+
+        .booking-summary-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .payment-review-history-link {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 41px;
+            padding: 10px 16px;
+            background: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 7px;
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+            text-align: center;
+            transition: background .2s;
+        }
+
+        .payment-review-history-link:hover {
+            background: var(--primary-dark);
+        }
+
         /* BOOKING */
 
         .booking {
@@ -1057,8 +1088,15 @@
             <p>Các chuyến bay bạn đã đặt trên hệ thống Vietjet.</p>
         </div>
 
-        <div class="booking-count">
-            {{ $bookings->count() }} đơn đặt vé
+        <div class="booking-summary-actions">
+            <div class="booking-count">
+                {{ $bookings->count() }} đơn đặt vé
+            </div>
+
+            <a href="{{ route('payment-reviews.mine') }}"
+               class="payment-review-history-link">
+                Xem yêu cầu kiểm tra thanh toán →
+            </a>
         </div>
     </section>
 

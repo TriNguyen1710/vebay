@@ -960,7 +960,8 @@
                 ADMIN
             </span>
 
-        </header>
+            @include('admin.partials.notifications')
+</header>
 
         <div class="content">
 

@@ -791,6 +791,10 @@
 </head>
 
 <body>
+<div data-vj-staff-notice-layout="1" style="display:flex;justify-content:flex-end;padding:12px 24px;">
+    @include('nhanvien.partials.notifications')
+</div>
+
 
 <div class="page">
     <div class="container">

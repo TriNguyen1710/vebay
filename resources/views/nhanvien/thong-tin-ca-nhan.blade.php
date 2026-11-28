@@ -517,13 +517,20 @@
 
 <main>
     <header class="topbar">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+<div>
         <h1>Thông tin cá nhân</h1>
 
         <p>
             Xem thông tin tài khoản nhân viên
             và thay đổi mật khẩu đăng nhập.
         </p>
-    </header>
+    </div>
+<div data-vj-staff-notice-layout="1" style="display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-shrink:0;">
+    @include('nhanvien.partials.notifications')
+</div>
+</div>
+</header>
 
     <div class="content">
         @if(session('success'))

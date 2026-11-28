@@ -911,10 +911,12 @@
                 </p>
             </div>
 
-            <span class="employee-badge">
+            <div data-vj-staff-notice-layout="1" style="display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-shrink:0;">
+<span class="employee-badge">
                 NHÂN VIÊN
             </span>
-
+    @include('nhanvien.partials.notifications')
+</div>
         </header>
 
         <div class="content">

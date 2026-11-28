@@ -638,10 +638,14 @@
             <p>Theo dõi thông tin check-in hành khách</p>
         </div>
 
-        <a class="button secondary" href="{{ route($dashboardRoute) }}">
+        <div data-vj-staff-notice-layout="1" style="display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-shrink:0;">
+<a class="button secondary" href="{{ route($dashboardRoute) }}">
             ← Quay lại tổng quan
         </a>
-    </header>
+    @include('admin.partials.notifications')
+    @include('nhanvien.partials.notifications')
+</div>
+</header>
 
     <main>
         <h1>

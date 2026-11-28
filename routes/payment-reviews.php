@@ -1,9 +1,18 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PaymentReviewController;
+use App\Http\Controllers\PaymentReviewHistoryController;
 
 Route::middleware('auth')->group(function () {
+
+    // Lịch sử tất cả yêu cầu kiểm tra thanh toán của khách hàng.
+    Route::get(
+        '/lich-su-kiem-tra-thanh-toan',
+        [PaymentReviewHistoryController::class, 'index']
+    )->name('payment-reviews.mine');
+
     Route::get(
         '/doi-soat-thanh-toan/{booking}',
         [PaymentReviewController::class, 'customer']
@@ -22,6 +31,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('admin')
         ->prefix('admin/doi-soat-thanh-toan')
         ->group(function () {
+
             Route::get(
                 '/',
                 [PaymentReviewController::class, 'index']
@@ -36,5 +46,7 @@ Route::middleware('auth')->group(function () {
                 '/{reviewId}',
                 [PaymentReviewController::class, 'decide']
             )->whereNumber('reviewId')->name('admin.payment-reviews.decide');
+
         });
+
 });

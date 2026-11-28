@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -7,9 +8,7 @@
     <title>Đối soát thanh toán - VietJet</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -18,17 +17,9 @@
             font: 14px Arial, Helvetica, sans-serif;
         }
 
-        a {
-            color: #003b70;
-            text-decoration: none;
-        }
+        a { color: #003b70; text-decoration: none; }
 
-        button,
-        input,
-        select,
-        textarea {
-            font: inherit;
-        }
+        button, input, select, textarea { font: inherit; }
 
         .icon {
             width: 20px;
@@ -67,9 +58,7 @@
             letter-spacing: -1px;
         }
 
-        .logo span {
-            color: #f4b400;
-        }
+        .logo span { color: #f4b400; }
 
         .menu-title {
             padding: 0 11px;
@@ -80,10 +69,7 @@
             letter-spacing: 1.3px;
         }
 
-        .menu {
-            display: grid;
-            gap: 4px;
-        }
+        .menu { display: grid; gap: 4px; }
 
         .menu-link {
             min-height: 44px;
@@ -127,9 +113,7 @@
             stroke-linejoin: round;
         }
 
-        .menu-link.active .menu-icon {
-            color: #f4b400;
-        }
+        .menu-link.active .menu-icon { color: #f4b400; }
 
         .sidebar-bottom {
             margin-top: auto;
@@ -137,9 +121,7 @@
             border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .admin-info {
-            padding: 0 11px 16px;
-        }
+        .admin-info { padding: 0 11px 16px; }
 
         .admin-info strong {
             display: block;
@@ -216,9 +198,7 @@
             font-size: 12px;
         }
 
-        .breadcrumb a {
-            color: #61788d;
-        }
+        .breadcrumb a { color: #61788d; }
 
         .page-heading {
             display: flex;
@@ -249,9 +229,7 @@
             font-size: 16px;
         }
 
-        p {
-            line-height: 1.75;
-        }
+        p { line-height: 1.75; }
 
         .description {
             max-width: 650px;
@@ -273,8 +251,7 @@
             gap: 10px;
         }
 
-        .button,
-        button {
+        .button, button {
             min-height: 40px;
             display: inline-flex;
             align-items: center;
@@ -291,13 +268,11 @@
             cursor: pointer;
         }
 
-        .button:hover,
-        button:hover {
+        .button:hover, button:hover {
             background: #002d56;
         }
 
-        .button .icon,
-        button .icon {
+        .button .icon, button .icon {
             width: 17px;
             height: 17px;
         }
@@ -308,25 +283,13 @@
             color: #335a7a;
         }
 
-        .secondary:hover {
-            background: #edf4fa;
-        }
+        .secondary:hover { background: #edf4fa; }
 
-        .approve-button {
-            background: #16804b;
-        }
+        .approve-button { background: #16804b; }
+        .approve-button:hover { background: #10673c; }
 
-        .approve-button:hover {
-            background: #10673c;
-        }
-
-        .danger {
-            background: #b42318;
-        }
-
-        .danger:hover {
-            background: #941d14;
-        }
+        .danger { background: #b42318; }
+        .danger:hover { background: #941d14; }
 
         .sidebar .logout-btn {
             min-height: 0;
@@ -388,9 +351,7 @@
             max-width: 430px;
         }
 
-        .filter-status {
-            flex: 0 1 230px;
-        }
+        .filter-status { flex: 0 1 230px; }
 
         label {
             display: block;
@@ -400,13 +361,9 @@
             font-weight: 700;
         }
 
-        .filters label {
-            margin-top: 0;
-        }
+        .filters label { margin-top: 0; }
 
-        input:not([type=checkbox]),
-        select,
-        textarea {
+        input:not([type=checkbox]), select, textarea {
             width: 100%;
             min-height: 41px;
             padding: 10px 12px;
@@ -417,15 +374,12 @@
             font-size: 13px;
         }
 
-        input:focus,
-        select:focus,
-        textarea:focus {
+        input:focus, select:focus, textarea:focus {
             outline: 2px solid #c5dcef;
             outline-offset: 1px;
         }
 
-        input::placeholder,
-        textarea::placeholder {
+        input::placeholder, textarea::placeholder {
             color: #94a3b3;
         }
 
@@ -459,9 +413,7 @@
             height: 16px;
         }
 
-        .filter-chip:hover {
-            background: #f5f9fc;
-        }
+        .filter-chip:hover { background: #f5f9fc; }
 
         .filter-chip.active {
             border-color: #c9deef;
@@ -470,9 +422,7 @@
             font-weight: 700;
         }
 
-        .scroll {
-            overflow-x: auto;
-        }
+        .scroll { overflow-x: auto; }
 
         table {
             width: 100%;
@@ -481,8 +431,7 @@
             font-size: 12px;
         }
 
-        th,
-        td {
+        th, td {
             padding: 15px 12px;
             border-bottom: 1px solid #e6edf3;
             text-align: left;
@@ -498,13 +447,8 @@
             white-space: nowrap;
         }
 
-        tbody tr:hover {
-            background: #fbfdff;
-        }
-
-        tbody tr:last-child td {
-            border-bottom: 0;
-        }
+        tbody tr:hover { background: #fbfdff; }
+        tbody tr:last-child td { border-bottom: 0; }
 
         .request-code {
             color: #75879a;
@@ -536,9 +480,7 @@
             font-weight: 700;
         }
 
-        .customer-name {
-            font-weight: 600;
-        }
+        .customer-name { font-weight: 600; }
 
         .money {
             color: #173b5a;
@@ -601,9 +543,7 @@
             white-space: nowrap;
         }
 
-        .detail-button:hover {
-            background: #e0edf8;
-        }
+        .detail-button:hover { background: #e0edf8; }
 
         .empty {
             padding: 40px 20px;
@@ -622,9 +562,7 @@
             border-top: 1px solid #e6edf3;
         }
 
-        .notice,
-        .success,
-        .errors {
+        .notice, .success, .errors {
             margin: 0 0 20px;
             padding: 15px 16px;
             border: 1px solid transparent;
@@ -673,9 +611,7 @@
             object-fit: contain;
         }
 
-        .info-list {
-            margin: 0;
-        }
+        .info-list { margin: 0; }
 
         .info-row {
             display: grid;
@@ -686,13 +622,8 @@
             line-height: 1.7;
         }
 
-        .info-row:first-child {
-            padding-top: 0;
-        }
-
-        .info-row:last-child {
-            border-bottom: 0;
-        }
+        .info-row:first-child { padding-top: 0; }
+        .info-row:last-child { border-bottom: 0; }
 
         .info-row dt {
             color: #718296;
@@ -721,13 +652,8 @@
             overflow-wrap: anywhere;
         }
 
-        .result {
-            margin-top: 20px;
-        }
-
-        .result p {
-            margin: 8px 0;
-        }
+        .result { margin-top: 20px; }
+        .result p { margin: 8px 0; }
 
         .decision-grid {
             display: grid;
@@ -747,13 +673,8 @@
             border-radius: 9px;
         }
 
-        .approve-form {
-            border-top: 3px solid #16804b;
-        }
-
-        .reject-form {
-            border-top: 3px solid #b42318;
-        }
+        .approve-form { border-top: 3px solid #16804b; }
+        .reject-form { border-top: 3px solid #b42318; }
 
         .checkbox {
             display: flex;
@@ -771,13 +692,10 @@
             flex-shrink: 0;
         }
 
-        .decision-form button {
-            margin-top: 16px;
-        }
+        .decision-form button { margin-top: 16px; }
 
         @media (max-width: 1100px) {
-            .grid,
-            .decision-grid {
+            .grid, .decision-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -797,43 +715,28 @@
                 height: auto;
             }
 
-            .page {
-                margin-left: 0;
-            }
+            .page { margin-left: 0; }
 
             .menu {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
-            .sidebar-bottom {
-                margin-top: 22px;
-            }
+            .sidebar-bottom { margin-top: 22px; }
         }
 
         @media (max-width: 650px) {
-            .menu {
-                grid-template-columns: 1fr;
-            }
+            .menu { grid-template-columns: 1fr; }
 
             .topbar {
                 flex-wrap: wrap;
                 padding: 18px;
             }
 
-            .content {
-                padding: 20px 15px 35px;
-            }
+            .content { padding: 20px 15px 35px; }
+            .card { padding: 18px; }
+            h1 { font-size: 23px; }
 
-            .card {
-                padding: 18px;
-            }
-
-            h1 {
-                font-size: 23px;
-            }
-
-            .filter-field,
-            .filter-status {
+            .filter-field, .filter-status {
                 flex: 1 1 100%;
                 max-width: none;
             }
@@ -847,6 +750,7 @@
 </head>
 
 <body>
+
 @php
     // Danh sách và chi tiết cùng hiển thị trong file này.
     $isDetail = isset($review) && $review !== null;
@@ -1023,15 +927,21 @@
     </defs>
 </svg>
 
+{{-- MENU ADMIN --}}
+
 <aside class="sidebar">
     <a class="logo" href="{{ route('admin.trang-chu') }}">
         Viet<span>jet</span>
     </a>
 
-    <div class="menu-title">QUẢN LÝ HỆ THỐNG</div>
+    <div class="menu-title">
+        QUẢN LÝ HỆ THỐNG
+    </div>
 
     <nav class="menu" aria-label="Menu quản trị">
+
         @foreach($menus as [$menuRoute, $menuName, $menuPath])
+
             <a
                 href="{{ route($menuRoute) }}"
                 class="menu-link {{ $menuRoute === 'admin.payment-reviews.index' ? 'active' : '' }}"
@@ -1040,94 +950,152 @@
                 @endif
             >
                 <span class="menu-icon">
+
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="{{ $menuPath }}"/>
                     </svg>
+
                 </span>
 
                 <span>{{ $menuName }}</span>
             </a>
+
         @endforeach
+
     </nav>
 
     <div class="sidebar-bottom">
+
         <div class="admin-info">
             <strong>{{ auth()->user()->name }}</strong>
             <span>Quản trị viên hệ thống</span>
         </div>
 
         <form method="POST" action="{{ route('dang-xuat') }}">
+
             @csrf
 
             <button type="submit" class="logout-btn">
                 Đăng xuất
             </button>
+
         </form>
+
     </div>
 </aside>
 
 <div class="page">
+
+    {{-- THANH TIÊU ĐỀ --}}
+
     <header class="topbar">
+
         <div>
-            <strong class="topbar-title">VietJet Administration</strong>
-            <small>Kiểm tra và đối soát yêu cầu thanh toán của khách hàng</small>
+            <strong class="topbar-title">
+                VietJet Administration
+            </strong>
+
+            <small>
+                Kiểm tra và đối soát yêu cầu thanh toán của khách hàng
+            </small>
         </div>
 
         <div class="buttons">
-            <a class="button secondary" href="{{ route('admin.bookings.index') }}">
+
+            <a
+                class="button secondary"
+                href="{{ route('admin.bookings.index') }}"
+            >
                 <svg class="icon" aria-hidden="true">
                     <use href="#pr-ticket"></use>
                 </svg>
+
                 Quản lý vé
             </a>
 
-            <a class="button" href="{{ route('admin.payment-reviews.index') }}">
+            <a
+                class="button"
+                href="{{ route('admin.payment-reviews.index') }}"
+            >
                 <svg class="icon" aria-hidden="true">
                     <use href="#pr-payment"></use>
                 </svg>
+
                 Đối soát thanh toán
             </a>
+
         </div>
-    </header>
+
+        @include('admin.partials.notifications')
+</header>
 
     <main class="content">
+
+        {{-- ĐƯỜNG DẪN --}}
+
         <nav class="breadcrumb" aria-label="Đường dẫn">
-            <a href="{{ route('admin.trang-chu') }}">Tổng quan</a>
+
+            <a href="{{ route('admin.trang-chu') }}">
+                Tổng quan
+            </a>
+
             <span>/</span>
+
             <a href="{{ route('admin.payment-reviews.index') }}">
                 Đối soát thanh toán
             </a>
 
             @if($isDetail)
+
                 <span>/</span>
+
                 <span>Yêu cầu #{{ $review->id }}</span>
+
             @endif
+
         </nav>
 
+        {{-- THÔNG BÁO THÀNH CÔNG --}}
+
         @if(session('success'))
+
             <div class="success" role="status">
                 {{ session('success') }}
             </div>
+
         @endif
 
+        {{-- THÔNG BÁO LỖI --}}
+
         @if($errors->any())
+
             <div class="errors" role="alert">
+
                 @foreach($errors->all() as $error)
+
                     <div>{{ $error }}</div>
+
                 @endforeach
+
             </div>
+
         @endif
 
         {{-- DANH SÁCH YÊU CẦU --}}
+
         @if(!$isDetail)
+
             <div class="page-heading">
+
                 <div>
+
                     <h1>Đối soát thanh toán</h1>
 
                     <p class="description">
                         Kiểm tra các yêu cầu của khách khi hóa đơn chưa được
                         hệ thống xác nhận tự động.
                     </p>
+
                 </div>
 
                 <a
@@ -1140,18 +1108,28 @@
                     <svg class="icon" aria-hidden="true">
                         <use href="#pr-refresh"></use>
                     </svg>
+
                     Làm mới
                 </a>
+
             </div>
 
+            {{-- TÌM KIẾM YÊU CẦU --}}
+
             <section class="card">
+
                 <div class="card-heading">
+
                     <h2>
+
                         <svg class="icon" aria-hidden="true">
                             <use href="#pr-search"></use>
                         </svg>
+
                         Tìm kiếm yêu cầu
+
                     </h2>
+
                 </div>
 
                 <form
@@ -1159,8 +1137,12 @@
                     action="{{ route('admin.payment-reviews.index') }}"
                     class="filters"
                 >
+
                     <div class="filter-field">
-                        <label for="keyword">Mã đặt vé</label>
+
+                        <label for="keyword">
+                            Mã đặt vé
+                        </label>
 
                         <input
                             id="keyword"
@@ -1169,32 +1151,44 @@
                             maxlength="80"
                             placeholder="Nhập mã đặt vé cần kiểm tra..."
                         >
+
                     </div>
 
                     <div class="filter-status">
-                        <label for="status">Trạng thái yêu cầu</label>
+
+                        <label for="status">
+                            Trạng thái yêu cầu
+                        </label>
 
                         <select id="status" name="status">
+
                             <option value="" @selected($status === '')>
                                 Tất cả trạng thái
                             </option>
 
                             @foreach($statusLabels as $value => $label)
+
                                 <option
                                     value="{{ $value }}"
                                     @selected($status === $value)
                                 >
                                     {{ $label }}
                                 </option>
+
                             @endforeach
+
                         </select>
+
                     </div>
 
                     <button type="submit">
+
                         <svg class="icon" aria-hidden="true">
                             <use href="#pr-filter"></use>
                         </svg>
+
                         Tìm / Lọc
+
                     </button>
 
                     <a
@@ -1203,15 +1197,18 @@
                     >
                         Đặt lại bộ lọc
                     </a>
+
                 </form>
 
                 <div class="filter-links">
+
                     @foreach([
                         '' => ['Tất cả', 'pr-list'],
                         'pending' => ['Chờ xử lý', 'pr-clock'],
                         'approved' => ['Đã duyệt', 'pr-check'],
                         'rejected' => ['Đã từ chối', 'pr-close'],
                     ] as $filterValue => [$filterLabel, $filterIcon])
+
                         <a
                             class="filter-chip {{ $status === $filterValue ? 'active' : '' }}"
                             href="{{ route('admin.payment-reviews.index', [
@@ -1219,31 +1216,49 @@
                                 'keyword' => $keyword,
                             ]) }}"
                         >
+
                             <svg class="icon" aria-hidden="true">
                                 <use href="#{{ $filterIcon }}"></use>
                             </svg>
 
                             {{ $filterLabel }}
+
                         </a>
+
                     @endforeach
+
                 </div>
+
             </section>
 
+            {{-- BẢNG DANH SÁCH YÊU CẦU --}}
+
             <section class="card">
+
                 <div class="card-heading">
+
                     <h2>
+
                         <svg class="icon" aria-hidden="true">
                             <use href="#pr-list"></use>
                         </svg>
+
                         Danh sách yêu cầu
+
                     </h2>
 
-                    <span class="count">{{ $reviews->total() }} yêu cầu</span>
+                    <span class="count">
+                        {{ $reviews->total() }} yêu cầu
+                    </span>
+
                 </div>
 
                 <div class="scroll">
+
                     <table>
+
                         <thead>
+
                             <tr>
                                 <th>Yêu cầu</th>
                                 <th>Mã đặt vé</th>
@@ -1253,15 +1268,22 @@
                                 <th>Trạng thái</th>
                                 <th>Thao tác</th>
                             </tr>
+
                         </thead>
 
                         <tbody>
+
                             @forelse($reviews as $item)
+
                                 @php
                                     $customerName = $item->customer_name ?? 'Khách hàng';
 
                                     $initial = \Illuminate\Support\Str::upper(
-                                        \Illuminate\Support\Str::substr($customerName, 0, 1)
+                                        \Illuminate\Support\Str::substr(
+                                            $customerName,
+                                            0,
+                                            1
+                                        )
                                     );
 
                                     $createdAt = \Carbon\Carbon::parse(
@@ -1273,8 +1295,11 @@
                                 @endphp
 
                                 <tr>
+
                                     <td>
-                                        <span class="request-code">#{{ $item->id }}</span>
+                                        <span class="request-code">
+                                            #{{ $item->id }}
+                                        </span>
                                     </td>
 
                                     <td>
@@ -1284,7 +1309,9 @@
                                     </td>
 
                                     <td>
+
                                         <div class="customer">
+
                                             <span class="avatar" aria-hidden="true">
                                                 {{ $initial }}
                                             </span>
@@ -1292,62 +1319,92 @@
                                             <span class="customer-name">
                                                 {{ $customerName }}
                                             </span>
+
                                         </div>
+
                                     </td>
 
                                     <td>
+
                                         <span class="money">
                                             {{ number_format($item->expected_amount, 0, ',', '.') }}đ
                                         </span>
+
                                     </td>
 
                                     <td>
+
                                         <span class="date">
+
                                             {{ $createdAt->format('d/m/Y') }}
 
                                             <span class="time-detail">
                                                 {{ $createdAt->format('H:i:s') }}
                                             </span>
+
                                         </span>
+
                                     </td>
 
                                     <td>
+
                                         <span class="badge {{ $item->status }}">
+
                                             <svg class="icon" aria-hidden="true">
                                                 <use href="#{{ $itemIcon }}"></use>
                                             </svg>
 
                                             {{ $statusLabels[$item->status] ?? $item->status }}
+
                                         </span>
+
                                     </td>
 
                                     <td>
+
                                         <a
                                             class="button detail-button"
                                             href="{{ route('admin.payment-reviews.show', $item->id) }}"
                                         >
+
                                             <svg class="icon" aria-hidden="true">
                                                 <use href="#pr-eye"></use>
                                             </svg>
+
                                             Xem chi tiết
+
                                         </a>
+
                                     </td>
+
                                 </tr>
+
                             @empty
+
                                 <tr>
                                     <td colspan="7" class="empty">
                                         Không có yêu cầu phù hợp với bộ lọc.
                                     </td>
                                 </tr>
+
                             @endforelse
+
                         </tbody>
+
                     </table>
+
                 </div>
 
+                {{-- PHÂN TRANG --}}
+
                 @if($reviews->hasPages())
+
                     <nav class="pagination" aria-label="Phân trang yêu cầu">
+
                         <div>
+
                             @if($reviews->previousPageUrl())
+
                                 <a
                                     class="button secondary"
                                     href="{{ $reviews->previousPageUrl() }}"
@@ -1355,16 +1412,22 @@
                                 >
                                     ← Trang trước
                                 </a>
+
                             @endif
+
                         </div>
 
                         <span class="muted">
+
                             Trang {{ $reviews->currentPage() }}
                             / {{ $reviews->lastPage() }}
+
                         </span>
 
                         <div>
+
                             @if($reviews->nextPageUrl())
+
                                 <a
                                     class="button secondary"
                                     href="{{ $reviews->nextPageUrl() }}"
@@ -1372,225 +1435,434 @@
                                 >
                                     Trang sau →
                                 </a>
+
                             @endif
+
                         </div>
+
                     </nav>
+
                 @endif
+
             </section>
 
         {{-- CHI TIẾT YÊU CẦU --}}
+
         @else
+
             <div class="page-heading">
+
                 <div>
-                    <h1>Chi tiết yêu cầu #{{ $review->id }}</h1>
+
+                    <h1>
+                        Chi tiết yêu cầu #{{ $review->id }}
+                    </h1>
 
                     <p class="description">
+
                         Mã đặt vé:
                         <strong>{{ $review->booking_code }}</strong>
+
                         · Kiểm tra hóa đơn và thông tin thanh toán.
+
                     </p>
+
                 </div>
 
                 <a
                     class="button secondary"
                     href="{{ route('admin.payment-reviews.index') }}"
                 >
+
                     <svg class="icon" aria-hidden="true">
                         <use href="#pr-list"></use>
                     </svg>
+
                     Danh sách yêu cầu
+
                 </a>
+
             </div>
 
             <div class="grid">
+
+                {{-- ============================================= --}}
+                {{-- HÓA ĐƠN KHÁCH GỬI - PHẦN ĐÃ SỬA HIỂN THỊ ẢNH --}}
+                {{-- ============================================= --}}
+
                 <section class="card">
+
                     <h2>
+
                         <svg class="icon" aria-hidden="true">
                             <use href="#pr-image"></use>
                         </svg>
+
                         Hóa đơn khách gửi
+
                     </h2>
 
-                    <a
-                        class="bill-preview"
-                        href="{{ route('payment-reviews.image', $review->id) }}"
-                        target="_blank"
-                        rel="noopener"
-                    >
-                        <img
-                            class="bill"
-                            src="{{ route('payment-reviews.image', $review->id) }}"
-                            alt="Hóa đơn chuyển khoản của yêu cầu {{ $review->id }}"
-                        >
-                    </a>
+                    {{-- Hiển thị ảnh Base64 được truyền từ Controller --}}
 
-                    <p class="muted">Bấm vào ảnh để xem kích thước đầy đủ.</p>
+                    @if(!empty($receiptDataUri))
+
+                        <a
+                            class="bill-preview"
+                            href="{{ route('payment-reviews.image', [
+                                'reviewId' => $review->id,
+                                'preview' => 1
+                            ]) }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            <img
+                                class="bill"
+                                src="{{ $receiptDataUri }}"
+                                alt="Hóa đơn chuyển khoản của yêu cầu {{ $review->id }}"
+                                style="
+                                    display: block;
+                                    width: 100%;
+                                    max-height: 650px;
+                                    height: auto;
+                                    object-fit: contain;
+                                    border-radius: 6px;
+                                "
+                            >
+
+                        </a>
+
+                        <p class="muted">
+                            Bấm vào ảnh để xem kích thước đầy đủ.
+                        </p>
+
+                    @else
+
+                        {{-- Thông báo khi không đọc được ảnh --}}
+
+                        <div
+                            class="notice"
+                            style="text-align: center;"
+                        >
+
+                            <svg
+                                class="icon"
+                                style="
+                                    width: 40px;
+                                    height: 40px;
+                                    margin-bottom: 10px;
+                                "
+                                aria-hidden="true"
+                            >
+                                <use href="#pr-image"></use>
+                            </svg>
+
+                            <p style="margin: 0;">
+
+                                <strong>
+                                    Không thể hiển thị ảnh hóa đơn
+                                </strong>
+
+                            </p>
+
+                            <p style="margin: 8px 0 0;">
+
+                                Ảnh không tồn tại hoặc không đọc được.
+                                Vui lòng kiểm tra lại dữ liệu hóa đơn.
+
+                            </p>
+
+                        </div>
+
+                    @endif
+
                 </section>
 
+                {{-- ============================================= --}}
+                {{-- THÔNG TIN THANH TOÁN - GIỮ NGUYÊN --}}
+                {{-- ============================================= --}}
+
                 <section class="card">
+
                     <h2>
+
                         <svg class="icon" aria-hidden="true">
                             <use href="#pr-payment"></use>
                         </svg>
+
                         Thông tin thanh toán
+
                     </h2>
 
                     <dl class="info-list">
+
                         <div class="info-row">
+
                             <dt>Khách hàng</dt>
-                            <dd>{{ $review->customer_name ?? '---' }}</dd>
+
+                            <dd>
+                                {{ $review->customer_name ?? '---' }}
+                            </dd>
+
                         </div>
 
                         <div class="info-row">
+
                             <dt>Mã đặt vé</dt>
-                            <dd>{{ $review->booking_code }}</dd>
+
+                            <dd>
+                                {{ $review->booking_code }}
+                            </dd>
+
                         </div>
 
                         <div class="info-row">
+
                             <dt>Số tiền lúc gửi yêu cầu</dt>
+
                             <dd class="money">
                                 {{ number_format($review->expected_amount, 0, ',', '.') }}đ
                             </dd>
+
                         </div>
 
                         <div class="info-row">
+
                             <dt>Nội dung yêu cầu của đơn</dt>
-                            <dd>VJ {{ $review->booking_code }}</dd>
+
+                            <dd>
+                                VJ {{ $review->booking_code }}
+                            </dd>
+
                         </div>
 
                         <div class="info-row">
+
                             <dt>Nội dung OCR ghi nhận</dt>
+
                             <dd>
                                 {{ $review->receipt_content ?? 'Chưa đọc được / khách chọn ảnh mới' }}
                             </dd>
+
                         </div>
 
                         <div class="info-row">
+
                             <dt>Mã giao dịch OCR ghi nhận</dt>
+
                             <dd>
                                 {{ $review->transaction_code ?? 'Chưa đọc được / khách chọn ảnh mới' }}
                             </dd>
+
                         </div>
 
                         <div class="info-row">
+
                             <dt>Trạng thái yêu cầu</dt>
+
                             <dd>
+
                                 <span class="badge {{ $review->status }}">
+
                                     {{ $statusLabels[$review->status] ?? $review->status }}
+
                                 </span>
+
                             </dd>
+
                         </div>
 
                         @if($booking)
+
                             <div class="info-row">
+
                                 <dt>Trạng thái đơn hiện tại</dt>
+
                                 <dd>
                                     {{ $bookingLabels[$booking->booking_status] ?? $booking->booking_status }}
                                 </dd>
+
                             </div>
 
                             <div class="info-row">
+
                                 <dt>Thanh toán của đơn</dt>
+
                                 <dd>
                                     {{ $paymentLabels[$booking->payment_status] ?? $booking->payment_status }}
                                 </dd>
+
                             </div>
+
                         @endif
+
                     </dl>
 
+                    {{-- LỜI NHẮN CỦA KHÁCH --}}
+
                     <div class="message">
+
                         <strong>Lời nhắn của khách</strong>
+
                         <p>{{ $review->message }}</p>
+
                     </div>
 
                     @if($booking)
+
                         <div class="buttons" style="margin-top:18px">
+
                             <a
                                 class="button secondary"
                                 href="{{ route('admin.bookings.show', $booking->id) }}"
                             >
+
                                 <svg class="icon" aria-hidden="true">
                                     <use href="#pr-ticket"></use>
                                 </svg>
+
                                 Xem đơn vé
+
                             </a>
 
                             @if($review->status === 'pending')
-                                <a class="button" href="#xu-ly-yeu-cau">
+
+                                <a
+                                    class="button"
+                                    href="#xu-ly-yeu-cau"
+                                >
+
                                     <svg class="icon" aria-hidden="true">
                                         <use href="#pr-payment"></use>
                                     </svg>
+
                                     Xử lý yêu cầu
+
                                 </a>
+
                             @endif
+
                         </div>
 
                         @if($review->status === 'pending')
+
                             @if($booking->payment_status === 'paid')
+
                                 <div class="success result">
+
                                     Đơn này đã được ghi nhận thanh toán.
                                     Không duyệt thêm giao dịch cho cùng đơn.
+
                                 </div>
+
                             @elseif(!$canApprove)
+
                                 <div class="notice result">
+
                                     Đơn không còn đủ điều kiện giữ ghế để duyệt
                                     kích hoạt vé. Nếu khách đã chuyển tiền,
                                     cần xử lý ghế hoặc hoàn tiền riêng.
+
                                 </div>
+
                             @endif
+
                         @endif
+
                     @else
+
                         <div class="notice result">
+
                             Không tìm thấy đơn đặt vé hiện tại.
                             Không thể duyệt kích hoạt vé cho yêu cầu này.
+
                         </div>
+
                     @endif
 
+                    {{-- KẾT QUẢ XỬ LÝ --}}
+
                     @if($review->reviewed_at)
+
                         <div
                             class="{{ $review->status === 'approved' ? 'success' : 'notice' }} result"
                         >
+
                             <strong>Kết quả xử lý</strong>
 
                             <p>{{ $review->reviewer_note }}</p>
 
                             <p>
+
                                 Người xử lý:
                                 {{ $review->reviewer_name ?? '---' }}
+
                                 <br>
+
                                 Thời gian:
-                                {{ \Carbon\Carbon::parse($review->reviewed_at, config('app.timezone'))->timezone('Asia/Ho_Chi_Minh')->format('d/m/Y H:i:s') }}
+                                {{ \Carbon\Carbon::parse(
+                                    $review->reviewed_at,
+                                    config('app.timezone')
+                                )->timezone('Asia/Ho_Chi_Minh')->format('d/m/Y H:i:s') }}
+
                             </p>
 
                             @if($review->approved_transaction_code)
+
                                 <p>
+
                                     Mã giao dịch đã duyệt:
-                                    <strong>{{ $review->approved_transaction_code }}</strong>
+
+                                    <strong>
+                                        {{ $review->approved_transaction_code }}
+                                    </strong>
+
                                     <br>
+
                                     Thực nhận:
+
                                     <strong>
                                         {{ number_format($review->received_amount, 0, ',', '.') }}đ
                                     </strong>
+
                                 </p>
+
                             @endif
+
                         </div>
+
                     @endif
+
                 </section>
+
             </div>
 
+            {{-- ============================================= --}}
+            {{-- VÉ TRONG ĐƠN - GIỮ NGUYÊN --}}
+            {{-- ============================================= --}}
+
             @if($booking)
+
                 <section class="card">
+
                     <h2>
+
                         <svg class="icon" aria-hidden="true">
                             <use href="#pr-ticket"></use>
                         </svg>
+
                         Vé trong đơn
+
                     </h2>
 
                     <div class="scroll">
+
                         <table>
+
                             <thead>
+
                                 <tr>
+
                                     <th>Mã vé</th>
                                     <th>Hành khách</th>
                                     <th>Chuyến bay</th>
@@ -1598,84 +1870,139 @@
                                     <th>Ngày bay</th>
                                     <th>Ghế</th>
                                     <th>Trạng thái vé</th>
+
                                 </tr>
+
                             </thead>
 
                             <tbody>
+
                                 @forelse($booking->tickets as $ticket)
+
                                     <tr>
+
                                         <td>
-                                            <strong>{{ $ticket->ticket_code }}</strong>
+
+                                            <strong>
+                                                {{ $ticket->ticket_code }}
+                                            </strong>
+
                                         </td>
 
-                                        <td>{{ $ticket->passenger_name }}</td>
+                                        <td>
+                                            {{ $ticket->passenger_name }}
+                                        </td>
 
                                         <td>
                                             {{ $ticket->flight?->flight_code ?? '---' }}
                                         </td>
 
                                         <td>
+
                                             {{ $ticket->flight?->departureAirport?->city ?? '---' }}
+
                                             →
+
                                             {{ $ticket->flight?->arrivalAirport?->city ?? '---' }}
+
                                         </td>
 
                                         <td>
+
                                             {{ $ticket->flight?->flight_date?->format('d/m/Y') ?? '---' }}
+
                                         </td>
 
                                         <td>
+
                                             {{ $ticket->flightSeat?->seat_number ?? '---' }}
+
                                         </td>
 
                                         <td>
+
                                             {{ $ticketLabels[$ticket->ticket_status] ?? $ticket->ticket_status }}
+
                                         </td>
+
                                     </tr>
+
                                 @empty
+
                                     <tr>
+
                                         <td colspan="7" class="empty">
+
                                             Đơn này chưa có dữ liệu vé.
+
                                         </td>
+
                                     </tr>
+
                                 @endforelse
+
                             </tbody>
+
                         </table>
+
                     </div>
+
                 </section>
+
             @endif
 
-            {{-- DUYỆT VÀ TỪ CHỐI --}}
+            {{-- ============================================= --}}
+            {{-- DUYỆT VÀ TỪ CHỐI THANH TOÁN - GIỮ NGUYÊN --}}
+            {{-- ============================================= --}}
+
             @if($review->status === 'pending')
+
                 <section class="card" id="xu-ly-yeu-cau">
+
                     <h2>
+
                         <svg class="icon" aria-hidden="true">
                             <use href="#pr-payment"></use>
                         </svg>
+
                         Xử lý yêu cầu thanh toán
+
                     </h2>
 
                     <p class="notice">
+
                         Chỉ duyệt sau khi đã kiểm tra giao dịch nhận tiền.
                         Bill sai nội dung không được tự xem là bằng chứng
                         tiền đã vào tài khoản.
+
                     </p>
 
                     <div class="decision-grid {{ $canApprove ? '' : 'single' }}">
+
+                        {{-- DUYỆT THANH TOÁN --}}
+
                         @if($canApprove)
+
                             <form
                                 method="POST"
                                 action="{{ route('admin.payment-reviews.decide', $review->id) }}"
                                 class="decision-form approve-form"
                             >
+
                                 @csrf
 
-                                <input type="hidden" name="decision" value="approve">
+                                <input
+                                    type="hidden"
+                                    name="decision"
+                                    value="approve"
+                                >
 
                                 <h3>Duyệt thanh toán</h3>
 
                                 <label for="transaction_code">
+
                                     Mã giao dịch đã đối soát
+
                                 </label>
 
                                 <input
@@ -1689,7 +2016,9 @@
                                 >
 
                                 <label for="received_amount">
+
                                     Số tiền thực nhận (đồng)
+
                                 </label>
 
                                 <input
@@ -1702,7 +2031,11 @@
                                     required
                                 >
 
-                                <label for="approve_note">Ghi chú duyệt</label>
+                                <label for="approve_note">
+
+                                    Ghi chú duyệt
+
+                                </label>
 
                                 <textarea
                                     id="approve_note"
@@ -1714,6 +2047,7 @@
                                 >{{ old('decision') === 'approve' ? old('note') : '' }}</textarea>
 
                                 <label class="checkbox">
+
                                     <input
                                         type="checkbox"
                                         name="bank_confirmed"
@@ -1726,38 +2060,60 @@
                                     >
 
                                     <span>
+
                                         Tôi đã kiểm tra giao dịch nhận tiền,
                                         mã giao dịch và số tiền thuộc đơn này.
+
                                     </span>
+
                                 </label>
 
-                                <button type="submit" class="approve-button">
+                                <button
+                                    type="submit"
+                                    class="approve-button"
+                                >
+
                                     <svg class="icon" aria-hidden="true">
                                         <use href="#pr-check"></use>
                                     </svg>
+
                                     Duyệt thanh toán và kích hoạt vé
+
                                 </button>
+
                             </form>
+
                         @endif
+
+                        {{-- TỪ CHỐI THANH TOÁN --}}
 
                         <form
                             method="POST"
                             action="{{ route('admin.payment-reviews.decide', $review->id) }}"
                             class="decision-form reject-form"
                         >
+
                             @csrf
 
-                            <input type="hidden" name="decision" value="reject">
+                            <input
+                                type="hidden"
+                                name="decision"
+                                value="reject"
+                            >
 
                             <h3>Từ chối yêu cầu</h3>
 
                             <p class="muted">
+
                                 Ghi rõ lý do và hướng xử lý tiếp theo để khách
                                 biết cần bổ sung hoặc kiểm tra thông tin nào.
+
                             </p>
 
                             <label for="reject_note">
+
                                 Lý do từ chối / hướng xử lý tiếp theo
+
                             </label>
 
                             <textarea
@@ -1769,18 +2125,32 @@
                                 placeholder="Ghi rõ lý do và hướng xử lý cho khách."
                             >{{ old('decision') === 'reject' ? old('note') : '' }}</textarea>
 
-                            <button type="submit" class="danger">
+                            <button
+                                type="submit"
+                                class="danger"
+                            >
+
                                 <svg class="icon" aria-hidden="true">
                                     <use href="#pr-close"></use>
                                 </svg>
+
                                 Từ chối yêu cầu
+
                             </button>
+
                         </form>
+
                     </div>
+
                 </section>
+
             @endif
+
         @endif
+
     </main>
+
 </div>
+
 </body>
 </html>

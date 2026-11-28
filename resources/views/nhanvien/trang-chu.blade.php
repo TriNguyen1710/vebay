@@ -1,13 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 
 <head>
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Nhân viên sân bay </title>
 
@@ -229,12 +226,11 @@
             padding: 27px 29px;
             overflow: hidden;
             border-radius: 11px;
-            background:
-                linear-gradient(
-                    120deg,
-                    var(--primary-dark),
-                    var(--primary)
-                );
+            background: linear-gradient(
+                120deg,
+                var(--primary-dark),
+                var(--primary)
+            );
             color: white;
         }
 
@@ -625,21 +621,24 @@
                 Thông tin cá nhân
 
             </a>
-            <a
-    href="{{ route('nhanvien.tickets.statistics') }}"
-    class="menu-link"
->
-    <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-            <path d="M4 20V11"/>
-            <path d="M10 20V5"/>
-            <path d="M16 20V14"/>
-            <path d="M22 20V8"/>
-        </svg>
-    </span>
 
-    Thống kê vé
-</a>
+            <a
+                href="{{ route('nhanvien.tickets.statistics') }}"
+                class="menu-link"
+            >
+
+                <span class="menu-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 20V11"/>
+                        <path d="M10 20V5"/>
+                        <path d="M16 20V14"/>
+                        <path d="M22 20V8"/>
+                    </svg>
+                </span>
+
+                Thống kê vé
+
+            </a>
 
         </nav>
 
@@ -693,9 +692,28 @@
 
             </div>
 
-            <span class="employee-badge">
-                NHÂN VIÊN
-            </span>
+            {{-- ====================================== --}}
+            {{-- PHẦN ĐỒNG BỘ THÔNG BÁO ĐÃ CHỈNH SỬA --}}
+            {{-- ====================================== --}}
+
+            <div
+                data-vj-staff-notice-layout="1"
+                style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-end;
+                    gap: 12px;
+                    flex-shrink: 0;
+                "
+            >
+
+                <span class="employee-badge">
+                    NHÂN VIÊN
+                </span>
+
+                @include('nhanvien.partials.notifications')
+
+            </div>
 
         </header>
 
@@ -948,5 +966,4 @@
 </div>
 
 </body>
-
 </html>
