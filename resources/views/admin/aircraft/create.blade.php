@@ -1,19 +1,12 @@
 <!DOCTYPE html>
-
 <html lang="vi">
-
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>Thêm máy bay - SkyGo Admin</title>
+    <title>Thêm máy bay - Vietjet Admin</title>
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -24,24 +17,18 @@
             --primary: #003b70;
             --primary-dark: #00294f;
             --primary-light: #edf5fb;
-
             --secondary: #f4b400;
-
             --background: #f3f6f9;
             --white: #ffffff;
-
             --text: #243746;
             --muted: #74818c;
             --border: #dfe6eb;
-
             --danger: #dc3545;
         }
 
         body {
             min-height: 100vh;
-
             font-family: Arial, Helvetica, sans-serif;
-
             background: var(--background);
             color: var(--text);
         }
@@ -62,7 +49,6 @@
 
         .admin-layout {
             min-height: 100vh;
-
             display: grid;
             grid-template-columns: 245px 1fr;
         }
@@ -73,30 +59,23 @@
 
         .sidebar {
             position: fixed;
-
             top: 0;
             left: 0;
             bottom: 0;
-
             width: 245px;
-
             background: var(--primary-dark);
             color: white;
-
             display: flex;
             flex-direction: column;
-
             padding: 26px 16px;
+            overflow-y: auto;
         }
 
         .logo {
             display: block;
-
             padding: 0 10px;
             margin-bottom: 34px;
-
             color: white;
-
             font-size: 29px;
             font-weight: 800;
             letter-spacing: -1px;
@@ -109,9 +88,7 @@
         .menu-title {
             padding: 0 11px;
             margin-bottom: 10px;
-
             color: #7895aa;
-
             font-size: 9px;
             font-weight: bold;
             letter-spacing: 1.3px;
@@ -124,21 +101,14 @@
 
         .menu-link {
             min-height: 44px;
-
             padding: 0 13px;
-
             border-radius: 7px;
-
             display: flex;
             align-items: center;
-
             gap: 12px;
-
             color: #cad9e4;
-
             font-size: 12px;
             font-weight: 600;
-
             transition: 0.2s;
         }
 
@@ -151,18 +121,15 @@
         .menu-icon {
             width: 17px;
             height: 17px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             flex-shrink: 0;
         }
 
         .menu-icon svg {
             width: 17px;
             height: 17px;
-
             fill: none;
             stroke: currentColor;
             stroke-width: 1.8;
@@ -178,9 +145,7 @@
 
         .sidebar-bottom {
             margin-top: auto;
-
             padding-top: 22px;
-
             border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
@@ -190,9 +155,7 @@
 
         .admin-info strong {
             display: block;
-
             margin-bottom: 4px;
-
             font-size: 12px;
         }
 
@@ -203,18 +166,12 @@
 
         .logout-btn {
             width: 100%;
-
             padding: 10px;
-
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 6px;
-
             background: rgba(255, 255, 255, 0.06);
-
             color: white;
-
             cursor: pointer;
-
             font-size: 11px;
             font-weight: bold;
         }
@@ -235,13 +192,9 @@
 
         .topbar {
             height: 70px;
-
             padding: 0 30px;
-
             background: white;
-
             border-bottom: 1px solid var(--border);
-
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -249,7 +202,6 @@
 
         .topbar-left h2 {
             color: var(--primary);
-
             font-size: 19px;
             margin-bottom: 3px;
         }
@@ -259,18 +211,23 @@
             font-size: 10px;
         }
 
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
         .admin-badge {
             padding: 7px 11px;
-
             border: 1px solid #cbdce7;
             border-radius: 5px;
-
             background: var(--primary-light);
-
             color: var(--primary);
-
             font-size: 10px;
             font-weight: bold;
+            white-space: nowrap;
         }
 
         /* ================================
@@ -279,9 +236,7 @@
 
         .content {
             max-width: 1250px;
-
             margin: auto;
-
             padding: 30px;
         }
 
@@ -289,16 +244,13 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-
             gap: 20px;
-
             margin-bottom: 22px;
         }
 
         .page-heading h1 {
             font-size: 24px;
             color: var(--text);
-
             margin-bottom: 6px;
         }
 
@@ -309,20 +261,14 @@
 
         .back-btn {
             min-height: 38px;
-
             padding: 0 15px;
-
             display: inline-flex;
             align-items: center;
             justify-content: center;
-
             border: 1px solid var(--border);
             border-radius: 6px;
-
             background: white;
-
             color: var(--primary);
-
             font-size: 11px;
             font-weight: bold;
         }
@@ -337,48 +283,36 @@
 
         .form-card {
             max-width: 920px;
-
             margin: auto;
-
             background: white;
-
             border: 1px solid var(--border);
             border-radius: 12px;
-
             box-shadow:
                 0 6px 24px rgba(20, 45, 65, 0.07);
-
             overflow: hidden;
         }
 
         .form-header {
             padding: 24px 28px 20px;
-
             border-bottom: 1px solid #e8edf1;
         }
 
         .form-accent {
             width: 44px;
             height: 4px;
-
             margin-bottom: 13px;
-
             border-radius: 10px;
-
             background: var(--secondary);
         }
 
         .form-header h2 {
             color: var(--primary);
-
             font-size: 19px;
-
             margin-bottom: 6px;
         }
 
         .form-header p {
             color: var(--muted);
-
             font-size: 10px;
             line-height: 1.6;
         }
@@ -393,18 +327,12 @@
 
         .error-box {
             margin-bottom: 22px;
-
             padding: 13px 15px;
-
             border-radius: 7px;
-
             background: #fff2f3;
-
             border: 1px solid #f0c1c6;
             border-left: 4px solid var(--danger);
-
             color: #8b2732;
-
             font-size: 11px;
             line-height: 1.7;
         }
@@ -421,7 +349,6 @@
         .form-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-
             gap: 19px;
         }
 
@@ -435,11 +362,8 @@
 
         label {
             display: block;
-
             margin-bottom: 8px;
-
             color: #425361;
-
             font-size: 11px;
             font-weight: bold;
         }
@@ -452,17 +376,12 @@
         select {
             width: 100%;
             height: 45px;
-
             padding: 0 13px;
-
             border: 1px solid #d5dee5;
             border-radius: 7px;
-
             background: white;
             color: #344653;
-
             font-size: 12px;
-
             transition: 0.2s;
         }
 
@@ -473,18 +392,14 @@
         input:focus,
         select:focus {
             outline: none;
-
             border-color: var(--primary);
-
             box-shadow:
                 0 0 0 3px rgba(0, 59, 112, 0.07);
         }
 
         .field-note {
             margin-top: 6px;
-
             color: #929ca4;
-
             font-size: 9px;
             line-height: 1.5;
         }
@@ -495,20 +410,15 @@
 
         .seat-config {
             grid-column: 1 / -1;
-
             padding: 18px;
-
             border: 1px solid #e2e8ed;
             border-radius: 8px;
-
             background: #f9fbfc;
         }
 
         .seat-config-title {
             margin-bottom: 17px;
-
             color: var(--primary);
-
             font-size: 11px;
             font-weight: 800;
         }
@@ -516,7 +426,6 @@
         .seat-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-
             gap: 18px;
         }
 
@@ -526,12 +435,9 @@
 
         .status-box {
             grid-column: 1 / -1;
-
             padding: 17px;
-
             border: 1px solid #e2e8ed;
             border-radius: 8px;
-
             background: #f9fbfc;
         }
 
@@ -541,29 +447,20 @@
 
         .preview {
             margin-top: 22px;
-
             padding: 16px 18px;
-
             border-radius: 8px;
-
             background: var(--primary-light);
-
             border: 1px solid #d5e4ee;
-
             display: flex;
             justify-content: space-between;
             align-items: center;
-
             gap: 20px;
         }
 
         .preview-text strong {
             display: block;
-
             color: var(--primary);
-
             font-size: 11px;
-
             margin-bottom: 4px;
         }
 
@@ -574,7 +471,6 @@
 
         .preview-total {
             color: var(--primary-dark);
-
             font-size: 22px;
             font-weight: 800;
         }
@@ -591,34 +487,24 @@
 
         .form-actions {
             margin-top: 28px;
-
             padding-top: 22px;
-
             border-top: 1px solid #e8edf1;
-
             display: flex;
             justify-content: flex-end;
             align-items: center;
-
             gap: 10px;
         }
 
         .cancel-btn {
             min-height: 42px;
-
             padding: 0 18px;
-
             display: inline-flex;
             align-items: center;
             justify-content: center;
-
             border: 1px solid var(--border);
             border-radius: 6px;
-
             background: white;
-
             color: #596874;
-
             font-size: 11px;
             font-weight: bold;
         }
@@ -629,18 +515,12 @@
 
         .save-btn {
             min-height: 42px;
-
             padding: 0 22px;
-
             border: none;
             border-radius: 6px;
-
             background: var(--secondary);
-
             color: var(--primary-dark);
-
             cursor: pointer;
-
             font-size: 11px;
             font-weight: 800;
         }
@@ -655,13 +535,11 @@
 
         .bottom-back {
             max-width: 920px;
-
             margin: 20px auto 0;
         }
 
         .bottom-back a {
             color: var(--primary);
-
             font-size: 11px;
             font-weight: bold;
         }
@@ -672,18 +550,12 @@
 
         .footer {
             max-width: 920px;
-
             margin: 28px auto 0;
-
             padding-top: 18px;
-
             border-top: 1px solid var(--border);
-
             display: flex;
             justify-content: space-between;
-
             color: #919ca4;
-
             font-size: 9px;
         }
 
@@ -692,14 +564,12 @@
         ================================= */
 
         @media (max-width: 900px) {
-
             .admin-layout {
                 display: block;
             }
 
             .sidebar {
                 position: relative;
-
                 width: 100%;
                 height: auto;
             }
@@ -711,11 +581,9 @@
             .main {
                 margin-left: 0;
             }
-
         }
 
         @media (max-width: 650px) {
-
             .content {
                 padding: 20px 15px;
             }
@@ -755,10 +623,15 @@
                 grid-template-columns: 1fr;
             }
 
+            .topbar {
+                height: auto;
+                min-height: 70px;
+                padding: 15px;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
         }
-
     </style>
-
 </head>
 
 <body>
@@ -766,12 +639,11 @@
 <div class="admin-layout">
 
     {{-- SIDEBAR --}}
+
     <aside class="sidebar">
 
-        <a
-            href="{{ route('admin.trang-chu') }}"
-            class="logo"
-        >
+        <a href="{{ route('admin.trang-chu') }}"
+           class="logo">
             Viet<span>Jet</span>
         </a>
 
@@ -781,102 +653,110 @@
 
         <nav class="menu">
 
-            <a
-                href="{{ route('admin.trang-chu') }}"
-                class="menu-link"
-            >
+            {{-- TỔNG QUAN --}}
+
+            <a href="{{ route('admin.trang-chu') }}"
+               class="menu-link">
+
                 <span class="menu-icon">
                     <svg viewBox="0 0 24 24">
-                        <rect x="3" y="3" width="7" height="7" />
-                        <rect x="14" y="3" width="7" height="7" />
-                        <rect x="3" y="14" width="7" height="7" />
-                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
                     </svg>
                 </span>
 
                 Tổng quan
+
             </a>
 
-            <a
-                href="{{ route('admin.airports.index') }}"
-                class="menu-link"
-            >
+            {{-- QUẢN LÝ SÂN BAY --}}
+
+            <a href="{{ route('admin.airports.index') }}"
+               class="menu-link">
+
                 <span class="menu-icon">
                     <svg viewBox="0 0 24 24">
-                        <path d="M3 21h18" />
-                        <path d="M6 21V9l6-4 6 4v12" />
-                        <path d="M9 13h6" />
+                        <path d="M3 21h18"/>
+                        <path d="M6 21V9l6-4 6 4v12"/>
+                        <path d="M9 13h6"/>
                     </svg>
                 </span>
 
                 Quản lý sân bay
+
             </a>
 
-            <a
-                href="{{ route('admin.aircraft.index') }}"
-                class="menu-link active"
-            >
+            {{-- QUẢN LÝ MÁY BAY --}}
+
+            <a href="{{ route('admin.aircraft.index') }}"
+               class="menu-link active">
+
                 <span class="menu-icon">
                     <svg viewBox="0 0 24 24">
-                        <path d="M2 16l20-5-20-5 3 5-3 5z" />
+                        <path d="M2 16l20-5-20-5 3 5-3 5z"/>
                     </svg>
                 </span>
 
                 Quản lý máy bay
+
             </a>
 
-            <a
-                href="{{ route('admin.flights.index') }}"
-                class="menu-link"
-            >
+            {{-- QUẢN LÝ CHUYẾN BAY --}}
+
+            <a href="{{ route('admin.flights.index') }}"
+               class="menu-link">
+
                 <span class="menu-icon">
                     <svg viewBox="0 0 24 24">
-                        <rect
-                            x="3"
-                            y="5"
-                            width="18"
-                            height="16"
-                            rx="2"
-                        />
-                        <path d="M8 3v4M16 3v4M3 10h18" />
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M8 3v4M16 3v4M3 10h18"/>
                     </svg>
                 </span>
 
                 Quản lý chuyến bay
+
             </a>
 
-            <a
-                href="{{ route('admin.bookings.index') }}"
-                class="menu-link"
-            >
+            {{-- QUẢN LÝ VÉ --}}
+
+            <a href="{{ route('admin.bookings.index') }}"
+               class="menu-link">
+
                 <span class="menu-icon">
                     <svg viewBox="0 0 24 24">
-                        <path d="M4 4h16v16H4z" />
-                        <path d="M8 8h8M8 12h8M8 16h5" />
+                        <path d="M4 4h16v16H4z"/>
+                        <path d="M8 8h8M8 12h8M8 16h5"/>
                     </svg>
                 </span>
 
                 Quản lý vé
+
             </a>
 
-            <a
-                href="{{ route('admin.users.index') }}"
-                class="menu-link"
-            >
+            {{-- QUẢN LÝ NGƯỜI DÙNG --}}
+
+            <a href="{{ route('admin.users.index') }}"
+               class="menu-link">
+
                 <span class="menu-icon">
                     <svg viewBox="0 0 24 24">
-                        <circle cx="9" cy="8" r="4" />
-                        <path d="M3 21v-2a6 6 0 0 1 12 0v2" />
-                        <path d="M16 11a4 4 0 0 1 5 4" />
+                        <circle cx="9" cy="8" r="4"/>
+                        <path d="M3 21v-2a6 6 0 0 1 12 0v2"/>
+                        <path d="M16 11a4 4 0 0 1 5 4"/>
                     </svg>
                 </span>
 
                 Quản lý người dùng
+
             </a>
-            <a
-                href="{{ route('admin.employees.index') }}"
-                class="menu-link"
-            >
+
+            {{-- QUẢN LÝ NHÂN VIÊN --}}
+
+            <a href="{{ route('admin.employees.index') }}"
+               class="menu-link">
+
                 <span class="menu-icon">
                     <svg viewBox="0 0 24 24">
                         <circle cx="9" cy="8" r="4"/>
@@ -886,98 +766,121 @@
                 </span>
 
                 Quản lý nhân viên
+
             </a>
-            <a href="{{ route('admin.payment-reviews.index') }}" class="menu-link">
+
+            {{-- ĐỐI SOÁT THANH TOÁN --}}
+
+            <a href="{{ route('admin.payment-reviews.index') }}"
+               class="menu-link">
+
                 <span class="menu-icon">
                     <svg viewBox="0 0 24 24">
                         <rect x="3" y="5" width="18" height="14" rx="2"/>
                         <path d="M3 10h18M7 15h5"/>
                     </svg>
                 </span>
+
                 Đối soát thanh toán
+
             </a>
-            <a
-                href="{{ route('admin.check-ins.index') }}"
-                class="menu-link"
-            >
+
+            {{-- LỊCH SỬ CHECK-IN --}}
+
+            <a href="{{ route('admin.check-ins.index') }}"
+               class="menu-link">
+
                 <span class="menu-icon">
                     <svg viewBox="0 0 24 24">
                         <circle cx="12" cy="12" r="9"/>
                         <path d="M12 7v5l3 2"/>
                     </svg>
                 </span>
+
                 Lịch sử check-in
+
             </a>
-            <a
-                href="{{ route('admin.baggage.index') }}"
-                class="menu-link"
-            >
+
+            {{-- QUẢN LÝ HÀNH LÝ --}}
+
+            <a href="{{ route('admin.baggage.index') }}"
+               class="menu-link">
+
                 <span class="menu-icon">
                     <svg viewBox="0 0 24 24">
-                        <rect x="5" y="7" width="14" height="13" rx="2" />
-                        <path d="M9 7V5a3 3 0 0 1 6 0v2" />
-                        <path d="M8 11h8" />
+                        <rect x="5" y="7" width="14" height="13" rx="2"/>
+                        <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+                        <path d="M8 11h8"/>
                     </svg>
                 </span>
 
                 Quản lý hành lý
+
             </a>
 
-            <a
-                href="{{ route('admin.statistics.index') }}"
-                class="menu-link"
-            >
+            {{-- THỐNG KÊ CHI TIẾT --}}
+
+            <a href="{{ route('admin.statistics.index') }}"
+               class="menu-link">
+
                 <span class="menu-icon">
                     <svg viewBox="0 0 24 24">
-                        <path d="M4 20V10" />
-                        <path d="M10 20V4" />
-                        <path d="M16 20v-7" />
-                        <path d="M22 20V7" />
+                        <path d="M4 20V10"/>
+                        <path d="M10 20V4"/>
+                        <path d="M16 20v-7"/>
+                        <path d="M22 20V7"/>
                     </svg>
                 </span>
 
                 Thống kê chi tiết
+
             </a>
 
-            <a
-                href="{{ route('admin.settings.edit') }}"
-                class="menu-link"
-            >
+            {{-- QUẢN LÝ ĐỔI GIÁ VÉ --}}
+
+            <a href="{{ route('admin.settings.edit') }}"
+               class="menu-link">
+
                 <span class="menu-icon">
                     <svg viewBox="0 0 24 24">
-                        <path d="M4 7h10" />
-                        <path d="M18 7h2" />
-                        <circle cx="16" cy="7" r="2" />
+                        <path d="M4 7h10"/>
+                        <path d="M18 7h2"/>
+                        <circle cx="16" cy="7" r="2"/>
 
-                        <path d="M4 12h2" />
-                        <path d="M10 12h10" />
-                        <circle cx="8" cy="12" r="2" />
+                        <path d="M4 12h2"/>
+                        <path d="M10 12h10"/>
+                        <circle cx="8" cy="12" r="2"/>
 
-                        <path d="M4 17h7" />
-                        <path d="M15 17h5" />
-                        <circle cx="13" cy="17" r="2" />
+                        <path d="M4 17h7"/>
+                        <path d="M15 17h5"/>
+                        <circle cx="13" cy="17" r="2"/>
                     </svg>
                 </span>
 
                 Quản lý đổi giá vé
+
             </a>
 
-            <a
-                href="{{ route('admin.refund-settings.edit') }}"
-                class="menu-link"
-            >
+            {{-- QUẢN LÝ HOÀN VÉ --}}
+
+            <a href="{{ route('admin.refund-settings.edit') }}"
+               class="menu-link">
+
                 <span class="menu-icon">
                     <svg viewBox="0 0 24 24">
-                        <path d="M4 7h16v10H4z" />
-                        <path d="M8 11h8" />
-                        <path d="M12 8v6" />
+                        <path d="M4 7h16v10H4z"/>
+                        <path d="M8 11h8"/>
+                        <path d="M12 8v6"/>
                     </svg>
                 </span>
 
                 Quản lý hoàn vé
+
             </a>
 
         </nav>
+
+        {{-- THÔNG TIN ADMIN --}}
 
         <div class="sidebar-bottom">
 
@@ -993,17 +896,16 @@
 
             </div>
 
-            <form
-                action="{{ route('dang-xuat') }}"
-                method="POST"
-            >
+            <form action="{{ route('dang-xuat') }}"
+                  method="POST">
+
                 @csrf
 
-                <button
-                    type="submit"
-                    class="logout-btn"
-                >
+                <button type="submit"
+                        class="logout-btn">
+
                     Đăng xuất
+
                 </button>
 
             </form>
@@ -1013,14 +915,17 @@
     </aside>
 
     {{-- MAIN --}}
+
     <main class="main">
+
+        {{-- THANH TIÊU ĐỀ ĐÃ ĐỒNG BỘ --}}
 
         <header class="topbar">
 
             <div class="topbar-left">
 
                 <h2>
-                   
+                    Vietjet Administration
                 </h2>
 
                 <p>
@@ -1029,12 +934,17 @@
 
             </div>
 
-            <span class="admin-badge">
-                ADMIN
-            </span>
+            <div class="topbar-right">
 
-            @include('admin.partials.notifications')
-</header>
+                @include('admin.partials.notifications')
+
+                <span class="admin-badge">
+                    ADMIN
+                </span>
+
+            </div>
+
+        </header>
 
         <div class="content">
 
@@ -1053,11 +963,11 @@
 
                 </div>
 
-                <a
-                    href="{{ route('admin.aircraft.index') }}"
-                    class="back-btn"
-                >
+                <a href="{{ route('admin.aircraft.index') }}"
+                   class="back-btn">
+
                     ← Quay lại danh sách
+
                 </a>
 
             </div>
@@ -1081,6 +991,8 @@
 
                 <div class="form-body">
 
+                    {{-- HIỂN THỊ LỖI --}}
+
                     @if($errors->any())
 
                         <div class="error-box">
@@ -1101,32 +1013,33 @@
 
                     @endif
 
-                    <form
-                        action="{{ route('admin.aircraft.store') }}"
-                        method="POST"
-                    >
+                    {{-- FORM THÊM MÁY BAY --}}
+
+                    <form action="{{ route('admin.aircraft.store') }}"
+                          method="POST">
 
                         @csrf
 
                         <div class="form-grid">
 
                             {{-- MÃ MÁY BAY --}}
+
                             <div class="form-group">
 
                                 <label for="code">
+
                                     Mã máy bay
+
                                     <span class="required">*</span>
+
                                 </label>
 
                                 <input
                                     type="text"
                                     id="code"
                                     name="code"
-
                                     value="{{ old('code') }}"
-
                                     placeholder="Ví dụ: VN-A321"
-
                                     required
                                 >
 
@@ -1137,22 +1050,23 @@
                             </div>
 
                             {{-- LOẠI MÁY BAY --}}
+
                             <div class="form-group">
 
                                 <label for="name">
+
                                     Tên / loại máy bay
+
                                     <span class="required">*</span>
+
                                 </label>
 
                                 <input
                                     type="text"
                                     id="name"
                                     name="name"
-
                                     value="{{ old('name') }}"
-
                                     placeholder="Ví dụ: Airbus A321"
-
                                     required
                                 >
 
@@ -1163,6 +1077,7 @@
                             </div>
 
                             {{-- CẤU HÌNH GHẾ --}}
+
                             <div class="seat-config">
 
                                 <div class="seat-config-title">
@@ -1174,21 +1089,20 @@
                                     <div class="form-group">
 
                                         <label for="rows">
+
                                             Số hàng ghế
+
                                             <span class="required">*</span>
+
                                         </label>
 
                                         <input
                                             type="number"
                                             id="rows"
                                             name="rows"
-
                                             value="{{ old('rows') }}"
-
                                             min="1"
-
                                             placeholder="Ví dụ: 20"
-
                                             required
                                         >
 
@@ -1197,22 +1111,21 @@
                                     <div class="form-group">
 
                                         <label for="seats_per_row">
+
                                             Số ghế mỗi hàng
+
                                             <span class="required">*</span>
+
                                         </label>
 
                                         <input
                                             type="number"
                                             id="seats_per_row"
                                             name="seats_per_row"
-
                                             value="{{ old('seats_per_row') }}"
-
                                             min="1"
                                             max="10"
-
                                             placeholder="Ví dụ: 6"
-
                                             required
                                         >
 
@@ -1227,6 +1140,7 @@
                             </div>
 
                             {{-- TRẠNG THÁI --}}
+
                             <div class="status-box">
 
                                 <label for="status">
@@ -1243,14 +1157,18 @@
                                         value="1"
                                         {{ old('status', '1') == '1' ? 'selected' : '' }}
                                     >
+
                                         Hoạt động
+
                                     </option>
 
                                     <option
                                         value="0"
                                         {{ old('status') == '0' ? 'selected' : '' }}
                                     >
+
                                         Ngừng hoạt động
+
                                     </option>
 
                                 </select>
@@ -1264,7 +1182,8 @@
 
                         </div>
 
-                        {{-- PREVIEW --}}
+                        {{-- TỔNG SỐ GHẾ DỰ KIẾN --}}
+
                         <div class="preview">
 
                             <div class="preview-text">
@@ -1293,20 +1212,22 @@
 
                         </div>
 
+                        {{-- NÚT CHỨC NĂNG --}}
+
                         <div class="form-actions">
 
-                            <a
-                                href="{{ route('admin.aircraft.index') }}"
-                                class="cancel-btn"
-                            >
+                            <a href="{{ route('admin.aircraft.index') }}"
+                               class="cancel-btn">
+
                                 Hủy
+
                             </a>
 
-                            <button
-                                type="submit"
-                                class="save-btn"
-                            >
+                            <button type="submit"
+                                    class="save-btn">
+
                                 Lưu máy bay
+
                             </button>
 
                         </div>
@@ -1320,7 +1241,9 @@
             <div class="bottom-back">
 
                 <a href="{{ route('admin.aircraft.index') }}">
+
                     ← Quay lại quản lý máy bay
+
                 </a>
 
             </div>
@@ -1328,7 +1251,7 @@
             <footer class="footer">
 
                 <span>
-                  
+
                 </span>
 
                 <span>
@@ -1382,5 +1305,4 @@
 </script>
 
 </body>
-
 </html>

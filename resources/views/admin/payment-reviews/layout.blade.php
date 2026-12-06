@@ -23,10 +23,7 @@
             text-decoration: none;
         }
 
-        button,
-        input,
-        select,
-        textarea {
+        button, input, select, textarea {
             font-family: inherit;
         }
 
@@ -41,10 +38,15 @@
             flex-shrink: 0;
         }
 
+        /* =========================
+           SIDEBAR ADMIN
+        ========================= */
+
         .sidebar {
             position: fixed;
             inset: 0 auto 0 0;
-            width: 240px;
+            width: 245px;
+            padding: 26px 16px;
             background: #00294f;
             color: white;
             display: flex;
@@ -55,11 +57,12 @@
 
         .logo {
             display: block;
-            padding: 30px 24px;
+            padding: 0 10px;
+            margin-bottom: 34px;
             color: white;
             font-size: 29px;
             font-weight: 800;
-            letter-spacing: -.7px;
+            letter-spacing: -1px;
         }
 
         .logo span {
@@ -67,68 +70,94 @@
         }
 
         .menu-title {
-            padding: 5px 24px 15px;
-            color: #8eabc3;
-            font-size: 10px;
-            letter-spacing: 1.6px;
+            padding: 0 11px;
+            margin-bottom: 10px;
+            color: #7895aa;
+            font-size: 9px;
+            font-weight: bold;
+            letter-spacing: 1.3px;
         }
 
         .menu {
-            padding: 0 12px 22px;
+            display: grid;
+            gap: 4px;
         }
 
         .menu-link {
+            min-height: 44px;
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 13px 12px;
-            margin-bottom: 5px;
+            padding: 0 13px;
             border-radius: 7px;
-            color: #dce9f4;
-            font-size: 13px;
+            color: #cad9e4;
+            font-size: 12px;
             font-weight: 600;
             line-height: 1.45;
-            transition: background .15s, color .15s;
+            transition: 0.2s;
         }
 
-        .menu-link:hover {
-            background: #133d61;
+        .menu-link:hover,
+        .menu-link.active {
+            background: rgba(255, 255, 255, 0.1);
             color: white;
         }
 
-        .menu-link.active {
-            background: #20496c;
-            color: #ffc107;
+        .menu-link svg.icon {
+            width: 17px;
+            height: 17px;
+            stroke-width: 1.8;
+        }
+
+        .menu-link.active svg.icon {
+            color: #f4b400;
         }
 
         .sidebar-bottom {
             margin-top: auto;
-            padding: 20px;
-            border-top: 1px solid #244865;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .account-name {
             display: block;
-            font-size: 13px;
-            margin-bottom: 6px;
+            padding: 0 11px;
+            margin-bottom: 4px;
+            font-size: 12px;
         }
 
         .account-role {
-            color: #a7bfd2;
-            font-size: 11px;
+            display: block;
+            padding: 0 11px;
+            color: #8fa5b5;
+            font-size: 10px;
         }
 
         .sidebar-bottom .logout {
             width: 100%;
-            min-height: 36px;
+            min-height: 0;
             margin-top: 16px;
-            background: #123c60;
-            border: 1px solid #365875;
-            color: #e3edf5;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
         }
 
+        .sidebar-bottom .logout:hover {
+            background: #dc3545;
+            border-color: #dc3545;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
         .page {
-            margin-left: 240px;
+            margin-left: 245px;
             min-width: 0;
         }
 
@@ -143,33 +172,43 @@
             gap: 18px;
         }
 
+        .admin .topbar {
+            min-height: 70px;
+            padding: 12px 30px;
+            border-bottom-color: #dfe6eb;
+        }
+
         .topbar-title {
             display: block;
             color: #003b70;
-            font-size: 18px;
+            font-size: 19px;
+            font-weight: 700;
         }
 
         .topbar-subtitle {
             display: block;
-            margin-top: 6px;
-            color: #718296;
-            font-size: 11px;
+            margin-top: 3px;
+            color: #74818c;
+            font-size: 10px;
         }
 
         .topbar-actions {
             display: flex;
             align-items: center;
+            justify-content: flex-end;
             gap: 12px;
+            flex-shrink: 0;
         }
 
         .role-label {
-            padding: 8px 11px;
-            border: 1px solid #d3e4f2;
-            border-radius: 6px;
-            background: #f0f7fc;
+            padding: 7px 11px;
+            border: 1px solid #cbdce7;
+            border-radius: 5px;
+            background: #edf5fb;
             color: #003b70;
             font-size: 10px;
-            font-weight: 800;
+            font-weight: 700;
+            white-space: nowrap;
         }
 
         .content {
@@ -258,6 +297,10 @@
             font-size: 12px;
         }
 
+        /* =========================
+           BUTTON
+        ========================= */
+
         .button,
         button {
             display: inline-flex;
@@ -312,6 +355,10 @@
             flex-wrap: wrap;
             gap: 10px;
         }
+
+        /* =========================
+           FORM VÀ BỘ LỌC
+        ========================= */
 
         .filters {
             display: flex;
@@ -427,6 +474,10 @@
             white-space: nowrap;
         }
 
+        /* =========================
+           TABLE
+        ========================= */
+
         .scroll {
             overflow-x: auto;
         }
@@ -523,6 +574,10 @@
             font-size: 11px;
         }
 
+        /* =========================
+           TRẠNG THÁI
+        ========================= */
+
         .badge {
             display: inline-flex;
             align-items: center;
@@ -603,6 +658,10 @@
             color: #854d0e;
         }
 
+        /* =========================
+           CHI TIẾT HÓA ĐƠN
+        ========================= */
+
         .grid {
             display: grid;
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -647,6 +706,10 @@
             border-top: 1px solid #e3eaf0;
         }
 
+        /* =========================
+           GIAO DIỆN KHÁCH HÀNG
+        ========================= */
+
         .user .page {
             margin-left: 0;
         }
@@ -666,15 +729,21 @@
 
         .user .logo {
             padding: 0;
+            margin-bottom: 0;
             font-size: 25px;
         }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
 
         @media(max-width: 1100px) {
             .content {
                 padding: 24px 20px;
             }
 
-            .topbar {
+            .topbar,
+            .admin .topbar {
                 padding: 18px 20px;
             }
 
@@ -687,10 +756,12 @@
             .sidebar {
                 position: static;
                 width: 100%;
+                padding: 16px;
             }
 
             .logo {
-                padding: 20px 24px;
+                padding: 10px;
+                margin-bottom: 15px;
             }
 
             .menu-title,
@@ -723,7 +794,8 @@
                 padding: 22px 14px;
             }
 
-            .topbar {
+            .topbar,
+            .admin .topbar {
                 padding: 16px 14px;
                 flex-wrap: wrap;
             }
@@ -751,6 +823,7 @@
 </head>
 
 <body class="{{ auth()->user()->role === 'admin' ? 'admin' : 'user' }}">
+
 <svg
     xmlns="http://www.w3.org/2000/svg"
     width="0"
@@ -759,6 +832,7 @@
     style="position:absolute;overflow:hidden"
 >
     <defs>
+
         <symbol id="pr-search" viewBox="0 0 24 24">
             <circle cx="10.5" cy="10.5" r="6.5"/>
             <path d="m16 16 5 5"/>
@@ -801,10 +875,12 @@
         <symbol id="pr-arrow" viewBox="0 0 24 24">
             <path d="M19 12H5m6-6-6 6 6 6"/>
         </symbol>
+
     </defs>
 </svg>
 
 @if(auth()->user()->role === 'admin')
+
     @php
         $menus = [
             [
@@ -843,14 +919,14 @@
                 'M5 5h14v16H5V5ZM9 5V3h6v2M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8 18a4 4 0 0 1 8 0',
             ],
             [
+                'admin.payment-reviews.index',
+                'Đối soát thanh toán',
+                'M3 5h18v14H3V5ZM3 9h18M7 14h3m4 0 2 2 4-4',
+            ],
+            [
                 'admin.check-ins.index',
                 'Lịch sử check-in',
                 'M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9ZM12 7v5l3 2',
-            ],
-            [
-                'admin.payment-reviews.index',
-                'Xử lý thanh toán',
-                'M3 5h18v14H3V5ZM3 9h18M7 14h3m4 0 2 2 4-4',
             ],
             [
                 'admin.baggage.index',
@@ -876,14 +952,19 @@
     @endphp
 
     <aside class="sidebar">
+
         <a class="logo" href="{{ route('admin.trang-chu') }}">
             Viet<span>Jet</span>
         </a>
 
-        <div class="menu-title">QUẢN LÝ HỆ THỐNG</div>
+        <div class="menu-title">
+            QUẢN LÝ HỆ THỐNG
+        </div>
 
         <nav class="menu" aria-label="Menu admin">
+
             @foreach($menus as [$menuRoute, $menuName, $menuPath])
+
                 <a
                     class="menu-link {{ $menuRoute === 'admin.payment-reviews.index' ? 'active' : '' }}"
                     href="{{ route($menuRoute) }}"
@@ -891,86 +972,128 @@
                         aria-current="page"
                     @endif
                 >
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+
+                    <svg
+                        class="icon"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
                         <path d="{{ $menuPath }}"/>
                     </svg>
 
                     {{ $menuName }}
+
                 </a>
+
             @endforeach
+
         </nav>
 
         <div class="sidebar-bottom">
+
             <strong class="account-name">
                 {{ auth()->user()->name }}
             </strong>
 
-            <span class="account-role">Quản trị viên hệ thống</span>
+            <span class="account-role">
+                Quản trị viên hệ thống
+            </span>
 
             <form method="POST" action="{{ route('dang-xuat') }}">
+
                 @csrf
 
                 <button type="submit" class="logout">
                     Đăng xuất
                 </button>
+
             </form>
+
         </div>
+
     </aside>
+
 @endif
 
 <div class="page">
+
+    {{-- THANH TIÊU ĐỀ --}}
+
     <header class="topbar">
+
         @if(auth()->user()->role === 'admin')
+
             <div>
+
                 <strong class="topbar-title">
-                    VietJet Administration
+                    Vietjet Administration
                 </strong>
 
                 <span class="topbar-subtitle">
                     Tiếp nhận và xử lý yêu cầu kiểm tra thanh toán
                 </span>
+
             </div>
 
             <div class="topbar-actions">
-                <a
-                    class="button secondary"
-                    href="{{ route('admin.bookings.index') }}"
-                >
-                    <svg class="icon" aria-hidden="true">
-                        <use href="#pr-arrow"></use>
-                    </svg>
-                    Quản lý vé
-                </a>
 
-                <span class="role-label">ADMIN</span>
+                {{-- THÔNG BÁO ADMIN --}}
+
+                @include('admin.partials.notifications')
+
+                <span class="role-label">
+                    ADMIN
+                </span>
+
             </div>
+
         @else
+
             <a class="logo" href="{{ route('trang-chu') }}">
                 Viet<span>Jet</span>
             </a>
 
-            <a href="{{ route('tickets.mine') }}">Vé của tôi</a>
+            <a href="{{ route('tickets.mine') }}">
+                Vé của tôi
+            </a>
+
         @endif
-        @include('admin.partials.notifications')
-</header>
+
+    </header>
+
+    {{-- NỘI DUNG CHÍNH --}}
 
     <main class="content">
+
         @if(session('success'))
+
             <div class="success" role="status">
+
                 {{ session('success') }}
+
             </div>
+
         @endif
 
         @if($errors->any())
+
             <div class="errors" role="alert">
+
                 @foreach($errors->all() as $error)
+
                     <div>{{ $error }}</div>
+
                 @endforeach
+
             </div>
+
         @endif
 
         @yield('content')
+
     </main>
+
 </div>
+
 </body>
 </html>

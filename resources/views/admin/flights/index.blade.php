@@ -1,15 +1,9 @@
 <!DOCTYPE html>
-
 <html lang="vi">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Quản lý chuyến bay - Vietjet Admin</title>
 
@@ -56,6 +50,8 @@
             display: grid;
             grid-template-columns: 245px 1fr;
         }
+
+        /* SIDEBAR */
 
         .sidebar {
             position: fixed;
@@ -176,6 +172,8 @@
             border-color: var(--danger);
         }
 
+        /* MAIN */
+
         .main {
             grid-column: 2;
             min-width: 0;
@@ -275,6 +273,8 @@
             background: #ffc31a;
         }
 
+        /* ALERT */
+
         .alert {
             margin-bottom: 18px;
             padding: 13px 15px;
@@ -296,6 +296,8 @@
             border-left: 4px solid var(--danger);
             color: #a52a36;
         }
+
+        /* PANEL */
 
         .panel {
             background: white;
@@ -335,6 +337,8 @@
             font-weight: bold;
         }
 
+        /* TABLE */
+
         .table-wrapper {
             width: 100%;
             overflow-x: auto;
@@ -342,7 +346,7 @@
 
         table {
             width: 100%;
-            min-width: 1500px;
+            min-width: 1700px;
             border-collapse: collapse;
         }
 
@@ -412,6 +416,8 @@
             font-weight: 700;
         }
 
+        /* GIÁ VÉ */
+
         .price-group {
             min-width: 130px;
         }
@@ -438,6 +444,8 @@
         .price-row.vip-price strong {
             color: #9a7200;
         }
+
+        /* THỐNG KÊ GHẾ */
 
         .seat-stats {
             min-width: 95px;
@@ -475,6 +483,8 @@
             color: var(--muted);
             font-size: 9px;
         }
+
+        /* BADGES */
 
         .badge {
             display: inline-flex;
@@ -525,6 +535,8 @@
             background: #fff0f1;
             color: #b02a37;
         }
+
+        /* THAO TÁC */
 
         .actions {
             display: flex;
@@ -620,6 +632,153 @@
             font-size: 9px;
         }
 
+        /*
+        |--------------------------------------------------------------------------
+        | ĐỒNG HỒ THỜI GIAN THỰC
+        |--------------------------------------------------------------------------
+        */
+
+        .current-time-box {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            background: white;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 7px;
+        }
+
+        .clock-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-light);
+            border-radius: 6px;
+            color: var(--primary);
+        }
+
+        .clock-icon svg {
+            width: 21px;
+            height: 21px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+        }
+
+        .clock-label {
+            margin-bottom: 4px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .clock-value {
+            color: var(--primary);
+            font-size: 16px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .clock-rule {
+            margin-left: auto;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | THỜI GIAN CHUYẾN BAY
+        |--------------------------------------------------------------------------
+        */
+
+        .time-note {
+            display: block;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.6;
+            white-space: nowrap;
+        }
+
+        .arrival-next-day {
+            display: block;
+            margin-top: 4px;
+            color: #9a7200;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .status-departed {
+            background: #eef4fa;
+            color: #003b70;
+        }
+
+        .status-unknown {
+            background: #f1f3f5;
+            color: #69747d;
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | TRẠNG THÁI CHECK-IN
+        |--------------------------------------------------------------------------
+        */
+
+        .checkin-open {
+            background: #edf8f2;
+            color: #17643d;
+            border: 1px solid #bddfc9;
+        }
+
+        .checkin-upcoming {
+            background: #fff7dc;
+            color: #806300;
+            border: 1px solid #ead58e;
+        }
+
+        .checkin-closed,
+        .checkin-cancelled,
+        .checkin-departed {
+            background: #fff0f1;
+            color: #b02a37;
+            border: 1px solid #efc0c5;
+        }
+
+        .checkin-completed,
+        .checkin-unavailable {
+            background: #f1f3f5;
+            color: #69747d;
+        }
+
+        .checkin-time {
+            display: block;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 8px;
+            line-height: 1.8;
+            white-space: nowrap;
+        }
+
+        .checkin-time strong {
+            color: var(--primary);
+        }
+
+        .checkin-countdown {
+            display: block;
+            margin-top: 5px;
+            color: #52616d;
+            font-size: 8px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        /* RESPONSIVE */
+
         @media (max-width: 900px) {
             .admin-layout {
                 display: block;
@@ -661,6 +820,11 @@
             .menu {
                 grid-template-columns: 1fr;
             }
+
+            .clock-rule {
+                margin-left: 0;
+                width: 100%;
+            }
         }
     </style>
 
@@ -668,7 +832,15 @@
 
 <body>
 
+@php
+
+    $currentTime = now(\App\Models\Flight::TIMEZONE);
+
+@endphp
+
 <div class="admin-layout">
+
+    {{-- SIDEBAR --}}
 
     <aside class="sidebar">
 
@@ -777,6 +949,7 @@
 
                 Quản lý người dùng
             </a>
+
             <a
                 href="{{ route('admin.employees.index') }}"
                 class="menu-link"
@@ -791,15 +964,21 @@
 
                 Quản lý nhân viên
             </a>
-                <a href="{{ route('admin.payment-reviews.index') }}" class="menu-link">
+
+            <a
+                href="{{ route('admin.payment-reviews.index') }}"
+                class="menu-link"
+            >
                 <span class="menu-icon">
                     <svg viewBox="0 0 24 24">
                         <rect x="3" y="5" width="18" height="14" rx="2"/>
                         <path d="M3 10h18M7 15h5"/>
                     </svg>
                 </span>
+
                 Đối soát thanh toán
             </a>
+
             <a
                 href="{{ route('admin.check-ins.index') }}"
                 class="menu-link"
@@ -810,8 +989,10 @@
                         <path d="M12 7v5l3 2"/>
                     </svg>
                 </span>
+
                 Lịch sử check-in
             </a>
+
             <a
                 href="{{ route('admin.baggage.index') }}"
                 class="menu-link"
@@ -914,6 +1095,8 @@
 
     </aside>
 
+    {{-- MAIN --}}
+
     <main class="main">
 
         <header class="topbar">
@@ -934,8 +1117,11 @@
                 ADMIN
             </span>
 
+            {{-- GIỮ NGUYÊN THÔNG BÁO ADMIN --}}
+
             @include('admin.partials.notifications')
-</header>
+
+        </header>
 
         <div class="content">
 
@@ -974,10 +1160,63 @@
 
             </div>
 
+            {{-- ĐỒNG HỒ THỜI GIAN THỰC --}}
+
+            <div class="current-time-box">
+
+                <div class="clock-icon">
+
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <div class="clock-label">
+                        Thời gian hiện tại (giờ Việt Nam)
+                    </div>
+
+                    <div
+                        class="clock-value"
+                        id="admin-current-time"
+                    >
+                        {{ $currentTime->format('H:i:s - d/m/Y') }}
+                    </div>
+
+                </div>
+
+                <div class="clock-rule">
+
+                    Đóng bán vé trước giờ khởi hành
+                    <strong>60 phút</strong>.
+
+                    <br>
+
+                    Mở check-in trước
+                    <strong>120 phút</strong>,
+                    đóng check-in trước
+                    <strong>40 phút</strong>.
+
+                    <br>
+
+                    Trạng thái CSDL được cập nhật
+                    khi Scheduler chạy mỗi phút.
+
+                </div>
+
+            </div>
+
+            {{-- THÔNG BÁO --}}
+
             @if(session('success'))
 
                 <div class="alert alert-success">
+
                     {{ session('success') }}
+
                 </div>
 
             @endif
@@ -985,10 +1224,14 @@
             @if(session('error'))
 
                 <div class="alert alert-error">
+
                     {{ session('error') }}
+
                 </div>
 
             @endif
+
+            {{-- DANH SÁCH CHUYẾN BAY --}}
 
             <section class="panel">
 
@@ -1008,7 +1251,9 @@
                     </div>
 
                     <span class="count-box">
+
                         {{ $flights->count() }} chuyến bay
+
                     </span>
 
                 </div>
@@ -1020,6 +1265,7 @@
                         <thead>
 
                             <tr>
+
                                 <th>STT</th>
                                 <th>Mã chuyến</th>
                                 <th>Máy bay</th>
@@ -1030,7 +1276,9 @@
                                 <th>Ghế</th>
                                 <th>Tình trạng ghế</th>
                                 <th>Trạng thái chuyến</th>
+                                <th>Check-in</th>
                                 <th>Thao tác</th>
+
                             </tr>
 
                         </thead>
@@ -1040,7 +1288,15 @@
                         @forelse($flights as $flight)
 
                             @php
-                                $totalSeats = $flight->flightSeats->count();
+
+                                /*
+                                |--------------------------------------------------------------------------
+                                | GIỮ NGUYÊN THỐNG KÊ GHẾ
+                                |--------------------------------------------------------------------------
+                                */
+
+                                $totalSeats =
+                                    $flight->flightSeats->count();
 
                                 $bookedSeats = $flight->flightSeats
                                     ->where('status', 'booked')
@@ -1051,38 +1307,292 @@
                                     ->count();
 
                                 if ($totalSeats === 0) {
-                                    $seatStatus = 'Chưa tạo ghế';
-                                    $seatStatusClass = 'seat-none';
+
+                                    $seatStatus =
+                                        'Chưa tạo ghế';
+
+                                    $seatStatusClass =
+                                        'seat-none';
+
                                 } elseif ($availableSeats === 0) {
-                                    $seatStatus = 'Hết ghế';
-                                    $seatStatusClass = 'seat-full';
+
+                                    $seatStatus =
+                                        'Hết ghế';
+
+                                    $seatStatusClass =
+                                        'seat-full';
+
                                 } elseif ($availableSeats <= 20) {
-                                    $seatStatus = 'Sắp hết ghế';
-                                    $seatStatusClass = 'seat-low';
+
+                                    $seatStatus =
+                                        'Sắp hết ghế';
+
+                                    $seatStatusClass =
+                                        'seat-low';
+
                                 } else {
-                                    $seatStatus = 'Còn ghế';
-                                    $seatStatusClass = 'seat-good';
+
+                                    $seatStatus =
+                                        'Còn ghế';
+
+                                    $seatStatusClass =
+                                        'seat-good';
+
                                 }
+
+                                /*
+                                |--------------------------------------------------------------------------
+                                | THỜI GIAN CỦA TỪNG CHUYẾN BAY
+                                |--------------------------------------------------------------------------
+                                */
+
+                                $departureAt =
+                                    $flight->departureDateTime();
+
+                                $arrivalAt =
+                                    $flight->arrivalDateTime();
+
+                                $bookingClosesAt =
+                                    $flight->bookingClosesAt();
+
+                                $checkInOpensAt =
+                                    $flight->checkInOpensAt();
+
+                                $checkInClosesAt =
+                                    $flight->checkInClosesAt();
+
+                                /*
+                                |--------------------------------------------------------------------------
+                                | TRẠNG THÁI CHUYẾN BAY
+                                |--------------------------------------------------------------------------
+                                */
+
+                                $flightState = 'unknown';
+
+                                $flightStateText =
+                                    'Không xác định';
+
+                                $flightStateNote = '';
+
+                                if ($flight->status === 'cancelled') {
+
+                                    $flightState = 'cancelled';
+
+                                    $flightStateText =
+                                        'Đã hủy';
+
+                                } elseif (
+                                    $flight->status === 'completed'
+                                ) {
+
+                                    $flightState = 'completed';
+
+                                    $flightStateText =
+                                        'Hoàn thành';
+
+                                } elseif (
+                                    in_array(
+                                        $flight->status,
+                                        ['open', 'closed'],
+                                        true
+                                    )
+                                ) {
+
+                                    if (
+                                        $currentTime->gte($arrivalAt)
+                                    ) {
+
+                                        $flightState =
+                                            'completed';
+
+                                        $flightStateText =
+                                            'Hoàn thành theo lịch';
+
+                                        $flightStateNote =
+                                            'Đã qua giờ đến dự kiến';
+
+                                    } elseif (
+                                        $currentTime->gte($departureAt)
+                                    ) {
+
+                                        $flightState =
+                                            'departed';
+
+                                        $flightStateText =
+                                            'Đã đến giờ bay';
+
+                                        $flightStateNote =
+                                            'Đang trong thời gian bay dự kiến';
+
+                                    } elseif (
+                                        $currentTime->gte($bookingClosesAt)
+                                    ) {
+
+                                        $flightState =
+                                            'closed';
+
+                                        $flightStateText =
+                                            'Đã đóng bán';
+
+                                        $flightStateNote =
+                                            'Hết thời gian đặt vé';
+
+                                    } elseif (
+                                        $flight->status === 'closed'
+                                    ) {
+
+                                        $flightState =
+                                            'closed';
+
+                                        $flightStateText =
+                                            'Đã đóng bán';
+
+                                        $flightStateNote =
+                                            'Đang ở trạng thái đóng';
+
+                                    } else {
+
+                                        $flightState =
+                                            'open';
+
+                                        $flightStateText =
+                                            'Đang mở bán';
+
+                                        $flightStateNote =
+                                            'Hạn đặt: '
+                                            . $bookingClosesAt->format(
+                                                'H:i - d/m/Y'
+                                            );
+
+                                    }
+
+                                }
+
+                                /*
+                                |--------------------------------------------------------------------------
+                                | TRẠNG THÁI CHECK-IN
+                                |--------------------------------------------------------------------------
+                                */
+
+                                $checkInState =
+                                    'unavailable';
+
+                                $checkInText =
+                                    'Không khả dụng';
+
+                                if (
+                                    $flight->status === 'cancelled'
+                                ) {
+
+                                    $checkInState =
+                                        'cancelled';
+
+                                    $checkInText =
+                                        'Chuyến đã hủy';
+
+                                } elseif (
+                                    $flight->status === 'completed'
+                                    || $currentTime->gte($arrivalAt)
+                                ) {
+
+                                    $checkInState =
+                                        'completed';
+
+                                    $checkInText =
+                                        'Đã kết thúc';
+
+                                } elseif (
+                                    $currentTime->gte($departureAt)
+                                ) {
+
+                                    $checkInState =
+                                        'departed';
+
+                                    $checkInText =
+                                        'Quá giờ bay';
+
+                                } elseif (
+                                    $currentTime->gte($checkInClosesAt)
+                                ) {
+
+                                    $checkInState =
+                                        'closed';
+
+                                    $checkInText =
+                                        'Đã đóng check-in';
+
+                                } elseif (
+                                    $currentTime->gte($checkInOpensAt)
+                                    && in_array(
+                                        $flight->status,
+                                        ['open', 'closed'],
+                                        true
+                                    )
+                                ) {
+
+                                    $checkInState =
+                                        'open';
+
+                                    $checkInText =
+                                        'Đang mở check-in';
+
+                                } elseif (
+                                    in_array(
+                                        $flight->status,
+                                        ['open', 'closed'],
+                                        true
+                                    )
+                                ) {
+
+                                    $checkInState =
+                                        'upcoming';
+
+                                    $checkInText =
+                                        'Chưa mở check-in';
+
+                                }
+
                             @endphp
 
-                            <tr>
+                            <tr
+                                data-flight-row
+                                data-flight-status="{{ $flight->status }}"
+                                data-departure="{{ $departureAt->getTimestamp() }}"
+                                data-arrival="{{ $arrivalAt->getTimestamp() }}"
+                                data-booking-close="{{ $bookingClosesAt->getTimestamp() }}"
+                                data-checkin-open="{{ $checkInOpensAt->getTimestamp() }}"
+                                data-checkin-close="{{ $checkInClosesAt->getTimestamp() }}"
+                                data-booking-close-label="{{ $bookingClosesAt->format('H:i - d/m/Y') }}"
+                            >
+
+                                {{-- STT --}}
 
                                 <td>
                                     {{ $loop->iteration }}
                                 </td>
 
+                                {{-- MÃ CHUYẾN --}}
+
                                 <td>
+
                                     <span class="flight-code">
+
                                         {{ $flight->flight_code }}
+
                                     </span>
+
                                 </td>
+
+                                {{-- MÁY BAY --}}
 
                                 <td>
 
                                     <div class="aircraft-name">
 
                                         <strong>
+
                                             {{ $flight->aircraft->code }}
+
                                         </strong>
 
                                         <br>
@@ -1093,51 +1603,76 @@
 
                                 </td>
 
+                                {{-- HÀNH TRÌNH --}}
+
                                 <td>
 
                                     <div class="route-main">
+
                                         {{ $flight->departureAirport->code }}
+
                                         →
+
                                         {{ $flight->arrivalAirport->code }}
+
                                     </div>
 
                                     <div class="route-city">
+
                                         {{ $flight->departureAirport->city }}
+
                                         →
+
                                         {{ $flight->arrivalAirport->city }}
+
                                     </div>
 
                                 </td>
+
+                                {{-- NGÀY BAY --}}
 
                                 <td>
 
                                     <span class="date-value">
-                                        {{ \Carbon\Carbon::parse(
-                                            $flight->flight_date
-                                        )->format('d/m/Y') }}
+
+                                        {{ $departureAt->format('d/m/Y') }}
+
                                     </span>
 
                                 </td>
+
+                                {{-- GIỜ BAY --}}
 
                                 <td>
 
                                     <span class="time-value">
-                                        {{ substr(
-                                            $flight->departure_time,
-                                            0,
-                                            5
-                                        ) }}
+
+                                        {{ $departureAt->format('H:i') }}
 
                                         →
 
-                                        {{ substr(
-                                            $flight->arrival_time,
-                                            0,
-                                            5
-                                        ) }}
+                                        {{ $arrivalAt->format('H:i') }}
+
                                     </span>
 
+                                    @if(
+                                        $arrivalAt->toDateString()
+                                        !== $departureAt->toDateString()
+                                    )
+
+                                        <span class="arrival-next-day">
+
+                                            Đến ngày
+
+                                            {{ $arrivalAt->format('d/m/Y') }}
+
+                                        </span>
+
+                                    @endif
+
                                 </td>
+
+                                {{-- GIỮ NGUYÊN GIÁ VÉ --}}
 
                                 <td>
 
@@ -1150,12 +1685,14 @@
                                             </span>
 
                                             <strong>
+
                                                 {{ number_format(
                                                     $flight->price,
                                                     0,
                                                     ',',
                                                     '.'
                                                 ) }}đ
+
                                             </strong>
 
                                         </div>
@@ -1167,12 +1704,14 @@
                                             </span>
 
                                             <strong>
+
                                                 {{ number_format(
                                                     $flight->vip_price,
                                                     0,
                                                     ',',
                                                     '.'
                                                 ) }}đ
+
                                             </strong>
 
                                         </div>
@@ -1180,6 +1719,8 @@
                                     </div>
 
                                 </td>
+
+                                {{-- THỐNG KÊ GHẾ --}}
 
                                 <td>
 
@@ -1194,7 +1735,9 @@
                                                 </span>
 
                                                 <strong class="seat-total">
+
                                                     {{ $totalSeats }}
+
                                                 </strong>
 
                                             </div>
@@ -1206,7 +1749,9 @@
                                                 </span>
 
                                                 <strong class="seat-booked">
+
                                                     {{ $bookedSeats }}
+
                                                 </strong>
 
                                             </div>
@@ -1218,7 +1763,9 @@
                                                 </span>
 
                                                 <strong class="seat-available">
+
                                                     {{ $availableSeats }}
+
                                                 </strong>
 
                                             </div>
@@ -1235,43 +1782,98 @@
 
                                 </td>
 
+                                {{-- TÌNH TRẠNG GHẾ --}}
+
                                 <td>
 
                                     <span class="badge {{ $seatStatusClass }}">
+
                                         {{ $seatStatus }}
+
                                     </span>
 
                                 </td>
 
+                                {{-- ====================================== --}}
+                                {{-- TRẠNG THÁI CHUYẾN BAY TỰ ĐỘNG --}}
+                                {{-- ====================================== --}}
+
                                 <td>
 
-                                    @if($flight->status === 'open')
+                                    <span
+                                        class="badge status-{{ $flightState }}"
+                                        data-flight-display-status
+                                    >
 
-                                        <span class="badge status-open">
-                                            Đang mở bán
-                                        </span>
+                                        {{ $flightStateText }}
 
-                                    @elseif($flight->status === 'closed')
+                                    </span>
 
-                                        <span class="badge status-closed">
-                                            Đã đóng
-                                        </span>
+                                    <span
+                                        class="time-note"
+                                        data-flight-display-note
+                                    >
 
-                                    @elseif($flight->status === 'completed')
+                                        {{ $flightStateNote }}
 
-                                        <span class="badge status-completed">
-                                            Hoàn thành
-                                        </span>
+                                    </span>
 
-                                    @else
-
-                                        <span class="badge status-cancelled">
-                                            Đã hủy
-                                        </span>
-
-                                    @endif
+                                    <span
+                                        class="checkin-countdown"
+                                        data-booking-countdown
+                                    ></span>
 
                                 </td>
+
+                                {{-- ====================================== --}}
+                                {{-- THỜI GIAN CHECK-IN --}}
+                                {{-- ====================================== --}}
+
+                                <td>
+
+                                    <span
+                                        class="badge checkin-{{ $checkInState }}"
+                                        data-checkin-status
+                                    >
+
+                                        {{ $checkInText }}
+
+                                    </span>
+
+                                    <span class="checkin-time">
+
+                                        Mở:
+
+                                        <strong>
+
+                                            {{ $checkInOpensAt->format(
+                                                'H:i - d/m/Y'
+                                            ) }}
+
+                                        </strong>
+
+                                        <br>
+
+                                        Đóng:
+
+                                        <strong>
+
+                                            {{ $checkInClosesAt->format(
+                                                'H:i - d/m/Y'
+                                            ) }}
+
+                                        </strong>
+
+                                    </span>
+
+                                    <span
+                                        class="checkin-countdown"
+                                        data-checkin-countdown
+                                    ></span>
+
+                                </td>
+
+                                {{-- GIỮ NGUYÊN CÁC THAO TÁC --}}
 
                                 <td>
 
@@ -1305,7 +1907,9 @@
                                             method="POST"
                                             onsubmit="return confirm('Bạn có chắc muốn xóa chuyến bay này?')"
                                         >
+
                                             @csrf
+
                                             @method('DELETE')
 
                                             <button
@@ -1328,10 +1932,12 @@
                             <tr>
 
                                 <td
-                                    colspan="11"
+                                    colspan="12"
                                     class="empty"
                                 >
+
                                     Chưa có chuyến bay nào.
+
                                 </td>
 
                             </tr>
@@ -1352,7 +1958,9 @@
                     href="{{ route('admin.trang-chu') }}"
                     class="bottom-back"
                 >
+
                     ← Quay lại trang quản trị
+
                 </a>
 
             </div>
@@ -1360,11 +1968,15 @@
             <footer class="footer">
 
                 <span>
+
                     Vietjet Administration
+
                 </span>
 
                 <span>
+
                     Quản lý chuyến bay
+
                 </span>
 
             </footer>
@@ -1374,6 +1986,716 @@
     </main>
 
 </div>
+
+{{-- =================================================== --}}
+{{-- ĐỒNG HỒ VÀ TRẠNG THÁI CHUYẾN BAY THỜI GIAN THỰC --}}
+{{-- =================================================== --}}
+
+<script>
+
+    (function () {
+
+        /*
+        |--------------------------------------------------------------------------
+        | THỜI GIAN HIỆN TẠI CỦA LARAVEL
+        |--------------------------------------------------------------------------
+        */
+
+        const serverNow =
+            {{ $currentTime->getTimestamp() }} * 1000;
+
+        const startedAt =
+            performance.now();
+
+        function currentServerTime() {
+
+            return serverNow
+                + performance.now()
+                - startedAt;
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | ĐỊNH DẠNG THỜI GIAN VIỆT NAM
+        |--------------------------------------------------------------------------
+        */
+
+        const dateFormatter =
+            new Intl.DateTimeFormat(
+                'en-GB',
+                {
+                    timeZone: 'Asia/Ho_Chi_Minh',
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric'
+                }
+            );
+
+        const timeFormatter =
+            new Intl.DateTimeFormat(
+                'en-GB',
+                {
+                    timeZone: 'Asia/Ho_Chi_Minh',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hourCycle: 'h23'
+                }
+            );
+
+        /*
+        |--------------------------------------------------------------------------
+        | CẬP NHẬT ĐỒNG HỒ
+        |--------------------------------------------------------------------------
+        */
+
+        function updateClock() {
+
+            const clock =
+                document.getElementById(
+                    'admin-current-time'
+                );
+
+            if (!clock) {
+
+                return;
+
+            }
+
+            const date =
+                new Date(currentServerTime());
+
+            clock.textContent =
+                timeFormatter.format(date)
+                + ' - '
+                + dateFormatter.format(date);
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | ĐỊNH DẠNG THỜI GIAN CÒN LẠI
+        |--------------------------------------------------------------------------
+        */
+
+        function formatRemainingTime(milliseconds) {
+
+            const totalSeconds = Math.max(
+                0,
+                Math.ceil(milliseconds / 1000)
+            );
+
+            const days = Math.floor(
+                totalSeconds / 86400
+            );
+
+            const hours = Math.floor(
+                (totalSeconds % 86400) / 3600
+            );
+
+            const minutes = Math.floor(
+                (totalSeconds % 3600) / 60
+            );
+
+            const seconds =
+                totalSeconds % 60;
+
+            const parts = [];
+
+            if (days > 0) {
+
+                parts.push(
+                    days + ' ngày'
+                );
+
+            }
+
+            if (hours > 0) {
+
+                parts.push(
+                    hours + ' giờ'
+                );
+
+            }
+
+            if (minutes > 0) {
+
+                parts.push(
+                    minutes + ' phút'
+                );
+
+            }
+
+            if (
+                days === 0
+                && hours === 0
+            ) {
+
+                parts.push(
+                    seconds + ' giây'
+                );
+
+            }
+
+            return parts.length > 0
+                ? parts.join(' ')
+                : '0 giây';
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | LẤY DỮ LIỆU THỜI GIAN TỪNG CHUYẾN BAY
+        |--------------------------------------------------------------------------
+        */
+
+        function getFlightTimes(row) {
+
+            const departureAt =
+                Number(
+                    row.dataset.departure
+                ) * 1000;
+
+            const arrivalAt =
+                Number(
+                    row.dataset.arrival
+                ) * 1000;
+
+            const bookingClosesAt =
+                Number(
+                    row.dataset.bookingClose
+                ) * 1000;
+
+            const checkInOpensAt =
+                Number(
+                    row.dataset.checkinOpen
+                ) * 1000;
+
+            const checkInClosesAt =
+                Number(
+                    row.dataset.checkinClose
+                ) * 1000;
+
+            if (
+                !Number.isFinite(departureAt)
+                || !Number.isFinite(arrivalAt)
+                || !Number.isFinite(bookingClosesAt)
+                || !Number.isFinite(checkInOpensAt)
+                || !Number.isFinite(checkInClosesAt)
+                || departureAt <= 0
+                || arrivalAt <= departureAt
+                || checkInOpensAt <= 0
+                || checkInClosesAt <= checkInOpensAt
+                || departureAt <= checkInClosesAt
+            ) {
+
+                return null;
+
+            }
+
+            return {
+
+                departureAt,
+
+                arrivalAt,
+
+                bookingClosesAt,
+
+                checkInOpensAt,
+
+                checkInClosesAt,
+
+                status: row.dataset.flightStatus
+
+            };
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | XÁC ĐỊNH TRẠNG THÁI CHUYẾN BAY
+        |--------------------------------------------------------------------------
+        */
+
+        function getFlightState(
+            row,
+            times,
+            now
+        ) {
+
+            if (times.status === 'cancelled') {
+
+                return {
+
+                    state: 'cancelled',
+
+                    text: 'Đã hủy',
+
+                    note: '',
+
+                    countdown: ''
+
+                };
+
+            }
+
+            if (times.status === 'completed') {
+
+                return {
+
+                    state: 'completed',
+
+                    text: 'Hoàn thành',
+
+                    note: '',
+
+                    countdown: ''
+
+                };
+
+            }
+
+            if (
+                times.status !== 'open'
+                && times.status !== 'closed'
+            ) {
+
+                return {
+
+                    state: 'unknown',
+
+                    text: 'Không xác định',
+
+                    note: '',
+
+                    countdown: ''
+
+                };
+
+            }
+
+            /*
+             * Đã đến giờ hạ cánh dự kiến.
+             */
+
+            if (now >= times.arrivalAt) {
+
+                return {
+
+                    state: 'completed',
+
+                    text: 'Hoàn thành theo lịch',
+
+                    note: 'Đã qua giờ đến dự kiến',
+
+                    countdown: ''
+
+                };
+
+            }
+
+            /*
+             * Đã đến giờ khởi hành.
+             */
+
+            if (now >= times.departureAt) {
+
+                return {
+
+                    state: 'departed',
+
+                    text: 'Đã đến giờ bay',
+
+                    note: 'Đang trong thời gian bay dự kiến',
+
+                    countdown:
+                        'Còn '
+                        + formatRemainingTime(
+                            times.arrivalAt - now
+                        )
+                        + ' đến giờ hạ cánh dự kiến'
+
+                };
+
+            }
+
+            /*
+             * Tự động đóng bán khi còn 60 phút.
+             */
+
+            if (now >= times.bookingClosesAt) {
+
+                return {
+
+                    state: 'closed',
+
+                    text: 'Đã đóng bán',
+
+                    note: 'Hết thời gian đặt vé',
+
+                    countdown:
+                        'Còn '
+                        + formatRemainingTime(
+                            times.departureAt - now
+                        )
+                        + ' khởi hành'
+
+                };
+
+            }
+
+            /*
+             * Giữ nguyên trạng thái đóng bán
+             * do Admin thiết lập.
+             */
+
+            if (times.status === 'closed') {
+
+                return {
+
+                    state: 'closed',
+
+                    text: 'Đã đóng bán',
+
+                    note: 'Đang ở trạng thái đóng',
+
+                    countdown: ''
+
+                };
+
+            }
+
+            /*
+             * Chuyến bay đang được mở bán.
+             */
+
+            return {
+
+                state: 'open',
+
+                text: 'Đang mở bán',
+
+                note:
+                    'Hạn đặt: '
+                    + row.dataset.bookingCloseLabel,
+
+                countdown:
+                    'Còn '
+                    + formatRemainingTime(
+                        times.bookingClosesAt - now
+                    )
+                    + ' đóng bán'
+
+            };
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | XÁC ĐỊNH TRẠNG THÁI CHECK-IN
+        |--------------------------------------------------------------------------
+        */
+
+        function getCheckInState(
+            times,
+            now
+        ) {
+
+            if (times.status === 'cancelled') {
+
+                return {
+
+                    state: 'cancelled',
+
+                    text: 'Chuyến đã hủy',
+
+                    countdown: ''
+
+                };
+
+            }
+
+            if (
+                times.status === 'completed'
+                || now >= times.arrivalAt
+            ) {
+
+                return {
+
+                    state: 'completed',
+
+                    text: 'Đã kết thúc',
+
+                    countdown: ''
+
+                };
+
+            }
+
+            if (
+                times.status !== 'open'
+                && times.status !== 'closed'
+            ) {
+
+                return {
+
+                    state: 'unavailable',
+
+                    text: 'Không khả dụng',
+
+                    countdown: ''
+
+                };
+
+            }
+
+            if (now >= times.departureAt) {
+
+                return {
+
+                    state: 'departed',
+
+                    text: 'Quá giờ bay',
+
+                    countdown: ''
+
+                };
+
+            }
+
+            if (now >= times.checkInClosesAt) {
+
+                return {
+
+                    state: 'closed',
+
+                    text: 'Đã đóng check-in',
+
+                    countdown: 'Hết thời gian xác nhận'
+
+                };
+
+            }
+
+            if (now >= times.checkInOpensAt) {
+
+                return {
+
+                    state: 'open',
+
+                    text: 'Đang mở check-in',
+
+                    countdown:
+                        'Còn '
+                        + formatRemainingTime(
+                            times.checkInClosesAt - now
+                        )
+                        + ' đóng check-in'
+
+                };
+
+            }
+
+            return {
+
+                state: 'upcoming',
+
+                text: 'Chưa mở check-in',
+
+                countdown:
+                    'Còn '
+                    + formatRemainingTime(
+                        times.checkInOpensAt - now
+                    )
+                    + ' mở check-in'
+
+            };
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | CẬP NHẬT TRẠNG THÁI CHUYẾN BAY TRÊN GIAO DIỆN
+        |--------------------------------------------------------------------------
+        */
+
+        function updateFlightStatus(
+            row,
+            result
+        ) {
+
+            const status =
+                row.querySelector(
+                    '[data-flight-display-status]'
+                );
+
+            const note =
+                row.querySelector(
+                    '[data-flight-display-note]'
+                );
+
+            const countdown =
+                row.querySelector(
+                    '[data-booking-countdown]'
+                );
+
+            if (status) {
+
+                status.className =
+                    'badge status-'
+                    + result.state;
+
+                status.textContent =
+                    result.text;
+
+            }
+
+            if (note) {
+
+                note.textContent =
+                    result.note;
+
+            }
+
+            if (countdown) {
+
+                countdown.textContent =
+                    result.countdown;
+
+            }
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | CẬP NHẬT CHECK-IN TRÊN GIAO DIỆN
+        |--------------------------------------------------------------------------
+        */
+
+        function updateCheckInStatus(
+            row,
+            result
+        ) {
+
+            const status =
+                row.querySelector(
+                    '[data-checkin-status]'
+                );
+
+            const countdown =
+                row.querySelector(
+                    '[data-checkin-countdown]'
+                );
+
+            if (status) {
+
+                status.className =
+                    'badge checkin-'
+                    + result.state;
+
+                status.textContent =
+                    result.text;
+
+            }
+
+            if (countdown) {
+
+                countdown.textContent =
+                    result.countdown;
+
+            }
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | CẬP NHẬT TẤT CẢ CHUYẾN BAY
+        |--------------------------------------------------------------------------
+        */
+
+        function updateAllFlightStatuses() {
+
+            const now =
+                currentServerTime();
+
+            document.querySelectorAll(
+                '[data-flight-row]'
+            ).forEach(function (row) {
+
+                const times =
+                    getFlightTimes(row);
+
+                if (!times) {
+
+                    return;
+
+                }
+
+                const flightResult =
+                    getFlightState(
+                        row,
+                        times,
+                        now
+                    );
+
+                const checkInResult =
+                    getCheckInState(
+                        times,
+                        now
+                    );
+
+                updateFlightStatus(
+                    row,
+                    flightResult
+                );
+
+                updateCheckInStatus(
+                    row,
+                    checkInResult
+                );
+
+            });
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | TỰ ĐỘNG CẬP NHẬT MỖI GIÂY
+        |--------------------------------------------------------------------------
+        */
+
+        function updateAll() {
+
+            updateClock();
+
+            updateAllFlightStatuses();
+
+        }
+
+        updateAll();
+
+        setInterval(
+            updateAll,
+            1000
+        );
+
+        document.addEventListener(
+            'visibilitychange',
+            function () {
+
+                if (!document.hidden) {
+
+                    updateAll();
+
+                }
+
+            }
+        );
+
+    })();
+
+</script>
 
 </body>
 

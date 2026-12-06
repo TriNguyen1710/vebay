@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -562,8 +561,76 @@
         }
 
         /*
+        |--------------------------------------------------------------------------
+        | ĐỒNG HỒ GIỮ CHỖ
+        |--------------------------------------------------------------------------
+        */
+
+        .countdown-box {
+            margin-top: 14px;
+            margin-bottom: 8px;
+            padding: 15px 12px;
+            background: #fff9e8;
+            border: 1px solid #ead795;
+            border-radius: 7px;
+            text-align: center;
+        }
+
+        .countdown-label {
+            display: block;
+            color: #70622f;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .countdown-time {
+            display: block;
+            color: #b42318;
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .countdown-message {
+            margin-top: 7px;
+            color: #70622f;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .countdown-box.expired {
+            background: #fdebed;
+            border-color: #efbec4;
+        }
+
+        .countdown-box.expired .countdown-message {
+            color: #842029;
+        }
+
+        .payment-expired-notice {
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #efbec4;
+            border-radius: 7px;
+            background: #fdebed;
+            color: #842029;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .payment-expired-notice a {
+            display: inline-block;
+            margin-top: 7px;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /*
          * CHỈ GIỮ PHƯƠNG THỨC QR NGÂN HÀNG.
          */
+
         .payment-methods {
             display: grid;
             grid-template-columns: 1fr;
@@ -736,6 +803,12 @@
             background: var(--primary-dark);
         }
 
+        .pay-button:disabled {
+            background: #9ca3af;
+            color: white;
+            cursor: not-allowed;
+        }
+
         .bottom-actions {
             margin-top: 5px;
         }
@@ -840,6 +913,7 @@
     | THÔNG TIN NGÂN HÀNG — GIỮ NGUYÊN
     |--------------------------------------------------------------------------
     */
+
     $bankCode = 'Vietcombank';
     $bankAccount = '1029213953';
     $bankOwner = 'NGUYEN MINH TRI';
@@ -849,6 +923,7 @@
     | KIỂM TRA HÀNH TRÌNH — GIỮ NGUYÊN
     |--------------------------------------------------------------------------
     */
+
     $directions = $booking->tickets
         ->map(function ($ticket) {
             return
@@ -877,22 +952,16 @@
     | NỘI DUNG CHUYỂN KHOẢN — GIỮ NGUYÊN
     |--------------------------------------------------------------------------
     */
+
     $transferContent =
         'VJ ' . $booking->booking_code;
 
     /*
     |--------------------------------------------------------------------------
-    | VIETQR — TUYỆT ĐỐI KHÔNG CHIA 1000
+    | VIETQR — GIỮ NGUYÊN SỐ TIỀN VNĐ THỰC TẾ
     |--------------------------------------------------------------------------
-    |
-    | VietQR luôn sử dụng tiền VNĐ thật.
-    | Ví dụ:
-    |
-    | CSDL:       20000
-    | VietQR:     20000 VNĐ
-    | Giao diện:  20 nghìn đồng
-    |
     */
+
     $vietQrUrl =
         'https://img.vietqr.io/image/'
         . $bankCode
@@ -911,6 +980,7 @@
     | GIÁ GỐC — GIỮ NGUYÊN VNĐ
     |--------------------------------------------------------------------------
     */
+
     $totalTicketPrice =
         (float) $booking->tickets->sum('price');
 
@@ -932,6 +1002,7 @@
     | THÔNG TIN HÀNH KHÁCH — GIỮ NGUYÊN
     |--------------------------------------------------------------------------
     */
+
     $passengerGroups = $booking->tickets->groupBy(
         function ($ticket) {
             return implode('|', [
@@ -947,34 +1018,75 @@
 
     /*
     |--------------------------------------------------------------------------
-    | PHẦN MỚI: CHỈ ĐỊNH DẠNG HIỂN THỊ NGHÌN ĐỒNG
+    | HIỂN THỊ SỐ TIỀN VNĐ
     |--------------------------------------------------------------------------
     |
-    | Hàm này KHÔNG thay đổi giá trị CSDL,
-    | KHÔNG thay đổi VietQR,
-    | KHÔNG thay đổi dữ liệu đưa vào OCR.
-    |
-    | Ví dụ:
-    |   5000    => 5
-    |   10000   => 10
-    |   20000   => 20
-    |   5500    => 5,5
-    |   1250000 => 1.250
+    | Chỉ định dạng hiển thị.
+    | Không thay đổi giá trong CSDL.
+    | Không thay đổi số tiền VietQR.
+    | Không thay đổi số tiền OCR kiểm tra.
     |
     */
-    $formatThousands = function ($amount) {
-        $value = number_format(
-            ((float) $amount) / 1000,
-            3,
+
+    $formatVnd = function ($amount) {
+        return number_format(
+            (float) $amount,
+            0,
             ',',
             '.'
-        );
-
-        return rtrim(
-            rtrim($value, '0'),
-            ','
-        );
+        ) . ' VNĐ';
     };
+
+    /*
+    |--------------------------------------------------------------------------
+    | THỜI GIAN GIỮ CHỖ
+    |--------------------------------------------------------------------------
+    |
+    | Lấy hạn thanh toán từ CSDL.
+    | Không tự đặt lại 30 phút khi tải lại trang.
+    |
+    */
+
+    $hasPaymentDeadline =
+        $booking->payment_status === 'unpaid'
+        && $booking->booking_status === 'pending'
+        && !empty($booking->expires_at);
+
+    $paymentDeadline = $hasPaymentDeadline
+        ? \Carbon\Carbon::parse(
+            $booking->expires_at
+        )->setTimezone('Asia/Ho_Chi_Minh')
+        : null;
+
+    $serverNow = now('Asia/Ho_Chi_Minh');
+
+    /*
+     * Nếu giờ bay được thay đổi,
+     * hạn thanh toán không vượt quá giờ đóng đặt vé.
+     */
+
+    if ($hasPaymentDeadline) {
+        foreach ($booking->tickets as $ticket) {
+            if ($ticket->flight) {
+                $flightBookingDeadline =
+                    $ticket->flight->bookingClosesAt();
+
+                if (
+                    $flightBookingDeadline->lt(
+                        $paymentDeadline
+                    )
+                ) {
+                    $paymentDeadline =
+                        $flightBookingDeadline;
+                }
+            }
+        }
+    }
+
+    $paymentExpired =
+        $hasPaymentDeadline
+        && $serverNow->gte($paymentDeadline);
+
 @endphp
 
 {{-- ===================================================== --}}
@@ -995,6 +1107,7 @@
         </div>
 
         <div class="top-group">
+
             @auth
                 <a href="{{ route('profile.edit') }}">
                     Thông tin cá nhân
@@ -1004,6 +1117,7 @@
                     Thông báo
                 </a>
             @endauth
+
         </div>
 
     </div>
@@ -1041,6 +1155,7 @@
             </a>
 
             @auth
+
                 <a
                     href="{{ route('tickets.mine') }}"
                     class="nav-link"
@@ -1054,6 +1169,7 @@
                 >
                     Thông báo
                 </a>
+
             @endauth
 
             <a
@@ -1068,6 +1184,7 @@
         <div class="nav-actions">
 
             @auth
+
                 <span class="user-name">
                     {{ auth()->user()->name }}
                 </span>
@@ -1076,6 +1193,7 @@
                     action="{{ route('dang-xuat') }}"
                     method="POST"
                 >
+
                     @csrf
 
                     <button
@@ -1084,7 +1202,9 @@
                     >
                         Đăng xuất
                     </button>
+
                 </form>
+
             @endauth
 
         </div>
@@ -1207,10 +1327,6 @@
     |--------------------------------------------------------------------------
     | GIỮ NGUYÊN PHẦN KẾT QUẢ ĐỌC HÓA ĐƠN OCR
     |--------------------------------------------------------------------------
-    |
-    | KHÔNG XÓA.
-    | KHÔNG SỬA.
-    |
     --}}
 
     @include(
@@ -1233,6 +1349,7 @@
             <section class="card">
 
                 <div class="card-header">
+
                     <h2>
                         Thông tin đặt vé
                     </h2>
@@ -1240,6 +1357,7 @@
                     <p>
                         Mã đặt chỗ và trạng thái hiện tại của đơn.
                     </p>
+
                 </div>
 
                 <div class="card-body">
@@ -1247,6 +1365,7 @@
                     <div class="booking-top">
 
                         <div>
+
                             <div class="booking-code-label">
                                 Mã đặt vé
                             </div>
@@ -1254,6 +1373,7 @@
                             <div class="booking-code">
                                 {{ $booking->booking_code }}
                             </div>
+
                         </div>
 
                         <div class="trip-badge">
@@ -1361,6 +1481,7 @@
                             <div class="ticket-header">
 
                                 <div>
+
                                     <span class="ticket-label">
                                         Mã vé
                                     </span>
@@ -1368,6 +1489,7 @@
                                     <div class="ticket-code">
                                         {{ $ticket->ticket_code }}
                                     </div>
+
                                 </div>
 
                                 @if($isRoundTrip)
@@ -1397,8 +1519,13 @@
                                 </div>
 
                                 <div class="route-line">
+
                                     <div class="line"></div>
-                                    <span>Bay thẳng</span>
+
+                                    <span>
+                                        Bay thẳng
+                                    </span>
+
                                 </div>
 
                                 <div class="airport">
@@ -1489,10 +1616,7 @@
 
                                 </div>
 
-                                {{--
-                                | GIÁ VÉ:
-                                | Chỉ chia 1000 khi HIỂN THỊ.
-                                --}}
+                                {{-- GIÁ VÉ --}}
 
                                 <div class="ticket-info">
 
@@ -1501,8 +1625,7 @@
                                     </span>
 
                                     <span class="ticket-value price">
-                                        {{ $formatThousands($ticket->price) }}
-                                        nghìn đồng
+                                        {{ $formatVnd($ticket->price) }}
                                     </span>
 
                                 </div>
@@ -1531,10 +1654,7 @@
 
                                 </div>
 
-                                {{--
-                                | PHÍ HÀNH LÝ:
-                                | Chỉ chia 1000 khi HIỂN THỊ.
-                                --}}
+                                {{-- PHÍ HÀNH LÝ --}}
 
                                 <div class="ticket-info">
 
@@ -1543,8 +1663,7 @@
                                     </span>
 
                                     <span class="ticket-value price">
-                                        {{ $formatThousands($ticket->baggage_price) }}
-                                        nghìn đồng
+                                        {{ $formatVnd($ticket->baggage_price) }}
                                     </span>
 
                                 </div>
@@ -1735,8 +1854,6 @@
 
                     @endforeach
 
-                   
-
                 </div>
 
             </section>
@@ -1840,8 +1957,7 @@
 
                                     <span class="ticket-value price">
 
-                                        {{ $formatThousands($ticket->baggage_price) }}
-                                        nghìn đồng
+                                        {{ $formatVnd($ticket->baggage_price) }}
 
                                     </span>
 
@@ -1994,6 +2110,34 @@
 
                     @else
 
+                        {{-- THÔNG BÁO HẾT HẠN THANH TOÁN --}}
+
+                        <div
+                            id="payment-expired-notice"
+                            class="payment-expired-notice"
+                            style="{{ $paymentExpired ? '' : 'display:none;' }}"
+                        >
+
+                            <strong>
+                                Đã hết thời gian giữ chỗ.
+                            </strong>
+
+                            <p>
+                                Vui lòng không tiếp tục chuyển khoản
+                                cho đơn đặt vé này.
+                            </p>
+
+                            <p>
+                                Nếu đã chuyển khoản, vui lòng liên hệ
+                                bộ phận hỗ trợ để được kiểm tra.
+                            </p>
+
+                            <a href="{{ route('flights.search.form') }}">
+                                Tìm chuyến bay và đặt vé lại
+                            </a>
+
+                        </div>
+
                         <div class="payment-methods">
 
                             <div class="payment-option">
@@ -2035,16 +2179,19 @@
 
                                 </div>
 
-                                <div class="qr-layout">
+                                <div
+                                    class="qr-layout"
+                                    id="bank-transfer-details"
+                                    style="{{ $paymentExpired ? 'display:none;' : '' }}"
+                                >
 
                                     {{-- MÃ QR --}}
 
                                     <div class="qr-wrapper">
 
                                         {{--
-                                        | KHÔNG ĐỔI QR.
-                                        | $vietQrUrl vẫn chứa
-                                        | tổng tiền VNĐ thật.
+                                        | GIỮ NGUYÊN QR.
+                                        | Sử dụng số tiền VNĐ thực tế.
                                         --}}
 
                                         <img
@@ -2107,15 +2254,7 @@
 
                                             </div>
 
-                                            {{--
-                                            |--------------------------------------------------------------------------
-                                            | SỐ TIỀN HIỂN THỊ THEO NGHÌN ĐỒNG
-                                            |--------------------------------------------------------------------------
-                                            |
-                                            | Ví dụ:
-                                            | 20000 VNĐ -> 20
-                                            |
-                                            --}}
+                                            {{-- SỐ TIỀN VNĐ --}}
 
                                             <div class="bank-row">
 
@@ -2125,26 +2264,8 @@
 
                                                 <span class="copy-value price">
 
-                                                    {{ $formatThousands($booking->total_amount) }}
+                                                    {{ $formatVnd($booking->total_amount) }}
 
-                                                </span>
-
-                                            </div>
-
-                                            {{--
-                                            |--------------------------------------------------------------------------
-                                            | ĐƠN VỊ TIỀN TỆ THEO YÊU CẦU CÔ GIÁO
-                                            |--------------------------------------------------------------------------
-                                            --}}
-
-                                            <div class="bank-row">
-
-                                                <strong>
-                                                    Đơn vị
-                                                </strong>
-
-                                                <span class="copy-value">
-                                                    Nghìn đồng
                                                 </span>
 
                                             </div>
@@ -2170,12 +2291,6 @@
                                             Mã QR đã chứa sẵn số tiền
                                             và nội dung chuyển khoản.
 
-                                            Số tiền bên trên được hiển thị
-                                            theo đơn vị nghìn đồng.
-
-                                            Khi quét QR, ngân hàng sẽ sử dụng
-                                            số tiền VNĐ thực tế.
-
                                             Vui lòng kiểm tra lại trước
                                             khi xác nhận giao dịch.
 
@@ -2198,11 +2313,11 @@
                                 | - payment_method = qr_bank
                                 | - payment_receipt
                                 | - Kiểu ảnh jpg/jpeg/png
-                                | - Nút gửi hóa đơn
                                 |
                                 --}}
 
                                 <form
+                                    id="receipt-payment-form"
                                     action="{{ route('payment.pay', $booking->id) }}"
                                     method="POST"
                                     enctype="multipart/form-data"
@@ -2250,6 +2365,7 @@
                                             name="payment_receipt"
                                             accept=".jpg,.jpeg,.png,image/jpeg,image/png"
                                             required
+                                            {{ $paymentExpired ? 'disabled' : '' }}
                                             style="
                                                 width:100%;
                                                 padding:10px;
@@ -2297,10 +2413,15 @@
 
                                     <button
                                         type="submit"
+                                        id="receipt-payment-button"
                                         class="pay-button"
+                                        {{ $paymentExpired ? 'disabled' : '' }}
                                     >
 
-                                        Gửi hóa đơn và kiểm tra thanh toán
+                                        {{ $paymentExpired
+                                            ? 'Đã hết thời gian giữ chỗ'
+                                            : 'Gửi hóa đơn và kiểm tra thanh toán'
+                                        }}
 
                                     </button>
 
@@ -2347,10 +2468,66 @@
                     </span>
 
                     <strong>
-                        {{ $booking->created_at->format('d/m/Y H:i') }}
+                        {{ $booking->created_at->copy()->setTimezone('Asia/Ho_Chi_Minh')->format('d/m/Y H:i') }}
                     </strong>
 
                 </div>
+
+                {{-- ========================================= --}}
+                {{-- HẠN THANH TOÁN VÀ ĐỒNG HỒ ĐẾM NGƯỢC --}}
+                {{-- ========================================= --}}
+
+                @if($hasPaymentDeadline)
+
+                    <div class="summary-row">
+
+                        <span>
+                            Hạn thanh toán
+                        </span>
+
+                        <strong>
+                            {{ $paymentDeadline->format('d/m/Y H:i:s') }}
+                        </strong>
+
+                    </div>
+
+                    <!-- <div
+                        id="booking-countdown-box"
+                        class="countdown-box {{ $paymentExpired ? 'expired' : '' }}"
+                    >
+
+                        <span class="countdown-label">
+                            Thời gian giữ chỗ còn lại
+                        </span>
+
+                        <span
+                            id="booking-countdown"
+                            class="countdown-time"
+                        >
+                            --:--
+                        </span>
+
+                        <div
+                            id="booking-countdown-message"
+                            class="countdown-message"
+                        >
+
+                            @if($paymentExpired)
+
+                                Đã hết thời gian giữ chỗ.
+
+                            @else
+
+                                Vui lòng hoàn tất thanh toán
+                                trước khi hết hạn.
+
+                            @endif
+
+                        </div>
+
+                    </div> -->
+
+                @endif
 
                 {{-- NỘI DUNG CHUYỂN KHOẢN --}}
 
@@ -2422,10 +2599,7 @@
 
                 </div>
 
-                {{--
-                | TỔNG GIÁ VÉ:
-                | Hiển thị nghìn đồng.
-                --}}
+                {{-- TỔNG GIÁ VÉ --}}
 
                 <div class="summary-row">
 
@@ -2435,17 +2609,13 @@
 
                     <strong>
 
-                        {{ $formatThousands($totalTicketPrice) }}
-                        nghìn đồng
+                        {{ $formatVnd($totalTicketPrice) }}
 
                     </strong>
 
                 </div>
 
-                {{--
-                | PHÍ HÀNH LÝ:
-                | Hiển thị nghìn đồng.
-                --}}
+                {{-- PHÍ HÀNH LÝ --}}
 
                 <div class="summary-row">
 
@@ -2455,8 +2625,7 @@
 
                     <strong>
 
-                        {{ $formatThousands($totalBaggagePrice) }}
-                        nghìn đồng
+                        {{ $formatVnd($totalBaggagePrice) }}
 
                     </strong>
 
@@ -2470,7 +2639,10 @@
                         Trạng thái
                     </span>
 
-                    <strong style="color:#dc3545;">
+                    <strong
+                        id="summary-payment-status"
+                        style="color:#dc3545;"
+                    >
 
                         @if($booking->payment_status === 'paid')
 
@@ -2479,6 +2651,10 @@
                         @elseif($booking->payment_status === 'waiting_confirmation')
 
                             Chờ xác nhận thanh toán
+
+                        @elseif($paymentExpired)
+
+                            Hết hạn thanh toán
 
                         @else
 
@@ -2490,26 +2666,17 @@
 
                 </div>
 
-                {{--
-                |--------------------------------------------------------------------------
-                | TỔNG THANH TOÁN HIỂN THỊ THEO NGHÌN ĐỒNG
-                |--------------------------------------------------------------------------
-                |
-                | Chỉ thay cách trình bày.
-                | $booking->total_amount không bị cập nhật.
-                |
-                --}}
+                {{-- TỔNG THANH TOÁN VNĐ --}}
 
                 <div class="total-box">
 
                     <span class="total-label">
-                        Tổng thanh toán (nghìn đồng)
+                        Tổng thanh toán
                     </span>
 
                     <div class="total">
 
-                        {{ $formatThousands($booking->total_amount) }}
-                        nghìn đồng
+                        {{ $formatVnd($booking->total_amount) }}
 
                     </div>
 
@@ -2551,6 +2718,323 @@
     </p>
 
 </footer>
+
+{{-- ===================================================== --}}
+{{-- XỬ LÝ ĐỒNG HỒ GIỮ CHỖ --}}
+{{-- ===================================================== --}}
+
+@if($hasPaymentDeadline)
+
+<script>
+
+    (function () {
+
+        /*
+        |--------------------------------------------------------------------------
+        | THỜI GIAN TỪ MÁY CHỦ
+        |--------------------------------------------------------------------------
+        |
+        | Không tự đặt lại thời gian khi tải lại trang.
+        | Sử dụng hạn thanh toán thực tế từ CSDL.
+        |
+        */
+
+        const deadline =
+            {{ $paymentDeadline->getTimestamp() }} * 1000;
+
+        const serverNow =
+            {{ $serverNow->getTimestamp() }} * 1000;
+
+        const startTime = Date.now();
+
+        const countdown = document.getElementById(
+            'booking-countdown'
+        );
+
+        const countdownBox = document.getElementById(
+            'booking-countdown-box'
+        );
+
+        const countdownMessage = document.getElementById(
+            'booking-countdown-message'
+        );
+
+        const expiredNotice = document.getElementById(
+            'payment-expired-notice'
+        );
+
+        const bankDetails = document.getElementById(
+            'bank-transfer-details'
+        );
+
+        const paymentForm = document.getElementById(
+            'receipt-payment-form'
+        );
+
+        const paymentButton = document.getElementById(
+            'receipt-payment-button'
+        );
+
+        const receiptInput = document.getElementById(
+            'payment_receipt'
+        );
+
+        const paymentStatus = document.getElementById(
+            'summary-payment-status'
+        );
+
+        let intervalId = null;
+
+        let submitting = false;
+
+        /*
+         * Tính thời gian còn lại dựa trên giờ máy chủ.
+         */
+
+        function remainingMilliseconds() {
+
+            const elapsedTime =
+                Date.now() - startTime;
+
+            const estimatedServerTime =
+                serverNow + elapsedTime;
+
+            return deadline - estimatedServerTime;
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | KHÓA THANH TOÁN KHI HẾT HẠN
+        |--------------------------------------------------------------------------
+        */
+
+        function expirePayment() {
+
+            if (countdown) {
+
+                countdown.textContent = '00:00';
+
+            }
+
+            if (countdownBox) {
+
+                countdownBox.classList.add(
+                    'expired'
+                );
+
+            }
+
+            if (countdownMessage) {
+
+                countdownMessage.textContent =
+                    submitting
+                        ? 'Đã hết hạn giữ chỗ. Hệ thống đang xử lý yêu cầu đã gửi.'
+                        : 'Đã hết thời gian giữ chỗ. Vui lòng đặt vé lại.';
+
+            }
+
+            if (expiredNotice) {
+
+                expiredNotice.style.display =
+                    'block';
+
+            }
+
+            if (bankDetails) {
+
+                bankDetails.style.display =
+                    'none';
+
+            }
+
+            /*
+             * Nếu form OCR đã được gửi,
+             * không can thiệp vào dữ liệu đang xử lý.
+             */
+
+            if (!submitting) {
+
+                if (paymentButton) {
+
+                    paymentButton.disabled = true;
+
+                    paymentButton.textContent =
+                        'Đã hết thời gian giữ chỗ';
+
+                }
+
+                if (receiptInput) {
+
+                    receiptInput.disabled = true;
+
+                }
+
+                if (paymentStatus) {
+
+                    paymentStatus.textContent =
+                        'Hết hạn thanh toán';
+
+                }
+
+            }
+
+            if (intervalId !== null) {
+
+                clearInterval(intervalId);
+
+                intervalId = null;
+
+            }
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | CẬP NHẬT ĐỒNG HỒ
+        |--------------------------------------------------------------------------
+        */
+
+        function updateCountdown() {
+
+            const remaining =
+                remainingMilliseconds();
+
+            if (remaining <= 0) {
+
+                expirePayment();
+
+                return;
+
+            }
+
+            const totalSeconds = Math.ceil(
+                remaining / 1000
+            );
+
+            const minutes = Math.floor(
+                totalSeconds / 60
+            );
+
+            const seconds =
+                totalSeconds % 60;
+
+            const minutesText = String(
+                minutes
+            ).padStart(2, '0');
+
+            const secondsText = String(
+                seconds
+            ).padStart(2, '0');
+
+            if (countdown) {
+
+                countdown.textContent =
+                    minutesText
+                    + ':'
+                    + secondsText;
+
+            }
+
+            /*
+             * Cảnh báo khi còn dưới 5 phút.
+             */
+
+            if (
+                totalSeconds <= 300
+                && countdownMessage
+                && !submitting
+            ) {
+
+                countdownMessage.textContent =
+                    'Sắp hết thời gian giữ chỗ. Vui lòng hoàn tất thanh toán.';
+
+            }
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | KIỂM TRA TRƯỚC KHI GỬI FORM OCR
+        |--------------------------------------------------------------------------
+        |
+        | Không thay đổi route, dữ liệu hoặc ảnh hóa đơn.
+        | Chỉ chặn yêu cầu gửi sau thời hạn.
+        |
+        */
+
+        if (paymentForm) {
+
+            paymentForm.addEventListener(
+                'submit',
+                function (event) {
+
+                    if (event.defaultPrevented) {
+
+                        return;
+
+                    }
+
+                    if (
+                        remainingMilliseconds() <= 0
+                    ) {
+
+                        event.preventDefault();
+
+                        expirePayment();
+
+                        alert(
+                            'Đã hết thời gian giữ chỗ. Vui lòng đặt vé lại.'
+                        );
+
+                        return;
+
+                    }
+
+                    submitting = true;
+
+                }
+            );
+
+        }
+
+        /*
+         * Khởi động đồng hồ ngay khi mở trang.
+         */
+
+        updateCountdown();
+
+        if (remainingMilliseconds() > 0) {
+
+            intervalId = setInterval(
+                updateCountdown,
+                250
+            );
+
+        }
+
+        /*
+         * Cập nhật lại khi khách quay về tab thanh toán.
+         */
+
+        document.addEventListener(
+            'visibilitychange',
+            function () {
+
+                if (!document.hidden) {
+
+                    updateCountdown();
+
+                }
+
+            }
+        );
+
+    })();
+
+</script>
+
+@endif
 
 </body>
 </html>

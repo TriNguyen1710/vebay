@@ -1097,6 +1097,8 @@
 
                 <div class="form-body">
 
+    @include('admin.flights.partials.flight-time')
+
                     {{-- CHUYẾN BAY HIỆN TẠI --}}
                     <div class="current-flight">
 

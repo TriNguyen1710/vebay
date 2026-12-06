@@ -27,6 +27,8 @@ class Ticket extends Model
         'ticket_status',
         'face_image',
         'cccd_image',
+        'cancelled_at',
+        'changed_at',
     ];
 
     protected $casts = [
@@ -34,6 +36,8 @@ class Ticket extends Model
         'price' => 'decimal:0',
         'baggage_weight' => 'integer',
         'baggage_price' => 'decimal:0',
+        'cancelled_at' => 'datetime',
+        'changed_at' => 'datetime',
     ];
 
     public function booking()

@@ -52,6 +52,15 @@ class FlightSearchController extends Controller
     {
         /*
         |--------------------------------------------------------------------------
+        | LẤY NGÀY HIỆN TẠI THEO GIỜ VIỆT NAM
+        |--------------------------------------------------------------------------
+        */
+
+        $today = now(Flight::TIMEZONE)
+            ->toDateString();
+
+        /*
+        |--------------------------------------------------------------------------
         | KIỂM TRA DỮ LIỆU NHẬP
         |--------------------------------------------------------------------------
         */
@@ -77,6 +86,7 @@ class FlightSearchController extends Controller
                 'flight_date' => [
                     'required',
                     'date',
+                    'after_or_equal:' . $today,
                 ],
 
                 'return_date' => [
@@ -126,6 +136,9 @@ class FlightSearchController extends Controller
 
                 'flight_date.date'
                     => 'Ngày đi không hợp lệ.',
+
+                'flight_date.after_or_equal'
+                    => 'Ngày đi không được nhỏ hơn ngày hiện tại.',
 
                 'return_date.required_if'
                     => 'Vui lòng chọn ngày về khi đặt vé khứ hồi.',
@@ -197,6 +210,13 @@ class FlightSearchController extends Controller
                 'status',
                 'open'
             )
+
+            /*
+             * Chỉ lấy chuyến bay còn thời gian đặt vé.
+             * Đóng đặt vé trước giờ khởi hành 60 phút.
+             */
+            ->withinBookingTime()
+
             ->orderBy(
                 'departure_time'
             )
@@ -233,6 +253,12 @@ class FlightSearchController extends Controller
                     'status',
                     'open'
                 )
+
+                /*
+                 * Kiểm tra thời gian đặt vé chiều về.
+                 */
+                ->withinBookingTime()
+
                 ->orderBy(
                     'departure_time'
                 )

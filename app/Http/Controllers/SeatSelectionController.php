@@ -77,6 +77,74 @@ class SeatSelectionController extends Controller
             && $flight->flight_date->format('Y-m-d') === $date;
     }
 
+
+    /*
+    |--------------------------------------------------------------------------
+    | KIỂM TRA THỜI GIAN CHUYẾN BAY KHỨ HỒI
+    |--------------------------------------------------------------------------
+    |
+    | Kiểm tra chiều đi còn thời gian đặt vé.
+    | Chiều về phải khởi hành sau khi chiều đi đến nơi.
+    |
+    */
+
+    private function returnFlightError(
+        Flight $flight,
+        string $tripType,
+        string $leg
+    ): ?string {
+        if (
+            $tripType !== 'round_trip'
+            || $leg !== 'return'
+        ) {
+            return null;
+        }
+
+        $outboundFlightId = session(
+            'booking.outbound.flight_id'
+        );
+
+        if (!$outboundFlightId) {
+            return 'Vui lòng chọn chuyến bay chiều đi trước.';
+        }
+
+        $outboundFlight = Flight::find(
+            $outboundFlightId
+        );
+
+        if (!$outboundFlight) {
+            return 'Chuyến bay chiều đi không còn tồn tại.';
+        }
+
+        if (!$this->validTripFlight(
+            $outboundFlight,
+            'round_trip',
+            'outbound'
+        )) {
+            return 'Chuyến bay chiều đi không thuộc hành trình đã tìm kiếm.';
+        }
+
+        if ($outboundFlight->status !== 'open') {
+            return 'Chuyến bay chiều đi hiện không mở bán.';
+        }
+
+        if (!$outboundFlight->isWithinBookingTime()) {
+            return 'Chuyến bay chiều đi đã hết thời gian đặt vé. Vui lòng tìm lại chuyến bay.';
+        }
+
+        if (
+            $flight->departureDateTime()
+                ->lte(
+                    $outboundFlight->arrivalDateTime()
+                )
+        ) {
+            return 'Thời gian khởi hành chiều về phải sau thời gian đến của chuyến bay chiều đi.';
+        }
+
+        return null;
+    }
+
+
     /**
      * Hiển thị sơ đồ ghế của chặng đang chọn.
      */
@@ -97,6 +165,21 @@ class SeatSelectionController extends Controller
                 );
         }
 
+        /*
+        |--------------------------------------------------------------------------
+        | KIỂM TRA THỜI GIAN ĐẶT VÉ
+        |--------------------------------------------------------------------------
+        */
+
+        if (!$flight->isWithinBookingTime()) {
+            return redirect()
+                ->route('flights.search.form')
+                ->with(
+                    'error',
+                    'Chuyến bay đã hết thời gian đặt vé. Hệ thống đóng đặt vé trước giờ khởi hành 60 phút.'
+                );
+        }
+
         [$tripType, $leg] = $this->tripLeg(
             $request->query('leg')
         );
@@ -111,6 +194,27 @@ class SeatSelectionController extends Controller
                 ->with(
                     'error',
                     'Chuyến bay không thuộc hành trình đã tìm kiếm.'
+                );
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | KIỂM TRA THỜI GIAN CHIỀU ĐI VÀ CHIỀU VỀ
+        |--------------------------------------------------------------------------
+        */
+
+        $returnError = $this->returnFlightError(
+            $flight,
+            $tripType,
+            $leg
+        );
+
+        if ($returnError !== null) {
+            return redirect()
+                ->route('flights.search.form')
+                ->with(
+                    'error',
+                    $returnError
                 );
         }
 
@@ -226,6 +330,25 @@ class SeatSelectionController extends Controller
                 );
         }
 
+        /*
+        |--------------------------------------------------------------------------
+        | KIỂM TRA LẠI THỜI GIAN KHI XÁC NHẬN GHẾ
+        |--------------------------------------------------------------------------
+        |
+        | Tránh trường hợp khách hàng mở trang chọn ghế
+        | trước giờ đóng đặt vé nhưng xác nhận sau hạn.
+        |
+        */
+
+        if (!$flight->isWithinBookingTime()) {
+            return redirect()
+                ->route('flights.search.form')
+                ->with(
+                    'error',
+                    'Chuyến bay đã hết thời gian đặt vé. Vui lòng chọn chuyến bay khác.'
+                );
+        }
+
         [$tripType, $leg] = $this->tripLeg(
             $validated['leg'] ?? null
         );
@@ -250,6 +373,27 @@ class SeatSelectionController extends Controller
                 ->with(
                     'error',
                     'Chuyến bay không thuộc hành trình đã tìm kiếm.'
+                );
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | KIỂM TRA LẠI THỜI GIAN KHỨ HỒI
+        |--------------------------------------------------------------------------
+        */
+
+        $returnError = $this->returnFlightError(
+            $flight,
+            $tripType,
+            $leg
+        );
+
+        if ($returnError !== null) {
+            return redirect()
+                ->route('flights.search.form')
+                ->with(
+                    'error',
+                    $returnError
                 );
         }
 
@@ -392,10 +536,38 @@ class SeatSelectionController extends Controller
                     'status',
                     'open'
                 )
+
+                /*
+                 * Chỉ hiển thị chiều về còn thời gian đặt vé.
+                 */
+                ->withinBookingTime()
+
                 ->orderBy(
                     'departure_time'
                 )
                 ->get();
+
+            /*
+            |--------------------------------------------------------------------------
+            | LỌC THỜI GIAN CHUYẾN VỀ
+            |--------------------------------------------------------------------------
+            |
+            | Chiều về phải khởi hành sau khi
+            | chuyến đi đã đến sân bay đích.
+            |
+            */
+
+            $outboundArrival = $flight->arrivalDateTime();
+
+            $returnFlights = $returnFlights
+                ->filter(function ($returnFlight) use ($outboundArrival) {
+
+                    return $returnFlight
+                        ->departureDateTime()
+                        ->gt($outboundArrival);
+
+                })
+                ->values();
 
             /*
              * Giữ biến $seat để tương thích

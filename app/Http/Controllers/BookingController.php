@@ -18,21 +18,12 @@ use Illuminate\Support\Str;
 
 class BookingController extends Controller
 {
-    private const HOLD_MINUTES = 15;
+    private const HOLD_MINUTES = Flight::BOOKING_HOLD_MINUTES;
 
     /*
     |--------------------------------------------------------------------------
     | LẤY PHÍ ĐỔI VÉ TỪ CÀI ĐẶT ADMIN
     |--------------------------------------------------------------------------
-    |
-    | Bảng: settings
-    | Khóa: change_ticket_fee
-    |
-    | Ví dụ Admin lưu 10000:
-    | Phí đổi vé sẽ là 10.000 đồng.
-    |
-    | Không sử dụng mức phí 100.000 cố định.
-    |
     */
 
     private function getChangeFee(): int
@@ -52,6 +43,35 @@ class BookingController extends Controller
         }
 
         return (int) round((float) $value);
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | LẤY TỶ LỆ HOÀN TIỀN TỪ CÀI ĐẶT ADMIN
+    |--------------------------------------------------------------------------
+    */
+
+    private function getRefundPercentage(): float
+    {
+        $value = DB::table('settings')
+            ->where('key', 'refund_percentage')
+            ->value('value');
+
+        if ($value === null) {
+            return 60.0;
+        }
+
+        if (
+            !is_numeric($value)
+            || (float) $value < 0
+            || (float) $value > 100
+        ) {
+            throw new \RuntimeException(
+                'Tỷ lệ hoàn tiền chưa được Admin cấu hình hợp lệ.'
+            );
+        }
+
+        return (float) $value;
     }
 
     /*
@@ -118,13 +138,6 @@ class BookingController extends Controller
     |--------------------------------------------------------------------------
     | KIỂM TRA GÓI HÀNH LÝ
     |--------------------------------------------------------------------------
-    |
-    | Không mua thêm hành lý:
-    | package_id = null, '', hoặc '0'.
-    |
-    | Có mua thêm:
-    | Lấy giá và trọng lượng trực tiếp từ database.
-    |
     */
 
     private function resolveBaggagePackage(array $bag): array
@@ -462,6 +475,27 @@ class BookingController extends Controller
                                 'Chuyến bay không còn mở bán.'
                             );
                         }
+
+                        if (!$flights[$legIndex]->isWithinBookingTime()) {
+                            throw new \RuntimeException(
+                                'Chuyến bay đã hết thời gian đặt vé. Hệ thống đóng đặt vé trước giờ khởi hành 60 phút.'
+                            );
+                        }
+                    }
+
+                    /*
+                     * Kiểm tra thứ tự thời gian khứ hồi.
+                     */
+
+                    if (
+                        $tripType === 'round_trip'
+                        && $flights[1]->departureDateTime()->lte(
+                            $flights[0]->arrivalDateTime()
+                        )
+                    ) {
+                        throw new \RuntimeException(
+                            'Chuyến về phải khởi hành sau khi chuyến đi đến nơi.'
+                        );
                     }
 
                     /*
@@ -592,6 +626,32 @@ class BookingController extends Controller
                     }
 
                     /*
+                     * Tính hạn giữ chỗ thực tế.
+                     * Giữ chỗ tối đa 30 phút.
+                     * Không vượt quá thời gian đóng đặt vé.
+                     */
+
+                    $now = now(Flight::TIMEZONE);
+
+                    $expiresAt = $now->copy()
+                        ->addMinutes(self::HOLD_MINUTES);
+
+                    foreach ($flights as $selectedFlight) {
+                        $closesAt =
+                            $selectedFlight->bookingClosesAt();
+
+                        if ($now->gte($closesAt)) {
+                            throw new \RuntimeException(
+                                'Chuyến bay đã hết thời gian đặt vé.'
+                            );
+                        }
+
+                        if ($closesAt->lt($expiresAt)) {
+                            $expiresAt = $closesAt;
+                        }
+                    }
+
+                    /*
                      * Tạo một đơn chung cho tất cả hành khách.
                      */
 
@@ -602,9 +662,9 @@ class BookingController extends Controller
                         'total_amount' => $totalAmount,
                         'booking_status' => 'pending',
                         'payment_status' => 'unpaid',
-                        'expires_at' => now()->addMinutes(
-                            self::HOLD_MINUTES
-                        ),
+                        'expires_at' => $expiresAt
+                            ->copy()
+                            ->setTimezone(config('app.timezone')),
                     ]);
 
                     /*
@@ -737,7 +797,7 @@ class BookingController extends Controller
                 ->route('flights.search.form')
                 ->with(
                     'error',
-                    'Thời gian giữ ghế 15 phút đã hết. Ghế đã được giải phóng, vui lòng đặt vé lại.'
+                    'Thời gian giữ ghế đã hết. Ghế đã được giải phóng, vui lòng đặt vé lại.'
                 );
         }
 
@@ -759,7 +819,7 @@ class BookingController extends Controller
     | THANH TOÁN BẰNG ẢNH HÓA ĐƠN OCR
     |--------------------------------------------------------------------------
     |
-    | Giữ nguyên chức năng đọc ảnh hóa đơn bằng Python.
+    | GIỮ NGUYÊN CHỨC NĂNG ĐỌC ẢNH HÓA ĐƠN.
     |
     */
 
@@ -821,7 +881,7 @@ class BookingController extends Controller
                 ->route('flights.search.form')
                 ->with(
                     'error',
-                    'Thời gian giữ ghế 15 phút đã hết. Ghế đã được giải phóng.'
+                    'Thời gian giữ ghế đã hết. Ghế đã được giải phóng.'
                 );
         }
 
@@ -1118,13 +1178,17 @@ class BookingController extends Controller
                         );
                     }
 
+                    /*
+                     * Kiểm tra lại hạn sau khi OCR hoàn tất.
+                     */
+
                     if (
                         $this->isBookingExpired(
                             $lockedBooking
                         )
                     ) {
                         throw new \Exception(
-                            'Thời gian giữ ghế 15 phút đã hết.'
+                            'Thời gian giữ ghế đã hết.'
                         );
                     }
 
@@ -1388,6 +1452,7 @@ class BookingController extends Controller
                                 $candidate = trim(
                                     $lines[$next]
                                 );
+
                                 break;
                             }
                         }
@@ -1562,11 +1627,7 @@ class BookingController extends Controller
             )
             ->where('status', 'open')
             ->where('id', '!=', $ticket->flight_id)
-            ->whereDate(
-                'flight_date',
-                '>=',
-                now()->toDateString()
-            )
+            ->withinBookingTime()
             ->whereHas(
                 'flightSeats',
                 function ($query) {
@@ -1613,9 +1674,7 @@ class BookingController extends Controller
                 !== $ticket->flight->arrival_airport_id
             || $flight->status !== 'open'
             || $flight->id === $ticket->flight_id
-            || $flight->flight_date->isBefore(
-                now()->startOfDay()
-            )
+            || !$flight->isWithinBookingTime()
         ) {
             return redirect()
                 ->route(
@@ -1624,7 +1683,7 @@ class BookingController extends Controller
                 )
                 ->with(
                     'error',
-                    'Chuyến bay mới không hợp lệ.'
+                    'Chuyến bay mới không hợp lệ hoặc đã hết thời gian đặt vé.'
                 );
         }
 
@@ -1659,10 +1718,6 @@ class BookingController extends Controller
     |--------------------------------------------------------------------------
     | XÁC NHẬN ĐỔI VÉ
     |--------------------------------------------------------------------------
-    |
-    | Đã sửa:
-    | Lấy phí đổi vé từ cài đặt của Admin.
-    |
     */
 
     public function changeConfirm(
@@ -1698,6 +1753,18 @@ class BookingController extends Controller
         )
             ->where('status', 'open')
             ->firstOrFail();
+
+        if (!$flight->isWithinBookingTime()) {
+            return redirect()
+                ->route(
+                    'ticket.change.flight',
+                    $ticket->id
+                )
+                ->with(
+                    'error',
+                    'Chuyến bay mới đã hết thời gian đặt vé.'
+                );
+        }
 
         $seat = FlightSeat::where(
             'id',
@@ -1743,7 +1810,7 @@ class BookingController extends Controller
         );
 
         /*
-         * SỬA: Lấy phí đổi vé Admin đã thiết lập.
+         * Lấy phí đổi vé Admin đã thiết lập.
          */
 
         try {
@@ -1805,11 +1872,7 @@ class BookingController extends Controller
     | THANH TOÁN ĐỔI CHUYẾN BAY
     |--------------------------------------------------------------------------
     |
-    | Đã sửa:
-    | Đọc lại phí đổi vé Admin để tránh sử dụng
-    | mức giá cũ trong session.
-    |
-    | Giữ nguyên quy trình xác nhận đổi vé hiện tại.
+    | Bổ sung lưu lịch sử đổi vé.
     |
     */
 
@@ -1868,6 +1931,20 @@ class BookingController extends Controller
                     }
 
                     /*
+                     * Kiểm tra thời gian chuyến bay cũ.
+                     */
+
+                    if (
+                        $lockedTicket->flight
+                            ->departureDateTime()
+                            ->lte(now(Flight::TIMEZONE))
+                    ) {
+                        throw new \Exception(
+                            'Chuyến bay cũ đã đến giờ khởi hành.'
+                        );
+                    }
+
+                    /*
                      * Chuyến bay mới.
                      */
 
@@ -1881,6 +1958,12 @@ class BookingController extends Controller
                     if (!$newFlight) {
                         throw new \Exception(
                             'Chuyến bay mới không còn mở bán.'
+                        );
+                    }
+
+                    if (!$newFlight->isWithinBookingTime()) {
+                        throw new \Exception(
+                            'Chuyến bay mới đã hết thời gian đặt vé.'
                         );
                     }
 
@@ -1932,7 +2015,6 @@ class BookingController extends Controller
                     );
 
                     /*
-                     * SỬA: Không dùng CHANGE_FEE = 100000.
                      * Lấy phí mới nhất từ cài đặt Admin.
                      */
 
@@ -1956,6 +2038,21 @@ class BookingController extends Controller
                     }
 
                     /*
+                     * Kiểm tra lại thời gian ngay trước khi đổi ghế.
+                     */
+
+                    if (
+                        !$newFlight->isWithinBookingTime()
+                        || $lockedTicket->flight
+                            ->departureDateTime()
+                            ->lte(now(Flight::TIMEZONE))
+                    ) {
+                        throw new \Exception(
+                            'Đã hết thời gian thực hiện đổi chuyến bay.'
+                        );
+                    }
+
+                    /*
                      * Đánh dấu ghế mới đã đặt.
                      */
 
@@ -1968,10 +2065,60 @@ class BookingController extends Controller
                     );
 
                     /*
+                    |--------------------------------------------------------------------------
+                    | BỔ SUNG LƯU LỊCH SỬ ĐỔI VÉ VÀO CSDL
+                    |--------------------------------------------------------------------------
+                    */
+
+                    $changedAt = now();
+
+                    DB::table('ticket_change_histories')->insert([
+                        'ticket_id' =>
+                            $lockedTicket->id,
+
+                        'old_flight_id' =>
+                            $lockedTicket->flight_id,
+
+                        'new_flight_id' =>
+                            $newFlight->id,
+
+                        'old_flight_seat_id' =>
+                            $lockedTicket->flight_seat_id,
+
+                        'new_flight_seat_id' =>
+                            $newSeat->id,
+
+                        'old_price' =>
+                            $oldPrice,
+
+                        'new_price' =>
+                            $newPrice,
+
+                        'change_fee' =>
+                            $changeFee,
+
+                        'price_difference' =>
+                            $fareDifference,
+
+                        'amount_to_pay' =>
+                            $amountToPay,
+
+                        'changed_at' =>
+                            $changedAt,
+
+                        'created_at' =>
+                            $changedAt,
+
+                        'updated_at' =>
+                            $changedAt,
+                    ]);
+
+                    /*
                      * Chỉ cập nhật đúng vé đang đổi.
                      */
 
                     $lockedTicket->update([
+                        'changed_at' => $changedAt,
                         'flight_id' => $newFlight->id,
                         'flight_seat_id' => $newSeat->id,
                         'seat_class' => $newSeat->seat_class,
@@ -2063,7 +2210,7 @@ class BookingController extends Controller
     | HIỂN THỊ TRANG HỦY VÉ
     |--------------------------------------------------------------------------
     |
-    | Giữ nguyên cơ chế hủy trực tiếp.
+    | Lấy tỷ lệ hoàn tiền theo cài đặt Admin.
     | Admin chỉ xác nhận hoàn tiền.
     |
     */
@@ -2097,24 +2244,38 @@ class BookingController extends Controller
         }
 
         if (
-            $ticket->flight->flight_date->isBefore(
-                now()->startOfDay()
-            )
+            $ticket->flight
+                ->departureDateTime()
+                ->lte(now(Flight::TIMEZONE))
         ) {
             return redirect()
                 ->route('tickets.mine')
                 ->with(
                     'error',
-                    'Không thể hủy vé của chuyến bay đã qua ngày khởi hành.'
+                    'Không thể hủy vé của chuyến bay đã đến giờ khởi hành.'
                 );
         }
 
         /*
-         * Tỷ lệ hoàn tiền hiện tại của controller.
-         * Phần này giữ theo file gốc bạn gửi.
+         * Lấy tỷ lệ hoàn tiền từ cài đặt Admin.
          */
 
-        $refundPercentage = 60;
+        try {
+            $refundPercentage =
+                $this->getRefundPercentage();
+
+        } catch (\RuntimeException $e) {
+            return redirect()
+                ->route('tickets.mine')
+                ->with(
+                    'error',
+                    $e->getMessage()
+                );
+        }
+
+        /*
+         * Tính số tiền được hoàn.
+         */
 
         $refundAmount = round(
             (float) $ticket->price
@@ -2136,6 +2297,11 @@ class BookingController extends Controller
     |--------------------------------------------------------------------------
     | GỬI YÊU CẦU HỦY VÉ VÀ HOÀN TIỀN
     |--------------------------------------------------------------------------
+    |
+    | Lưu thời gian hủy vé.
+    | Lưu thời gian yêu cầu hoàn tiền.
+    | Tính tiền hoàn theo tỷ lệ Admin thiết lập.
+    |
     */
 
     public function submitCancellation(
@@ -2216,21 +2382,30 @@ class BookingController extends Controller
                     )->firstOrFail();
 
                     if (
-                        $flight->flight_date->isBefore(
-                            now()->startOfDay()
-                        )
+                        $flight->departureDateTime()
+                            ->lte(now(Flight::TIMEZONE))
                     ) {
                         throw new \Exception(
-                            'Không thể hủy vé của chuyến bay đã qua ngày khởi hành.'
+                            'Không thể hủy vé của chuyến bay đã đến giờ khởi hành.'
                         );
                     }
 
                     /*
-                     * Giữ nguyên cách tính hoàn tiền cũ.
+                     * Lấy tỷ lệ hoàn tiền mới nhất
+                     * từ cài đặt của Admin.
+                     */
+
+                    $refundPercentage =
+                        $this->getRefundPercentage();
+
+                    /*
+                     * Tính số tiền được hoàn theo giá vé.
                      */
 
                     $refundAmount = round(
-                        (float) $lockedTicket->price * 0.6
+                        (float) $lockedTicket->price
+                        * $refundPercentage
+                        / 100
                     );
 
                     /*
@@ -2247,21 +2422,38 @@ class BookingController extends Controller
                         ]);
 
                     /*
-                     * Đánh dấu vé đã hủy.
-                     */
+                    |--------------------------------------------------------------------------
+                    | LƯU TRẠNG THÁI VÀ THỜI GIAN HỦY VÉ
+                    |--------------------------------------------------------------------------
+                    */
+
+                    $cancelledAt = now();
 
                     Ticket::where(
                         'id',
                         $lockedTicket->id
                     )->update([
-                        'ticket_status' => 'cancelled',
-                        'refund_amount' => $refundAmount,
+                        'ticket_status' =>
+                            'cancelled',
+
+                        'cancelled_at' =>
+                            $cancelledAt,
+
+                        'refund_requested_at' =>
+                            $cancelledAt,
+
+                        'refund_amount' =>
+                            $refundAmount,
+
                         'refund_status' =>
                             'waiting_confirmation',
+
                         'refund_bank_name' =>
                             $validated['refund_bank_name'],
+
                         'refund_account_number' =>
                             $validated['refund_account_number'],
+
                         'refund_account_name' =>
                             $validated['refund_account_name'],
                     ]);
@@ -2360,13 +2552,13 @@ class BookingController extends Controller
         }
 
         if (
-            $ticket->flight->flight_date->isBefore(
-                now()->startOfDay()
-            )
+            $ticket->flight
+                ->departureDateTime()
+                ->lte(now(Flight::TIMEZONE))
         ) {
             abort(
                 403,
-                'Không thể đổi chuyến bay đã qua ngày khởi hành.'
+                'Không thể đổi chuyến bay đã đến giờ khởi hành.'
             );
         }
     }
@@ -2388,13 +2580,43 @@ class BookingController extends Controller
             return false;
         }
 
-        return $booking->expires_at->isPast();
+        if ($booking->expires_at->lte(now())) {
+            return true;
+        }
+
+        /*
+         * Kiểm tra thêm thời gian đóng đặt vé.
+         * Áp dụng khi ngày giờ chuyến bay thay đổi.
+         */
+
+        if (
+            $booking->payment_status === 'unpaid'
+            && $booking->booking_status === 'pending'
+        ) {
+            $booking->loadMissing([
+                'tickets.flight',
+            ]);
+
+            foreach ($booking->tickets as $ticket) {
+                if (
+                    $ticket->flight
+                    && !$ticket->flight->isWithinBookingTime()
+                ) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     /*
     |--------------------------------------------------------------------------
-    | TỰ ĐỘNG HỦY ĐƠN SAU 15 PHÚT
+    | TỰ ĐỘNG HỦY ĐƠN KHI HẾT HẠN GIỮ GHẾ
     |--------------------------------------------------------------------------
+    |
+    | Bổ sung lưu thời gian hủy vé.
+    |
     */
 
     private function cancelExpiredBookingById(
@@ -2448,6 +2670,21 @@ class BookingController extends Controller
                 }
 
                 /*
+                 * Lưu thời gian hủy vé.
+                 * Không ghi đè thời gian hủy đã có.
+                 */
+
+                Ticket::where(
+                    'booking_id',
+                    $booking->id
+                )
+                    ->whereNull('cancelled_at')
+                    ->where('ticket_status', '!=', 'cancelled')
+                    ->update([
+                        'cancelled_at' => now(),
+                    ]);
+
+                /*
                  * Hủy toàn bộ vé.
                  */
 
@@ -2477,11 +2714,12 @@ class BookingController extends Controller
                         'ticket_id' =>
                             $tickets->first()?->id,
                         'sender_id' => $booking->user_id,
-                        'title' => 'Đơn đã tự động hủy',
+                        'title' =>
+                            'Đơn đã tự động hủy',
                         'message' =>
                             'Đơn '
                             . $booking->booking_code
-                            . ' đã bị hủy do quá 15 phút chưa thanh toán.',
+                            . ' đã bị hủy do hết hạn giữ ghế mà chưa thanh toán.',
                         'status' => 'unread',
                     ]);
                 }
@@ -2534,16 +2772,24 @@ class BookingController extends Controller
                 $passenger['full_name'],
             'date_of_birth' =>
                 $passenger['date_of_birth'],
-            'gender' => $passenger['gender'],
+            'gender' =>
+                $passenger['gender'],
             'identity_number' =>
                 $passenger['identity_number'],
-            'phone' => $passenger['phone'],
-            'email' => $passenger['email'],
-            'price' => $ticketPrice,
-            'baggage_weight' => $baggageWeight,
-            'baggage_price' => $baggagePrice,
-            'ticket_status' => 'pending',
-            'face_image' => $faceImage,
+            'phone' =>
+                $passenger['phone'],
+            'email' =>
+                $passenger['email'],
+            'price' =>
+                $ticketPrice,
+            'baggage_weight' =>
+                $baggageWeight,
+            'baggage_price' =>
+                $baggagePrice,
+            'ticket_status' =>
+                'pending',
+            'face_image' =>
+                $faceImage,
             'cccd_image' =>
                 $passenger['cccd_image'],
         ]);

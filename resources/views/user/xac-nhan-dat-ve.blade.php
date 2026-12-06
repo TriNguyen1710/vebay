@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xác nhận đặt vé - SkyGo</title>
+    <title>Xác nhận đặt vé - Vietjet</title>
 
     <style>
         * {
@@ -1010,7 +1010,7 @@
     <nav class="navbar">
 
         <a href="{{ route('trang-chu') }}" class="logo">
-            Sky<span>Go</span>
+            Viet<span>jet</span>
         </a>
 
         <div class="nav-menu">

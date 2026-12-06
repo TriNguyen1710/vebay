@@ -811,7 +811,7 @@
 
     {{-- THANH TIẾN TRÌNH --}}
 
-    <div class="steps">
+    <!-- <div class="steps">
 
         <div class="step done">
             <div class="step-number">1</div>
@@ -853,7 +853,7 @@
             <div class="step-text">Thanh toán</div>
         </div>
 
-    </div>
+    </div> -->
 
     {{-- THÔNG TIN HÀNH TRÌNH --}}
 

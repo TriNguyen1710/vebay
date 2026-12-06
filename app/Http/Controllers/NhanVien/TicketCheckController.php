@@ -11,9 +11,74 @@ use Illuminate\Support\Facades\Auth;
 
 class TicketCheckController extends Controller
 {
+    /*
+    |--------------------------------------------------------------------------
+    | KIỂM TRA THỜI GIAN CHECK-IN
+    |--------------------------------------------------------------------------
+    */
+
+    private function checkInTimeError(Ticket $ticket): ?string
+    {
+        $ticket->loadMissing(['booking', 'flight']);
+
+        if (!$ticket->flight) {
+            return 'Không tìm thấy thông tin chuyến bay.';
+        }
+
+        if (
+            !$ticket->booking
+            || $ticket->booking->payment_status !== 'paid'
+            || $ticket->booking->booking_status !== 'confirmed'
+        ) {
+            return 'Đơn đặt vé chưa đủ điều kiện check-in.';
+        }
+
+        if ($ticket->flight->status === 'cancelled') {
+            return 'Chuyến bay đã bị hủy. Không thể check-in.';
+        }
+
+        if ($ticket->flight->status === 'completed') {
+            return 'Chuyến bay đã hoàn thành. Không thể check-in.';
+        }
+
+        $now = now(Flight::TIMEZONE);
+
+        $departureAt = $ticket->flight->departureDateTime();
+
+        $opensAt = $ticket->flight->checkInOpensAt();
+
+        $closesAt = $ticket->flight->checkInClosesAt();
+
+        if ($now->gte($departureAt)) {
+            return 'Chuyến bay đã đến giờ khởi hành. Không thể check-in.';
+        }
+
+        if ($now->gte($closesAt)) {
+            return 'Đã quá hạn check-in. Thời gian đóng check-in là '
+                . $closesAt->format('H:i - d/m/Y')
+                . '.';
+        }
+
+        if ($now->lt($opensAt)) {
+            return 'Chưa đến thời gian mở check-in. Check-in bắt đầu lúc '
+                . $opensAt->format('H:i - d/m/Y')
+                . '.';
+        }
+
+        return null;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | TRA CỨU VÉ THEO NGÀY BAY HIỆN TẠI
+    |--------------------------------------------------------------------------
+    */
+
     public function index()
     {
         $keyword = '';
+
+        $flightDate = now(Flight::TIMEZONE)->toDateString();
 
         $tickets = Ticket::with([
             'booking',
@@ -26,19 +91,37 @@ class TicketCheckController extends Controller
                 $query->where('payment_status', 'paid');
             })
             ->whereIn('ticket_status', ['active', 'used'])
+            ->whereHas('flight', function ($query) use ($flightDate) {
+                $query->whereDate('flight_date', $flightDate);
+            })
             ->orderByDesc('created_at')
             ->get();
 
         return view(
             'nhanvien.tra-cuu-ve',
-            compact('tickets', 'keyword')
+            compact('tickets', 'keyword', 'flightDate')
         );
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | TÌM KIẾM VÀ LỌC VÉ
+    |--------------------------------------------------------------------------
+    */
+
     public function search(Request $request)
     {
+        $request->validate([
+            'flight_date' => ['nullable', 'date_format:Y-m-d'],
+        ]);
+
         $keyword = trim(
             (string) $request->input('keyword', '')
+        );
+
+        $flightDate = $request->input(
+            'flight_date',
+            now(Flight::TIMEZONE)->toDateString()
         );
 
         $query = Ticket::with([
@@ -56,6 +139,27 @@ class TicketCheckController extends Controller
             })
             ->whereIn('ticket_status', ['active', 'used']);
 
+        /*
+         * Lọc theo ngày khởi hành chuyến bay.
+         */
+
+        if ($flightDate) {
+            $query->whereHas(
+                'flight',
+                function ($flightQuery) use ($flightDate) {
+                    $flightQuery->whereDate(
+                        'flight_date',
+                        $flightDate
+                    );
+                }
+            );
+        }
+
+        /*
+         * Giữ nguyên tìm kiếm theo mã vé,
+         * tên hành khách, CCCD và mã đặt vé.
+         */
+
         if ($keyword !== '') {
             $query->where(function ($subQuery) use ($keyword) {
                 $subQuery
@@ -93,17 +197,39 @@ class TicketCheckController extends Controller
 
         return view(
             'nhanvien.tra-cuu-ve',
-            compact('tickets', 'keyword')
+            compact('tickets', 'keyword', 'flightDate')
         );
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | DANH SÁCH HÀNH KHÁCH CHƯA KIỂM TRA
+    |--------------------------------------------------------------------------
+    |
+    | Mặc định hiển thị hành khách có chuyến bay hôm nay.
+    |
+    | Cho phép lọc theo ngày khác hoặc tất cả ngày.
+    |
+    | Giữ nguyên tìm kiếm và lọc theo chuyến bay.
+    |
+    */
+
     public function uncheckedPassengers(Request $request)
     {
+        $request->validate([
+            'flight_date' => ['nullable', 'date_format:Y-m-d'],
+        ]);
+
         $keyword = trim(
             (string) $request->input('keyword', '')
         );
 
         $flightId = $request->input('flight_id');
+
+        $flightDate = $request->input(
+            'flight_date',
+            now(Flight::TIMEZONE)->toDateString()
+        );
 
         $query = Ticket::with([
             'booking.user',
@@ -119,6 +245,30 @@ class TicketCheckController extends Controller
                     'paid'
                 );
             });
+
+        /*
+        |--------------------------------------------------------------------------
+        | LỌC THEO NGÀY BAY
+        |--------------------------------------------------------------------------
+        */
+
+        if ($flightDate) {
+            $query->whereHas(
+                'flight',
+                function ($flightQuery) use ($flightDate) {
+                    $flightQuery->whereDate(
+                        'flight_date',
+                        $flightDate
+                    );
+                }
+            );
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | TÌM KIẾM HÀNH KHÁCH
+        |--------------------------------------------------------------------------
+        */
 
         if ($keyword !== '') {
             $query->where(function ($subQuery) use ($keyword) {
@@ -151,6 +301,12 @@ class TicketCheckController extends Controller
             });
         }
 
+        /*
+        |--------------------------------------------------------------------------
+        | LỌC THEO CHUYẾN BAY
+        |--------------------------------------------------------------------------
+        */
+
         if ($flightId) {
             $query->where(
                 'flight_id',
@@ -161,6 +317,11 @@ class TicketCheckController extends Controller
         $tickets = $query
             ->orderByDesc('created_at')
             ->get();
+
+        /*
+         * Giữ danh sách tất cả chuyến bay để
+         * giao diện có thể lọc theo ngày được chọn.
+         */
 
         $flights = Flight::with([
             'departureAirport',
@@ -175,10 +336,28 @@ class TicketCheckController extends Controller
                 'tickets',
                 'flights',
                 'keyword',
-                'flightId'
+                'flightId',
+                'flightDate'
             )
         );
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | DANH SÁCH CHUYẾN BAY
+    |--------------------------------------------------------------------------
+    |
+    | Mặc định hiển thị chuyến bay ngày hiện tại.
+    |
+    | Giữ nguyên bộ lọc:
+    | - Mã chuyến bay
+    | - Sân bay
+    | - Thành phố
+    | - Ngày bay
+    | - Trạng thái
+    | - Khoảng thời gian
+    |
+    */
 
     public function flights(Request $request)
     {
@@ -246,6 +425,10 @@ class TicketCheckController extends Controller
             });
         }
 
+        /*
+         * Lọc theo trạng thái chuyến bay.
+         */
+
         if ($status) {
             $query->where(
                 'status',
@@ -253,12 +436,20 @@ class TicketCheckController extends Controller
             );
         }
 
+        /*
+         * Lọc theo ngày khởi hành.
+         */
+
         if ($flightDate) {
             $query->whereDate(
                 'flight_date',
                 $flightDate
             );
         }
+
+        /*
+         * Lọc theo buổi sáng, chiều và tối.
+         */
 
         if ($timePeriod === 'morning') {
             $query
@@ -304,6 +495,12 @@ class TicketCheckController extends Controller
             ->orderBy('flight_date')
             ->orderBy('departure_time')
             ->get();
+
+        /*
+        |--------------------------------------------------------------------------
+        | THỐNG KÊ GHẾ VÀ HÀNH KHÁCH THEO CHUYẾN BAY
+        |--------------------------------------------------------------------------
+        */
 
         foreach ($flights as $flight) {
             $flight->total_seats_count =
@@ -363,7 +560,11 @@ class TicketCheckController extends Controller
                     false
                 );
 
-            if ($departureDateTime->isPast()) {
+            /*
+             * Cảnh báo thời gian khởi hành.
+             */
+
+            if ($departureDateTime->lte($now)) {
                 $flight->time_warning = 'departed';
             } elseif (
                 $flight->minutes_until_departure <= 60
@@ -389,6 +590,12 @@ class TicketCheckController extends Controller
             )
         );
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | DANH SÁCH HÀNH KHÁCH THEO CHUYẾN BAY
+    |--------------------------------------------------------------------------
+    */
 
     public function flightPassengers(Flight $flight)
     {
@@ -431,6 +638,12 @@ class TicketCheckController extends Controller
         );
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | GIAO DIỆN NHẬN DIỆN KHUÔN MẶT
+    |--------------------------------------------------------------------------
+    */
+
     public function faceRecognition(Ticket $ticket)
     {
         $this->rememberVerificationReturnUrl($ticket);
@@ -471,6 +684,18 @@ class TicketCheckController extends Controller
                     'error',
                     'Vé hiện không ở trạng thái hoạt động.'
                 );
+        }
+
+        /*
+         * Kiểm tra thời gian trước khi mở camera.
+         */
+
+        $timeError = $this->checkInTimeError($ticket);
+
+        if ($timeError !== null) {
+            return redirect()
+                ->to($this->verificationReturnUrl($ticket))
+                ->with('error', $timeError);
         }
 
         if (!$ticket->face_image) {
@@ -533,6 +758,15 @@ class TicketCheckController extends Controller
         );
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | XÁC THỰC KHUÔN MẶT
+    |--------------------------------------------------------------------------
+    |
+    | Giữ nguyên Python, OpenCV, YuNet và SFace.
+    |
+    */
+
     public function verifyFace(
         Request $request,
         Ticket $ticket
@@ -559,6 +793,18 @@ class TicketCheckController extends Controller
                 'error',
                 'Vé hiện không ở trạng thái hoạt động.'
             );
+        }
+
+        /*
+         * Kiểm tra thời gian trước khi chạy Python.
+         */
+
+        $timeError = $this->checkInTimeError($ticket);
+
+        if ($timeError !== null) {
+            return redirect()
+                ->to($this->verificationReturnUrl($ticket))
+                ->with('error', $timeError);
         }
 
         if (!$ticket->face_image) {
@@ -630,6 +876,12 @@ class TicketCheckController extends Controller
             );
         }
 
+        /*
+        |--------------------------------------------------------------------------
+        | LƯU ẢNH TẠM THỜI
+        |--------------------------------------------------------------------------
+        */
+
         $temporaryDirectory = storage_path(
             'app/face-scans'
         );
@@ -664,6 +916,12 @@ class TicketCheckController extends Controller
             );
         }
 
+        /*
+        |--------------------------------------------------------------------------
+        | ĐƯỜNG DẪN ẢNH ĐÃ ĐĂNG KÝ
+        |--------------------------------------------------------------------------
+        */
+
         $registeredRelativePath =
             ltrim(
                 str_replace(
@@ -678,13 +936,31 @@ class TicketCheckController extends Controller
             $registeredRelativePath
         );
 
+        /*
+        |--------------------------------------------------------------------------
+        | GIỮ NGUYÊN MODEL YUNET
+        |--------------------------------------------------------------------------
+        */
+
         $detectorModel = storage_path(
             'app/face-models/face_detection_yunet_2023mar.onnx'
         );
 
+        /*
+        |--------------------------------------------------------------------------
+        | GIỮ NGUYÊN MODEL SFACE
+        |--------------------------------------------------------------------------
+        */
+
         $recognizerModel = storage_path(
             'app/face-models/face_recognition_sface_2021dec.onnx'
         );
+
+        /*
+        |--------------------------------------------------------------------------
+        | GIỮ NGUYÊN ĐƯỜNG DẪN PYTHON
+        |--------------------------------------------------------------------------
+        */
 
         $scriptPath = base_path(
             'python/face_verify.py'
@@ -738,6 +1014,12 @@ class TicketCheckController extends Controller
             );
         }
 
+        /*
+        |--------------------------------------------------------------------------
+        | THỰC THI PYTHON NHẬN DIỆN KHUÔN MẶT
+        |--------------------------------------------------------------------------
+        */
+
         $command =
             escapeshellarg($pythonPath)
             . ' '
@@ -771,6 +1053,12 @@ class TicketCheckController extends Controller
             $rawOutput,
             true
         );
+
+        /*
+        |--------------------------------------------------------------------------
+        | XỬ LÝ KẾT QUẢ NHẬN DIỆN
+        |--------------------------------------------------------------------------
+        */
 
         if (!is_array($result)) {
             return back()->with(
@@ -806,6 +1094,37 @@ class TicketCheckController extends Controller
                 );
         }
 
+        /*
+        |--------------------------------------------------------------------------
+        | KIỂM TRA LẠI THỜI GIAN SAU KHI PYTHON XỬ LÝ
+        |--------------------------------------------------------------------------
+        */
+
+        $ticket->refresh();
+
+        if ($ticket->ticket_status !== 'active') {
+            return redirect()
+                ->to($this->verificationReturnUrl($ticket))
+                ->with(
+                    'error',
+                    'Vé hiện không còn đủ điều kiện check-in.'
+                );
+        }
+
+        $timeError = $this->checkInTimeError($ticket);
+
+        if ($timeError !== null) {
+            return redirect()
+                ->to($this->verificationReturnUrl($ticket))
+                ->with('error', $timeError);
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | LƯU KẾT QUẢ XÁC THỰC VÀO SESSION
+        |--------------------------------------------------------------------------
+        */
+
         session()->put(
             'employee_face_verified_' . $ticket->id,
             [
@@ -826,6 +1145,12 @@ class TicketCheckController extends Controller
                 'Nhận diện khuôn mặt thành công.'
             );
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | XÁC NHẬN CHECK-IN BẰNG KHUÔN MẶT
+    |--------------------------------------------------------------------------
+    */
 
     public function confirm(Ticket $ticket)
     {
@@ -863,6 +1188,23 @@ class TicketCheckController extends Controller
             );
         }
 
+        /*
+         * Kiểm tra thời gian tại bước xác nhận cuối cùng.
+         */
+
+        $timeError = $this->checkInTimeError($ticket);
+
+        if ($timeError !== null) {
+
+            session()->forget(
+                'employee_face_verified_' . $ticket->id
+            );
+
+            return redirect()
+                ->to($this->verificationReturnUrl($ticket))
+                ->with('error', $timeError);
+        }
+
         $verification = session(
             'employee_face_verified_' . $ticket->id
         );
@@ -898,6 +1240,16 @@ class TicketCheckController extends Controller
                 );
         }
 
+        /*
+        |--------------------------------------------------------------------------
+        | CẬP NHẬT TRẠNG THÁI VÉ
+        |--------------------------------------------------------------------------
+        |
+        | Giữ nguyên cơ chế cập nhật trạng thái.
+        | Không thay đổi Middleware lưu lịch sử check-in.
+        |
+        */
+
         $ticket->update([
             'ticket_status' => 'used',
         ]);
@@ -915,6 +1267,12 @@ class TicketCheckController extends Controller
                 . ' thành công.'
             );
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | CHỌN PHƯƠNG THỨC XÁC THỰC
+    |--------------------------------------------------------------------------
+    */
 
     public function chooseVerification(Ticket $ticket)
     {
@@ -958,11 +1316,29 @@ class TicketCheckController extends Controller
                 );
         }
 
+        /*
+         * Chặn khi chưa mở hoặc đã đóng check-in.
+         */
+
+        $timeError = $this->checkInTimeError($ticket);
+
+        if ($timeError !== null) {
+            return redirect()
+                ->to($this->verificationReturnUrl($ticket))
+                ->with('error', $timeError);
+        }
+
         return view(
             'nhanvien.chon-cach-xac-nhan',
             compact('ticket')
         );
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | GIAO DIỆN XÁC THỰC THỦ CÔNG
+    |--------------------------------------------------------------------------
+    */
 
     public function manualVerification(Ticket $ticket)
     {
@@ -1016,6 +1392,18 @@ class TicketCheckController extends Controller
                 );
         }
 
+        /*
+         * Kiểm tra thời gian check-in.
+         */
+
+        $timeError = $this->checkInTimeError($ticket);
+
+        if ($timeError !== null) {
+            return redirect()
+                ->to($this->verificationReturnUrl($ticket))
+                ->with('error', $timeError);
+        }
+
         $verification = session(
             'employee_manual_verified_' . $ticket->id
         );
@@ -1055,6 +1443,12 @@ class TicketCheckController extends Controller
             )
         );
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | KIỂM TRA CCCD / HỘ CHIẾU
+    |--------------------------------------------------------------------------
+    */
 
     public function checkManual(
         Request $request,
@@ -1112,6 +1506,18 @@ class TicketCheckController extends Controller
                 );
         }
 
+        /*
+         * Kiểm tra giờ trước khi đối chiếu CCCD.
+         */
+
+        $timeError = $this->checkInTimeError($ticket);
+
+        if ($timeError !== null) {
+            return redirect()
+                ->to($this->verificationReturnUrl($ticket))
+                ->with('error', $timeError);
+        }
+
         $request->validate(
             [
                 'identity_number' => [
@@ -1133,6 +1539,12 @@ class TicketCheckController extends Controller
         $ticketIdentityNumber = trim(
             (string) $ticket->identity_number
         );
+
+        /*
+        |--------------------------------------------------------------------------
+        | GIỮ NGUYÊN ĐỐI CHIẾU CCCD / HỘ CHIẾU
+        |--------------------------------------------------------------------------
+        */
 
         if (
             $ticketIdentityNumber === ''
@@ -1169,6 +1581,12 @@ class TicketCheckController extends Controller
                 'Thông tin hành khách đã được tìm thấy.'
             );
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | XÁC NHẬN CHECK-IN THỦ CÔNG
+    |--------------------------------------------------------------------------
+    */
 
     public function confirmManual(Ticket $ticket)
     {
@@ -1232,6 +1650,23 @@ class TicketCheckController extends Controller
                 );
         }
 
+        /*
+         * Kiểm tra thời gian trước khi xác nhận cuối cùng.
+         */
+
+        $timeError = $this->checkInTimeError($ticket);
+
+        if ($timeError !== null) {
+
+            session()->forget(
+                'employee_manual_verified_' . $ticket->id
+            );
+
+            return redirect()
+                ->to($this->verificationReturnUrl($ticket))
+                ->with('error', $timeError);
+        }
+
         $verification = session(
             'employee_manual_verified_' . $ticket->id
         );
@@ -1273,6 +1708,12 @@ class TicketCheckController extends Controller
                 );
         }
 
+        /*
+        |--------------------------------------------------------------------------
+        | GIỮ NGUYÊN CẬP NHẬT TRẠNG THÁI VÉ
+        |--------------------------------------------------------------------------
+        */
+
         $ticket->update([
             'ticket_status' => 'used',
         ]);
@@ -1290,6 +1731,16 @@ class TicketCheckController extends Controller
                 . ' thành công.'
             );
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | GHI NHỚ TRANG QUAY LẠI SAU KHI XÁC THỰC
+    |--------------------------------------------------------------------------
+    |
+    | Giữ nguyên các trang quay lại.
+    | Giữ nguyên bộ lọc và tham số ngày bay.
+    |
+    */
 
     private function rememberVerificationReturnUrl(Ticket $ticket): void
     {
@@ -1350,6 +1801,12 @@ class TicketCheckController extends Controller
             return;
         }
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | LẤY ĐƯỜNG DẪN QUAY LẠI
+    |--------------------------------------------------------------------------
+    */
 
     private function verificationReturnUrl(Ticket $ticket): string
     {

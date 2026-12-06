@@ -553,6 +553,17 @@
             animation: none;
         }
     }
+    /* Đồng bộ vị trí thông báo và ADMIN */
+.topbar:has(> .admin-badge) > .vj-admin-notice {
+    margin-left: auto;
+    order: 1;
+}
+
+.topbar:has(> .vj-admin-notice) > .admin-badge {
+    order: 2;
+    margin-left: 10px;
+    flex-shrink: 0;
+}
 </style>
 
 {{-- ============================================= --}}

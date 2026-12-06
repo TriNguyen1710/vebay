@@ -1,15 +1,10 @@
 <!DOCTYPE html>
-
 <html lang="vi">
 
 <head>
 
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Hành khách chưa kiểm tra - Vietjet</title>
 
@@ -49,9 +44,7 @@
             text-decoration: none;
         }
 
-        button,
-        input,
-        select {
+        button, input, select {
             font-family: inherit;
         }
 
@@ -60,6 +53,8 @@
             display: grid;
             grid-template-columns: 245px 1fr;
         }
+
+        /* SIDEBAR */
 
         .sidebar {
             position: fixed;
@@ -195,6 +190,8 @@
             border-color: var(--danger);
         }
 
+        /* MAIN */
+
         .main {
             grid-column: 2;
             min-width: 0;
@@ -277,6 +274,8 @@
             background: #f6f8fa;
         }
 
+        /* ALERT */
+
         .alert {
             margin-bottom: 16px;
             padding: 13px 15px;
@@ -298,6 +297,8 @@
             border-left: 4px solid var(--danger);
             color: #a52a36;
         }
+
+        /* FILTER */
 
         .filter-card {
             margin-bottom: 16px;
@@ -326,12 +327,15 @@
         .filter-form {
             display: grid;
             grid-template-columns:
-                minmax(250px, 1.3fr)
-                minmax(300px, 1fr)
-                auto
-                auto;
+                minmax(230px, 1.3fr)
+                minmax(150px, 0.6fr)
+                minmax(260px, 1fr);
             gap: 10px;
             align-items: end;
+        }
+
+        .form-group {
+            min-width: 0;
         }
 
         .form-group label {
@@ -359,6 +363,14 @@
             outline: none;
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(0, 59, 112, 0.06);
+        }
+
+        .filter-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 6px;
         }
 
         .search-btn,
@@ -389,11 +401,14 @@
             border: 1px solid var(--border);
             background: white;
             color: var(--primary);
+            cursor: pointer;
         }
 
         .reset-btn:hover {
             background: #f6f8fa;
         }
+
+        /* SUMMARY */
 
         .summary {
             margin-bottom: 16px;
@@ -404,12 +419,17 @@
             background: var(--primary-light);
             color: #526b7a;
             font-size: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 28px;
         }
 
         .summary strong {
             color: var(--primary);
             font-size: 13px;
         }
+
+        /* PANEL */
 
         .panel {
             border: 1px solid var(--border);
@@ -450,6 +470,8 @@
             white-space: nowrap;
         }
 
+        /* TABLE */
+
         .table-wrapper {
             width: 100%;
             overflow-x: auto;
@@ -457,7 +479,7 @@
 
         table {
             width: 100%;
-            min-width: 1580px;
+            min-width: 1750px;
             border-collapse: collapse;
         }
 
@@ -559,6 +581,8 @@
             white-space: nowrap;
         }
 
+        /* BADGES */
+
         .badge {
             padding: 5px 8px;
             display: inline-flex;
@@ -586,13 +610,14 @@
             color: #7a6000;
         }
 
+        /* ACTIONS */
+
         .actions {
             min-width: 135px;
             display: grid;
             gap: 6px;
         }
 
-        
         .face-btn {
             width: 100%;
             min-height: 31px;
@@ -603,11 +628,6 @@
             font-size: 8px;
             font-weight: bold;
             white-space: nowrap;
-        }
-
-        
-
-        .face-btn {
             display: flex;
             align-items: center;
             justify-content: center;
@@ -634,6 +654,8 @@
             cursor: not-allowed;
             white-space: nowrap;
         }
+
+        /* EMPTY */
 
         .empty {
             padding: 55px 20px;
@@ -695,6 +717,175 @@
             font-size: 9px;
         }
 
+        /* ĐỒNG HỒ THỜI GIAN THỰC */
+
+        .current-time-box {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding: 13px 16px;
+            background: white;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 7px;
+        }
+
+        .current-time-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .current-time-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+        }
+
+        .current-time-label {
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+
+        .current-time-value {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .time-rule {
+            margin-left: auto;
+            color: #65717c;
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        /* THỜI GIAN ĐẶT VÉ */
+
+        .booking-date {
+            display: block;
+            color: #435461;
+            font-size: 9px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .booking-time {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 8px;
+            white-space: nowrap;
+        }
+
+        .booking-code-small {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 8px;
+            white-space: nowrap;
+        }
+
+        .flight-time-detail {
+            display: block;
+            margin-top: 4px;
+            font-size: 8px;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        /* TRẠNG THÁI CHECK-IN */
+
+        .status-checkin-open {
+            background: #edf8f2;
+            color: #17643d;
+            border: 1px solid #bddfc9;
+        }
+
+        .status-checkin-upcoming {
+            background: #fff8df;
+            color: #7a6000;
+            border: 1px solid #ead58e;
+        }
+
+        .status-checkin-closed,
+        .status-checkin-departed {
+            background: #fff0f1;
+            color: #b02a37;
+            border: 1px solid #efc0c5;
+        }
+
+        .status-checkin-unavailable {
+            background: #f0f2f4;
+            color: #68747c;
+            border: 1px solid #dfe6eb;
+        }
+
+        .checkin-schedule {
+            display: block;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 8px;
+            line-height: 1.7;
+            white-space: nowrap;
+        }
+
+        .checkin-schedule strong {
+            color: var(--primary);
+        }
+
+        .checkin-locked-btn {
+            width: 100%;
+            min-height: 31px;
+            padding: 0 10px;
+            border-radius: 5px;
+            border: 1px solid #d5dee5;
+            background: #eef1f4;
+            color: #74818c;
+            font-size: 8px;
+            font-weight: bold;
+            white-space: nowrap;
+            cursor: not-allowed;
+        }
+
+        .checkin-locked-btn.upcoming {
+            border-color: #ead58e;
+            background: #fff8df;
+            color: #7a6000;
+        }
+
+        .checkin-locked-btn.closed,
+        .checkin-locked-btn.departed {
+            border-color: #efc0c5;
+            background: #fff0f1;
+            color: #b02a37;
+        }
+
+        .checkin-action-note {
+            color: var(--muted);
+            font-size: 8px;
+            line-height: 1.6;
+            white-space: nowrap;
+        }
+
+        .checkin-link[hidden],
+        .checkin-locked-btn[hidden] {
+            display: none !important;
+        }
+
+        /* RESPONSIVE */
+
         @media (max-width: 1100px) {
 
             .filter-form {
@@ -722,6 +913,10 @@
             .menu {
                 grid-template-columns: repeat(2, 1fr);
             }
+
+            .main {
+                margin-left: 0;
+            }
         }
 
         @media (max-width: 700px) {
@@ -731,6 +926,14 @@
             }
 
             .page-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topbar {
+                height: auto;
+                padding: 16px;
+                gap: 15px;
                 align-items: flex-start;
                 flex-direction: column;
             }
@@ -747,6 +950,11 @@
             .menu {
                 grid-template-columns: 1fr;
             }
+
+            .time-rule {
+                margin-left: 0;
+                width: 100%;
+            }
         }
 
     </style>
@@ -755,7 +963,28 @@
 
 <body>
 
+@php
+
+    $currentTime = now(
+        \App\Models\Flight::TIMEZONE
+    );
+
+    $today = $currentTime->toDateString();
+
+    $selectedFlightDate = request(
+        'flight_date',
+        $flightDate ?? $today
+    );
+
+    $selectedFlightDate = is_string($selectedFlightDate)
+        ? trim($selectedFlightDate)
+        : '';
+
+@endphp
+
 <div class="employee-layout">
+
+    {{-- SIDEBAR --}}
 
     <aside class="sidebar">
 
@@ -852,37 +1081,48 @@
             </a>
 
         </nav>
-        
-<a
-    href="{{ route('profile.edit') }}"
-    class="menu-link {{ request()->routeIs('profile.edit') ? 'active' : '' }}"
-    @if(request()->routeIs('profile.edit')) aria-current="page" @endif
->
-    <span class="menu-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="8" r="4"/>
-            <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
-        </svg>
-    </span>
 
-    <span>Thông tin cá nhân</span>
-</a>
+        <a
+            href="{{ route('profile.edit') }}"
+            class="menu-link {{ request()->routeIs('profile.edit') ? 'active' : '' }}"
+            @if(request()->routeIs('profile.edit'))
+                aria-current="page"
+            @endif
+        >
 
-<a
-    href="{{ route('nhanvien.tickets.statistics') }}"
-    class="menu-link"
->
-    <span class="menu-icon">
-        <svg viewBox="0 0 24 24">
-            <path d="M4 20V11"/>
-            <path d="M10 20V5"/>
-            <path d="M16 20V14"/>
-            <path d="M22 20V8"/>
-        </svg>
-    </span>
+            <span class="menu-icon" aria-hidden="true">
 
-    Thống kê vé
-</a>
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+                </svg>
+
+            </span>
+
+            <span>Thông tin cá nhân</span>
+
+        </a>
+
+        <a
+            href="{{ route('nhanvien.tickets.statistics') }}"
+            class="menu-link"
+        >
+
+            <span class="menu-icon">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 20V11"/>
+                    <path d="M10 20V5"/>
+                    <path d="M16 20V14"/>
+                    <path d="M22 20V8"/>
+                </svg>
+
+            </span>
+
+            Thống kê vé
+
+        </a>
+
         <div class="sidebar-bottom">
 
             <div class="employee-info">
@@ -917,6 +1157,8 @@
 
     </aside>
 
+    {{-- MAIN --}}
+
     <main class="main">
 
         <header class="topbar">
@@ -933,12 +1175,27 @@
 
             </div>
 
-            <div data-vj-staff-notice-layout="1" style="display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-shrink:0;">
-<span class="employee-badge">
-                NHÂN VIÊN
-            </span>
-    @include('nhanvien.partials.notifications')
-</div>
+            {{-- GIỮ NGUYÊN THÔNG BÁO NHÂN VIÊN --}}
+
+            <div
+                data-vj-staff-notice-layout="1"
+                style="
+                    display:flex;
+                    align-items:center;
+                    justify-content:flex-end;
+                    gap:12px;
+                    flex-shrink:0;
+                "
+            >
+
+                <span class="employee-badge">
+                    NHÂN VIÊN
+                </span>
+
+                @include('nhanvien.partials.notifications')
+
+            </div>
+
         </header>
 
         <div class="content">
@@ -954,6 +1211,7 @@
                     <p>
                         Danh sách hành khách có vé đã thanh toán
                         nhưng chưa được nhân viên xác nhận.
+                        Mặc định hiển thị hành khách có chuyến bay hôm nay.
                         Nhân viên có thể kiểm tra bằng nhận diện khuôn mặt
                         hoặc xác nhận thông tin thủ công.
                     </p>
@@ -968,6 +1226,50 @@
                 </a>
 
             </div>
+
+            {{-- THỜI GIAN HIỆN TẠI --}}
+
+            <div class="current-time-box">
+
+                <div class="current-time-icon">
+
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <div class="current-time-label">
+                        Thời gian hiện tại (giờ Việt Nam)
+                    </div>
+
+                    <div
+                        class="current-time-value"
+                        id="employee-current-time"
+                    >
+                        {{ $currentTime->format('H:i:s - d/m/Y') }}
+                    </div>
+
+                </div>
+
+                <div class="time-rule">
+
+                    Mở check-in trước giờ khởi hành
+                    <strong>120 phút</strong>.
+
+                    <br>
+
+                    Đóng check-in trước giờ khởi hành
+                    <strong>40 phút</strong>.
+
+                </div>
+
+            </div>
+
+            {{-- ALERT --}}
 
             @if(session('success'))
 
@@ -985,6 +1287,22 @@
 
             @endif
 
+            @if($errors->any())
+
+                <div class="alert alert-error">
+
+                    @foreach($errors->all() as $error)
+
+                        <div>{{ $error }}</div>
+
+                    @endforeach
+
+                </div>
+
+            @endif
+
+            {{-- BỘ LỌC HÀNH KHÁCH --}}
+
             <section class="filter-card">
 
                 <div class="filter-header">
@@ -994,17 +1312,20 @@
                     </h3>
 
                     <p>
-                        Có thể tìm bằng mã vé, mã đặt vé,
-                        tên hành khách, CCCD và lọc theo chuyến bay.
+                        Tìm bằng mã vé, mã đặt vé, tên hành khách,
+                        CCCD, ngày bay và chuyến bay.
                     </p>
 
                 </div>
 
                 <form
+                    id="passenger-filter-form"
                     action="{{ route('nhanvien.passengers.unchecked') }}"
                     method="GET"
                     class="filter-form"
                 >
+
+                    {{-- TỪ KHÓA --}}
 
                     <div class="form-group">
 
@@ -1021,6 +1342,25 @@
                         >
 
                     </div>
+
+                    {{-- NGÀY BAY --}}
+
+                    <div class="form-group">
+
+                        <label for="flight_date">
+                            Ngày bay
+                        </label>
+
+                        <input
+                            type="date"
+                            id="flight_date"
+                            name="flight_date"
+                            value="{{ $selectedFlightDate }}"
+                        >
+
+                    </div>
+
+                    {{-- CHUYẾN BAY --}}
 
                     <div class="form-group">
 
@@ -1041,6 +1381,9 @@
 
                                 <option
                                     value="{{ $flight->id }}"
+                                    data-flight-date="{{ \Carbon\Carbon::parse(
+                                        $flight->flight_date
+                                    )->format('Y-m-d') }}"
                                     {{ (string) ($flightId ?? '') === (string) $flight->id
                                         ? 'selected'
                                         : '' }}
@@ -1070,33 +1413,86 @@
 
                     </div>
 
-                    <button
-                        type="submit"
-                        class="search-btn"
-                    >
-                        Tìm kiếm
-                    </button>
+                    {{-- NÚT THAO TÁC --}}
 
-                    <a
-                        href="{{ route('nhanvien.passengers.unchecked') }}"
-                        class="reset-btn"
-                    >
-                        Đặt lại
-                    </a>
+                    <div class="filter-actions">
+
+                        <button
+                            type="submit"
+                            class="search-btn"
+                        >
+                            Tìm kiếm
+                        </button>
+
+                        <a
+                            href="{{ route('nhanvien.passengers.unchecked') }}"
+                            class="reset-btn"
+                        >
+                            Hôm nay
+                        </a>
+
+                        <a
+                            href="{{ route(
+                                'nhanvien.passengers.unchecked',
+                                ['flight_date' => '']
+                            ) }}"
+                            class="reset-btn"
+                        >
+                            Tất cả ngày
+                        </a>
+
+                        <a
+                            href="{{ route('nhanvien.passengers.unchecked') }}"
+                            class="reset-btn"
+                        >
+                            Đặt lại bộ lọc
+                        </a>
+
+                    </div>
 
                 </form>
 
             </section>
 
+            {{-- THỐNG KÊ THEO NGÀY BAY --}}
+
             <div class="summary">
 
-                Tổng hành khách chưa kiểm tra:
+                <span>
 
-                <strong>
-                    {{ $tickets->count() }}
-                </strong>
+                    Ngày bay đang hiển thị:
+
+                    <strong>
+
+                        @if($selectedFlightDate !== '')
+
+                            {{ \Carbon\Carbon::parse(
+                                $selectedFlightDate
+                            )->format('d/m/Y') }}
+
+                        @else
+
+                            Tất cả ngày
+
+                        @endif
+
+                    </strong>
+
+                </span>
+
+                <span>
+
+                    Tổng hành khách chưa kiểm tra:
+
+                    <strong>
+                        {{ $tickets->count() }}
+                    </strong>
+
+                </span>
 
             </div>
+
+            {{-- DANH SÁCH HÀNH KHÁCH --}}
 
             <section class="panel">
 
@@ -1132,6 +1528,7 @@
                                 <tr>
 
                                     <th>Mã vé</th>
+                                    <th>Thời gian đặt vé</th>
                                     <th>Hành khách</th>
                                     <th>CCCD / Hộ chiếu</th>
                                     <th>Chuyến bay</th>
@@ -1153,7 +1550,133 @@
 
                             @foreach($tickets as $ticket)
 
-                                <tr>
+                                @php
+
+                                    $departureAt = null;
+
+                                    $arrivalAt = null;
+
+                                    $checkInOpensAt = null;
+
+                                    $checkInClosesAt = null;
+
+                                    if ($ticket->flight) {
+
+                                        $departureAt =
+                                            $ticket->flight->departureDateTime();
+
+                                        $arrivalAt =
+                                            $ticket->flight->arrivalDateTime();
+
+                                        $checkInOpensAt =
+                                            $ticket->flight->checkInOpensAt();
+
+                                        $checkInClosesAt =
+                                            $ticket->flight->checkInClosesAt();
+
+                                    }
+
+                                    $checkInEligible =
+                                        $ticket->flight !== null
+                                        && $ticket->booking !== null
+                                        && $ticket->booking->payment_status === 'paid'
+                                        && $ticket->booking->booking_status === 'confirmed'
+                                        && $ticket->ticket_status === 'active';
+
+                                    $checkInState = 'unavailable';
+
+                                    $checkInText =
+                                        'Không đủ điều kiện';
+
+                                    $checkInActionText =
+                                        'Không thể check-in';
+
+                                    $checkInActionNote =
+                                        'Vé chưa đủ điều kiện xác nhận.';
+
+                                    $canCheckIn = false;
+
+                                    if ($checkInEligible) {
+
+                                        if (
+                                            $currentTime->gte($departureAt)
+                                        ) {
+
+                                            $checkInState = 'departed';
+
+                                            $checkInText =
+                                                'Quá giờ bay';
+
+                                            $checkInActionText =
+                                                'Quá giờ bay';
+
+                                            $checkInActionNote =
+                                                'Đã đến giờ khởi hành.';
+
+                                        } elseif (
+                                            $currentTime->gte($checkInClosesAt)
+                                        ) {
+
+                                            $checkInState = 'closed';
+
+                                            $checkInText =
+                                                'Quá hạn check-in';
+
+                                            $checkInActionText =
+                                                'Quá hạn check-in';
+
+                                            $checkInActionNote =
+                                                'Đã hết thời gian xác nhận.';
+
+                                        } elseif (
+                                            $currentTime->gte($checkInOpensAt)
+                                        ) {
+
+                                            $checkInState = 'open';
+
+                                            $checkInText =
+                                                'Chưa check-in';
+
+                                            $checkInActionText =
+                                                'Xác nhận hành khách';
+
+                                            $checkInActionNote =
+                                                'Đang trong thời gian check-in.';
+
+                                            $canCheckIn = true;
+
+                                        } else {
+
+                                            $checkInState = 'upcoming';
+
+                                            $checkInText =
+                                                'Chưa mở check-in';
+
+                                            $checkInActionText =
+                                                'Chưa mở check-in';
+
+                                            $checkInActionNote =
+                                                'Mở lúc '
+                                                . $checkInOpensAt->format(
+                                                    'H:i - d/m/Y'
+                                                );
+
+                                        }
+
+                                    }
+
+                                @endphp
+
+                                <tr
+                                    data-checkin-row
+                                    data-checkin-eligible="{{ $checkInEligible ? '1' : '0' }}"
+                                    data-checkin-open="{{ $checkInOpensAt?->getTimestamp() ?? '' }}"
+                                    data-checkin-close="{{ $checkInClosesAt?->getTimestamp() ?? '' }}"
+                                    data-checkin-departure="{{ $departureAt?->getTimestamp() ?? '' }}"
+                                    data-checkin-open-label="{{ $checkInOpensAt?->format('H:i - d/m/Y') ?? '' }}"
+                                >
+
+                                    {{-- MÃ VÉ --}}
 
                                     <td>
 
@@ -1161,7 +1684,49 @@
                                             {{ $ticket->ticket_code }}
                                         </span>
 
+                                        <span class="booking-code-small">
+
+                                            Mã đặt:
+
+                                            {{ $ticket->booking->booking_code ?? '---' }}
+
+                                        </span>
+
                                     </td>
+
+                                    {{-- THỜI GIAN ĐẶT VÉ --}}
+
+                                    <td>
+
+                                        @if($ticket->booking && $ticket->booking->created_at)
+
+                                            <span class="booking-date">
+
+                                                {{ $ticket->booking->created_at
+                                                    ->copy()
+                                                    ->timezone('Asia/Ho_Chi_Minh')
+                                                    ->format('d/m/Y') }}
+
+                                            </span>
+
+                                            <span class="booking-time">
+
+                                                {{ $ticket->booking->created_at
+                                                    ->copy()
+                                                    ->timezone('Asia/Ho_Chi_Minh')
+                                                    ->format('H:i:s') }}
+
+                                            </span>
+
+                                        @else
+
+                                            ---
+
+                                        @endif
+
+                                    </td>
+
+                                    {{-- HÀNH KHÁCH --}}
 
                                     <td>
 
@@ -1179,17 +1744,27 @@
 
                                     </td>
 
+                                    {{-- CCCD / HỘ CHIẾU --}}
+
                                     <td>
+
                                         {{ $ticket->identity_number ?? '---' }}
+
                                     </td>
+
+                                    {{-- CHUYẾN BAY --}}
 
                                     <td>
 
                                         <span class="flight-code">
+
                                             {{ optional($ticket->flight)->flight_code ?? '---' }}
+
                                         </span>
 
                                     </td>
+
+                                    {{-- HÀNH TRÌNH --}}
 
                                     <td>
 
@@ -1209,15 +1784,15 @@
 
                                     </td>
 
+                                    {{-- NGÀY BAY --}}
+
                                     <td>
 
-                                        @if($ticket->flight)
+                                        @if($departureAt)
 
                                             <span class="date">
 
-                                                {{ \Carbon\Carbon::parse(
-                                                    $ticket->flight->flight_date
-                                                )->format('d/m/Y') }}
+                                                {{ $departureAt->format('d/m/Y') }}
 
                                             </span>
 
@@ -1228,16 +1803,31 @@
                                         @endif
 
                                     </td>
+
+                                    {{-- GIỜ BAY --}}
 
                                     <td>
 
-                                        @if($ticket->flight)
+                                        @if($departureAt && $arrivalAt)
 
                                             <span class="time">
 
-                                                {{ \Carbon\Carbon::parse(
-                                                    $ticket->flight->departure_time
-                                                )->format('H:i') }}
+                                                Đi: {{ $departureAt->format('H:i') }}
+
+                                            </span>
+
+                                            <span class="flight-time-detail">
+
+                                                Đến: {{ $arrivalAt->format('H:i') }}
+
+                                                @if(
+                                                    $arrivalAt->toDateString()
+                                                    !== $departureAt->toDateString()
+                                                )
+
+                                                    ({{ $arrivalAt->format('d/m/Y') }})
+
+                                                @endif
 
                                             </span>
 
@@ -1248,6 +1838,8 @@
                                         @endif
 
                                     </td>
+
+                                    {{-- GHẾ --}}
 
                                     <td>
 
@@ -1260,6 +1852,8 @@
                                         </span>
 
                                     </td>
+
+                                    {{-- HẠNG GHẾ --}}
 
                                     <td>
 
@@ -1279,6 +1873,8 @@
 
                                     </td>
 
+                                    {{-- HÀNH LÝ KÝ GỬI --}}
+
                                     <td>
 
                                         <span class="baggage-weight">
@@ -1297,6 +1893,8 @@
 
                                     </td>
 
+                                    {{-- PHÍ HÀNH LÝ --}}
+
                                     <td>
 
                                         <span class="baggage-price">
@@ -1306,35 +1904,105 @@
                                                 0,
                                                 ',',
                                                 '.'
-                                            ) }} đ
+                                            ) }} VNĐ
 
                                         </span>
 
                                     </td>
+
+                                    {{-- TRẠNG THÁI CHECK-IN --}}
 
                                     <td>
 
-                                        <span class="badge status-unchecked">
-                                            Chưa kiểm tra
+                                        <span
+                                            class="badge status-checkin-{{ $checkInState }}"
+                                            data-checkin-status
+                                        >
+
+                                            {{ $checkInText }}
+
                                         </span>
 
+                                        @if($checkInOpensAt && $checkInClosesAt)
+
+                                            <span class="checkin-schedule">
+
+                                                Mở:
+
+                                                <strong>
+
+                                                    {{ $checkInOpensAt->format(
+                                                        'H:i - d/m/Y'
+                                                    ) }}
+
+                                                </strong>
+
+                                                <br>
+
+                                                Đóng:
+
+                                                <strong>
+
+                                                    {{ $checkInClosesAt->format(
+                                                        'H:i - d/m/Y'
+                                                    ) }}
+
+                                                </strong>
+
+                                            </span>
+
+                                        @endif
+
                                     </td>
+
+                                    {{-- THAO TÁC --}}
 
                                     <td>
 
                                         <div class="actions">
 
-                                            
+                                            @if($checkInEligible)
 
-                                            <a
-                                                href="{{ route(
-                                                    'nhanvien.tickets.verification.choose',
-                                                    $ticket->id
-                                                ) }}"
-                                                class="face-btn"
+                                                <a
+                                                    href="{{ route(
+                                                        'nhanvien.tickets.verification.choose',
+                                                        $ticket->id
+                                                    ) }}"
+                                                    class="face-btn checkin-link"
+                                                    data-checkin-link
+                                                    @if(!$canCheckIn)
+                                                        hidden
+                                                    @endif
+                                                >
+
+                                                    Xác nhận hành khách
+
+                                                </a>
+
+                                            @endif
+
+                                            <button
+                                                type="button"
+                                                class="checkin-locked-btn {{ $checkInState }}"
+                                                data-checkin-locked
+                                                disabled
+                                                @if($canCheckIn)
+                                                    hidden
+                                                @endif
                                             >
-                                                Xác nhận hành khách
-                                            </a>
+
+                                                {{ $checkInActionText }}
+
+                                            </button>
+
+                                            <span
+                                                class="checkin-action-note"
+                                                data-checkin-note
+                                            >
+
+                                                {{ $checkInActionNote }}
+
+                                            </span>
 
                                         </div>
 
@@ -1367,9 +2035,9 @@
                         </h3>
 
                         <p>
-                            Hiện tại không có hành khách nào
-                            phù hợp với điều kiện tìm kiếm
-                            hoặc tất cả đã được xác nhận.
+                            Không có hành khách chưa kiểm tra
+                            phù hợp với ngày bay hoặc điều kiện
+                            tìm kiếm hiện tại.
                         </p>
 
                     </div>
@@ -1403,6 +2071,426 @@
     </main>
 
 </div>
+
+<script>
+
+    (function () {
+
+        /*
+        |--------------------------------------------------------------------------
+        | THỜI GIAN MÁY CHỦ
+        |--------------------------------------------------------------------------
+        */
+
+        const serverNow =
+            {{ $currentTime->getTimestamp() }} * 1000;
+
+        const startedAt = performance.now();
+
+        function currentServerTime() {
+
+            return serverNow
+                + (performance.now() - startedAt);
+
+        }
+
+        const dateFormatter = new Intl.DateTimeFormat(
+            'en-GB',
+            {
+                timeZone: 'Asia/Ho_Chi_Minh',
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            }
+        );
+
+        const timeFormatter = new Intl.DateTimeFormat(
+            'en-GB',
+            {
+                timeZone: 'Asia/Ho_Chi_Minh',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hourCycle: 'h23'
+            }
+        );
+
+        /*
+        |--------------------------------------------------------------------------
+        | CẬP NHẬT ĐỒNG HỒ
+        |--------------------------------------------------------------------------
+        */
+
+        function updateClock() {
+
+            const clock = document.getElementById(
+                'employee-current-time'
+            );
+
+            if (!clock) {
+                return;
+            }
+
+            const date = new Date(
+                currentServerTime()
+            );
+
+            clock.textContent =
+                timeFormatter.format(date)
+                + ' - '
+                + dateFormatter.format(date);
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | LỌC DANH SÁCH CHUYẾN BAY THEO NGÀY ĐƯỢC CHỌN
+        |--------------------------------------------------------------------------
+        */
+
+        const flightDateInput =
+            document.getElementById('flight_date');
+
+        const flightSelect =
+            document.getElementById('flight_id');
+
+        function filterFlightOptions() {
+
+            if (!flightDateInput || !flightSelect) {
+                return;
+            }
+
+            const selectedDate =
+                flightDateInput.value;
+
+            Array.from(flightSelect.options)
+                .forEach(function (option) {
+
+                    if (option.value === '') {
+
+                        option.hidden = false;
+                        option.disabled = false;
+
+                        return;
+
+                    }
+
+                    const valid =
+                        !selectedDate
+                        || option.dataset.flightDate === selectedDate;
+
+                    option.hidden = !valid;
+
+                    option.disabled = !valid;
+
+                    if (!valid && option.selected) {
+
+                        flightSelect.value = '';
+
+                    }
+
+                });
+
+        }
+
+        if (flightDateInput) {
+
+            flightDateInput.addEventListener(
+                'change',
+                filterFlightOptions
+            );
+
+        }
+
+        filterFlightOptions();
+
+        /*
+        |--------------------------------------------------------------------------
+        | KIỂM TRA DỮ LIỆU THỜI GIAN
+        |--------------------------------------------------------------------------
+        */
+
+        function getCheckInTimes(row) {
+
+            const opensAt =
+                Number(row.dataset.checkinOpen) * 1000;
+
+            const closesAt =
+                Number(row.dataset.checkinClose) * 1000;
+
+            const departureAt =
+                Number(row.dataset.checkinDeparture) * 1000;
+
+            if (
+                !Number.isFinite(opensAt)
+                || !Number.isFinite(closesAt)
+                || !Number.isFinite(departureAt)
+                || opensAt <= 0
+                || closesAt <= opensAt
+                || departureAt <= closesAt
+            ) {
+
+                return null;
+
+            }
+
+            return {
+                opensAt: opensAt,
+                closesAt: closesAt,
+                departureAt: departureAt
+            };
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | TRẠNG THÁI CHECK-IN THEO THỜI GIAN
+        |--------------------------------------------------------------------------
+        */
+
+        function updateCheckInStatus() {
+
+            const now = currentServerTime();
+
+            document.querySelectorAll(
+                '[data-checkin-row]'
+            ).forEach(function (row) {
+
+                if (
+                    row.dataset.checkinEligible !== '1'
+                ) {
+
+                    return;
+
+                }
+
+                const times = getCheckInTimes(row);
+
+                if (!times) {
+                    return;
+                }
+
+                const status = row.querySelector(
+                    '[data-checkin-status]'
+                );
+
+                const checkInLink = row.querySelector(
+                    '[data-checkin-link]'
+                );
+
+                const lockedButton = row.querySelector(
+                    '[data-checkin-locked]'
+                );
+
+                const note = row.querySelector(
+                    '[data-checkin-note]'
+                );
+
+                let state = 'unavailable';
+
+                let statusText =
+                    'Không đủ điều kiện';
+
+                let buttonText =
+                    'Không thể check-in';
+
+                let noteText =
+                    'Vé chưa đủ điều kiện xác nhận.';
+
+                let canCheckIn = false;
+
+                if (now >= times.departureAt) {
+
+                    state = 'departed';
+
+                    statusText =
+                        'Quá giờ bay';
+
+                    buttonText =
+                        'Quá giờ bay';
+
+                    noteText =
+                        'Đã đến giờ khởi hành.';
+
+                } else if (now >= times.closesAt) {
+
+                    state = 'closed';
+
+                    statusText =
+                        'Quá hạn check-in';
+
+                    buttonText =
+                        'Quá hạn check-in';
+
+                    noteText =
+                        'Đã hết thời gian xác nhận.';
+
+                } else if (now >= times.opensAt) {
+
+                    state = 'open';
+
+                    statusText =
+                        'Chưa check-in';
+
+                    buttonText =
+                        'Xác nhận hành khách';
+
+                    noteText =
+                        'Đang trong thời gian check-in.';
+
+                    canCheckIn = true;
+
+                } else {
+
+                    state = 'upcoming';
+
+                    statusText =
+                        'Chưa mở check-in';
+
+                    buttonText =
+                        'Chưa mở check-in';
+
+                    noteText =
+                        'Mở lúc '
+                        + row.dataset.checkinOpenLabel;
+
+                }
+
+                if (status) {
+
+                    status.className =
+                        'badge status-checkin-' + state;
+
+                    status.textContent =
+                        statusText;
+
+                }
+
+                if (checkInLink) {
+
+                    checkInLink.hidden =
+                        !canCheckIn;
+
+                }
+
+                if (lockedButton) {
+
+                    lockedButton.hidden =
+                        canCheckIn;
+
+                    lockedButton.className =
+                        'checkin-locked-btn ' + state;
+
+                    lockedButton.textContent =
+                        buttonText;
+
+                    lockedButton.disabled = true;
+
+                }
+
+                if (note) {
+
+                    note.textContent =
+                        noteText;
+
+                }
+
+            });
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | KIỂM TRA LẠI KHI NHẤN XÁC NHẬN
+        |--------------------------------------------------------------------------
+        */
+
+        document.querySelectorAll(
+            '[data-checkin-link]'
+        ).forEach(function (link) {
+
+            link.addEventListener(
+                'click',
+                function (event) {
+
+                    const row = link.closest(
+                        '[data-checkin-row]'
+                    );
+
+                    if (!row) {
+
+                        event.preventDefault();
+
+                        return;
+
+                    }
+
+                    const times =
+                        getCheckInTimes(row);
+
+                    const now =
+                        currentServerTime();
+
+                    if (
+                        row.dataset.checkinEligible !== '1'
+                        || !times
+                        || now < times.opensAt
+                        || now >= times.closesAt
+                        || now >= times.departureAt
+                    ) {
+
+                        event.preventDefault();
+
+                        updateCheckInStatus();
+
+                        alert(
+                            'Vé hiện không nằm trong thời gian được phép check-in.'
+                        );
+
+                    }
+
+                }
+            );
+
+        });
+
+        /*
+        |--------------------------------------------------------------------------
+        | TỰ ĐỘNG CẬP NHẬT MỖI GIÂY
+        |--------------------------------------------------------------------------
+        */
+
+        function updateAllTimeStatuses() {
+
+            updateClock();
+
+            updateCheckInStatus();
+
+        }
+
+        updateAllTimeStatuses();
+
+        setInterval(
+            updateAllTimeStatuses,
+            1000
+        );
+
+        document.addEventListener(
+            'visibilitychange',
+            function () {
+
+                if (!document.hidden) {
+
+                    updateAllTimeStatuses();
+
+                }
+
+            }
+        );
+
+    })();
+
+</script>
 
 </body>
 

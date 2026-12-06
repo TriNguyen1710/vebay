@@ -6,6 +6,7 @@
         name="viewport"
         content="width=device-width, initial-scale=1.0"
     >
+
     <title>Chi tiết vé - Vietjet Admin</title>
 
     <style>
@@ -60,6 +61,7 @@
         /* =========================
            SIDEBAR
         ========================= */
+
         .sidebar {
             position: fixed;
             top: 0;
@@ -182,6 +184,7 @@
         /* =========================
            MAIN
         ========================= */
+
         .main {
             grid-column: 2;
             min-width: 0;
@@ -241,6 +244,7 @@
         .page-heading p {
             color: var(--muted);
             font-size: 11px;
+            line-height: 1.7;
         }
 
         .back-btn {
@@ -255,6 +259,7 @@
             color: var(--primary);
             font-size: 11px;
             font-weight: bold;
+            white-space: nowrap;
         }
 
         .back-btn:hover {
@@ -285,6 +290,7 @@
         /* =========================
            COMMON CARD
         ========================= */
+
         .card {
             background: white;
             border: 1px solid var(--border);
@@ -295,6 +301,7 @@
         /* =========================
            BOOKING SUMMARY
         ========================= */
+
         .booking-card {
             overflow: hidden;
             margin-bottom: 22px;
@@ -401,6 +408,7 @@
             font-weight: 700;
             line-height: 1.5;
             color: #39505f;
+            overflow-wrap: anywhere;
         }
 
         .info-value.primary {
@@ -464,6 +472,7 @@
         /* =========================
            SECTION TITLE
         ========================= */
+
         .tickets-title {
             margin: 28px 0 14px;
             display: flex;
@@ -491,6 +500,7 @@
         /* =========================
            TICKET CARD
         ========================= */
+
         .ticket-card {
             margin-bottom: 22px;
             background: white;
@@ -498,6 +508,7 @@
             border-radius: 14px;
             box-shadow: var(--shadow);
             overflow: hidden;
+            scroll-margin-top: 25px;
         }
 
         .ticket-header {
@@ -676,6 +687,7 @@
             font-size: 13px;
             font-weight: 700;
             line-height: 1.5;
+            overflow-wrap: anywhere;
         }
 
         .detail-value.strong {
@@ -731,6 +743,7 @@
         /* =========================
            BADGES
         ========================= */
+
         .badge {
             display: inline-flex;
             align-items: center;
@@ -777,6 +790,7 @@
         /* =========================
            REFUND BOX
         ========================= */
+
         .refund-box {
             margin-top: 18px;
             border-radius: 12px;
@@ -852,6 +866,7 @@
             color: #314654;
             font-size: 13px;
             line-height: 1.5;
+            overflow-wrap: anywhere;
         }
 
         .refund-amount {
@@ -909,8 +924,188 @@
         }
 
         /* =========================
+           VÉ ĐANG CHỜ HOÀN TIỀN
+        ========================= */
+
+        .ticket-waiting-refund {
+            border: 2px solid #e2b547;
+        }
+
+        .ticket-waiting-refund .ticket-header {
+            background: #7e5c15;
+        }
+
+        .ticket-card:target {
+            border: 2px solid #f4b400;
+            box-shadow: 0 0 0 5px rgba(244, 180, 0, 0.15);
+        }
+
+        .ticket-status-badges {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .waiting-refund-summary {
+            margin-top: 18px;
+            padding: 17px;
+            border: 1px solid #ead89e;
+            border-radius: 10px;
+            background: #fffaf0;
+        }
+
+        .waiting-refund-summary h3 {
+            margin-bottom: 7px;
+            color: #926900;
+            font-size: 14px;
+        }
+
+        .waiting-refund-summary p {
+            color: #8a7546;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .waiting-refund-total {
+            margin-top: 12px;
+            margin-bottom: 14px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid #efdfb5;
+            border-radius: 7px;
+            background: white;
+        }
+
+        .waiting-refund-total span {
+            color: #766b56;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .waiting-refund-total strong {
+            color: #a66d00;
+            font-size: 19px;
+        }
+
+        .waiting-refund-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .waiting-refund-table {
+            width: 100%;
+            min-width: 560px;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .waiting-refund-table th {
+            padding: 12px 10px;
+            background: #fff5dd;
+            border-bottom: 1px solid #efdfb5;
+            text-align: left;
+            color: #806300;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .waiting-refund-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #f0e8d5;
+            color: #435462;
+            font-size: 11px;
+        }
+
+        .waiting-refund-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .waiting-ticket-code {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .waiting-ticket-amount {
+            color: #a66d00;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .jump-refund-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 32px;
+            padding: 0 11px;
+            border: 1px solid #ead28a;
+            border-radius: 5px;
+            background: #fff3cd;
+            color: #856000;
+            font-size: 10px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .jump-refund-btn:hover {
+            background: #ffebaf;
+        }
+
+        /* =========================
+           THỜI GIAN CHECK-IN
+        ========================= */
+
+        .checkin-time-box {
+            margin-top: 12px;
+            padding: 14px 16px;
+            border: 1px solid #d7e4ec;
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            background: #f3f8fb;
+        }
+
+        .checkin-time-box.checked {
+            border-color: #caecd8;
+            border-left-color: var(--success);
+            background: #edf9f2;
+        }
+
+        .checkin-time-box span {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .checkin-time-box strong {
+            color: var(--primary);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .checkin-time-box.checked strong {
+            color: #17643d;
+        }
+
+        .refunded-time {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border: 1px solid #caecd8;
+            border-radius: 8px;
+            background: white;
+            color: #176c42;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.7;
+        }
+
+        /* =========================
            EMPTY STATE
         ========================= */
+
         .empty-box {
             padding: 32px 20px;
             text-align: center;
@@ -922,9 +1117,14 @@
             font-weight: 600;
         }
 
+        .bottom-actions {
+            margin-top: 24px;
+        }
+
         /* =========================
            RESPONSIVE
         ========================= */
+
         @media (max-width: 1200px) {
             .info-grid,
             .booking-stats,
@@ -971,6 +1171,10 @@
             .booking-code-box {
                 text-align: left;
             }
+
+            .ticket-status-badges {
+                justify-content: flex-start;
+            }
         }
 
         @media (max-width: 640px) {
@@ -993,26 +1197,63 @@
                 justify-content: stretch;
             }
 
+            .refund-actions form {
+                width: 100%;
+            }
+
             .refund-confirm-btn {
                 width: 100%;
             }
+
+            .refund-box-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
         }
+
     </style>
 </head>
+
 <body>
 
 @php
+
     $totalTickets = $booking->tickets->count();
-    $activeTickets = $booking->tickets->where('ticket_status', 'active')->count();
-    $usedTickets = $booking->tickets->where('ticket_status', 'used')->count();
-    $cancelledTickets = $booking->tickets->where('ticket_status', 'cancelled')->count();
-    $waitingRefundTickets = $booking->tickets->where('refund_status', 'waiting_confirmation')->count();
-    $refundedTickets = $booking->tickets->where('refund_status', 'refunded')->count();
+
+    $activeTickets = $booking->tickets
+        ->where('ticket_status', 'active')
+        ->count();
+
+    $usedTickets = $booking->tickets
+        ->where('ticket_status', 'used')
+        ->count();
+
+    $cancelledTickets = $booking->tickets
+        ->where('ticket_status', 'cancelled')
+        ->count();
+
+    $waitingRefundList = $booking->tickets
+        ->where('ticket_status', 'cancelled')
+        ->where('refund_status', 'waiting_confirmation')
+        ->values();
+
+    $waitingRefundTickets = $waitingRefundList->count();
+
+    $refundedTickets = $booking->tickets
+        ->where('refund_status', 'refunded')
+        ->count();
+
+    $totalWaitingRefundAmount = $waitingRefundList
+        ->sum('refund_amount');
+
+    $checkInTimes = $checkInTimes ?? collect();
+
 @endphp
 
 <div class="admin-layout">
 
     {{-- SIDEBAR --}}
+
     <aside class="sidebar">
 
         <a
@@ -1040,6 +1281,7 @@
                         <rect x="14" y="14" width="7" height="7"/>
                     </svg>
                 </span>
+
                 Tổng quan
             </a>
 
@@ -1054,6 +1296,7 @@
                         <path d="M9 13h6"/>
                     </svg>
                 </span>
+
                 Quản lý sân bay
             </a>
 
@@ -1066,6 +1309,7 @@
                         <path d="M2 16l20-5-20-5 3 5-3 5z"/>
                     </svg>
                 </span>
+
                 Quản lý máy bay
             </a>
 
@@ -1075,10 +1319,17 @@
             >
                 <span class="menu-icon">
                     <svg viewBox="0 0 24 24">
-                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <rect
+                            x="3"
+                            y="5"
+                            width="18"
+                            height="16"
+                            rx="2"
+                        />
                         <path d="M8 3v4M16 3v4M3 10h18"/>
                     </svg>
                 </span>
+
                 Quản lý chuyến bay
             </a>
 
@@ -1092,6 +1343,7 @@
                         <path d="M8 8h8M8 12h8M8 16h5"/>
                     </svg>
                 </span>
+
                 Quản lý vé
             </a>
 
@@ -1106,7 +1358,51 @@
                         <path d="M16 11a4 4 0 0 1 5 4"/>
                     </svg>
                 </span>
+
                 Quản lý người dùng
+            </a>
+
+            <a
+                href="{{ route('admin.employees.index') }}"
+                class="menu-link"
+            >
+                <span class="menu-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="9" cy="8" r="4"/>
+                        <path d="M3 21v-2a6 6 0 0 1 12 0v2"/>
+                        <path d="M16 11a4 4 0 0 1 5 4"/>
+                    </svg>
+                </span>
+
+                Quản lý nhân viên
+            </a>
+
+            <a
+                href="{{ route('admin.payment-reviews.index') }}"
+                class="menu-link"
+            >
+                <span class="menu-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="5" width="18" height="14" rx="2"/>
+                        <path d="M3 10h18M7 15h5"/>
+                    </svg>
+                </span>
+
+                Đối soát thanh toán
+            </a>
+
+            <a
+                href="{{ route('admin.check-ins.index') }}"
+                class="menu-link"
+            >
+                <span class="menu-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7v5l3 2"/>
+                    </svg>
+                </span>
+
+                Lịch sử check-in
             </a>
 
             <a
@@ -1120,6 +1416,7 @@
                         <path d="M8 11h8"/>
                     </svg>
                 </span>
+
                 Quản lý hành lý
             </a>
 
@@ -1135,6 +1432,7 @@
                         <path d="M22 20V7"/>
                     </svg>
                 </span>
+
                 Thống kê chi tiết
             </a>
 
@@ -1155,6 +1453,7 @@
                         <circle cx="13" cy="17" r="2"/>
                     </svg>
                 </span>
+
                 Quản lý đổi giá vé
             </a>
 
@@ -1169,57 +1468,94 @@
                         <path d="M12 8v6"/>
                     </svg>
                 </span>
+
                 Quản lý hoàn vé
             </a>
 
         </nav>
 
         <div class="sidebar-bottom">
+
             <div class="admin-info">
-                <strong>{{ auth()->user()->name }}</strong>
-                <span>Quản trị viên hệ thống</span>
+
+                <strong>
+                    {{ auth()->user()->name }}
+                </strong>
+
+                <span>
+                    Quản trị viên hệ thống
+                </span>
+
             </div>
 
             <form
                 action="{{ route('dang-xuat') }}"
                 method="POST"
             >
+
                 @csrf
+
                 <button
                     type="submit"
                     class="logout-btn"
                 >
                     Đăng xuất
                 </button>
+
             </form>
+
         </div>
 
     </aside>
 
     {{-- MAIN --}}
+
     <main class="main">
 
         <header class="topbar">
+
             <div class="topbar-left">
-                <h2>Vietjet Administration</h2>
-                <p>Chi tiết đơn đặt vé và trạng thái từng vé</p>
+
+                <h2>
+                    Vietjet Administration
+                </h2>
+
+                <p>
+                    Chi tiết đơn đặt vé và trạng thái từng vé
+                </p>
+
             </div>
 
-            <span class="admin-badge">ADMIN</span>
+            <span class="admin-badge">
+                ADMIN
+            </span>
+
             @include('admin.partials.notifications')
-</header>
+
+        </header>
 
         <div class="content">
 
             <div class="page-heading">
+
                 <div>
-                    <h1>Chi tiết vé / đơn đặt vé</h1>
+
+                    <h1>
+                        Chi tiết vé / đơn đặt vé
+                    </h1>
+
                     <p>
-                        Đây là trang chi tiết theo <strong>đơn đặt vé</strong>.
-                        Nếu một đơn có 2 vé thì tại đây vẫn hiển thị đủ 2 vé,
-                        nhưng mỗi vé sẽ có trạng thái riêng: còn hiệu lực, đã hủy,
-                        chờ hoàn tiền hoặc đã hoàn tiền.
+
+                        Đây là trang chi tiết theo
+                        <strong>đơn đặt vé</strong>.
+
+                        Mỗi vé có trạng thái riêng:
+                        còn hiệu lực, đã sử dụng,
+                        đã hủy, chờ hoàn tiền
+                        hoặc đã hoàn tiền.
+
                     </p>
+
                 </div>
 
                 <a
@@ -1228,43 +1564,78 @@
                 >
                     ← Quay lại danh sách vé
                 </a>
+
             </div>
 
+            {{-- THÔNG BÁO THÀNH CÔNG --}}
+
             @if(session('success'))
+
                 <div class="alert alert-success">
+
                     {{ session('success') }}
+
                 </div>
+
             @endif
+
+            {{-- THÔNG BÁO LỖI --}}
 
             @if(session('error'))
+
                 <div class="alert alert-error">
+
                     {{ session('error') }}
+
                 </div>
+
             @endif
 
-            {{-- BOOKING SUMMARY --}}
+            {{-- ====================================== --}}
+            {{-- THÔNG TIN ĐƠN ĐẶT VÉ --}}
+            {{-- ====================================== --}}
+
             <section class="booking-card card">
 
                 <div class="booking-header">
 
                     <div class="booking-header-left">
+
                         <div class="header-icon">
+
                             <svg viewBox="0 0 24 24">
                                 <path d="M4 5h16v14H4z"/>
                                 <path d="M8 9h8"/>
                                 <path d="M8 13h5"/>
                             </svg>
+
                         </div>
 
                         <div>
-                            <h2>Thông tin đơn đặt vé</h2>
-                            <p>Thông tin người đặt, tổng quan đơn và trạng thái chung.</p>
+
+                            <h2>
+                                Thông tin đơn đặt vé
+                            </h2>
+
+                            <p>
+                                Thông tin người đặt,
+                                tổng quan đơn và trạng thái chung.
+                            </p>
+
                         </div>
+
                     </div>
 
                     <div class="booking-code-box">
-                        <span>MÃ ĐẶT VÉ</span>
-                        <strong>{{ $booking->booking_code }}</strong>
+
+                        <span>
+                            MÃ ĐẶT VÉ
+                        </span>
+
+                        <strong>
+                            {{ $booking->booking_code }}
+                        </strong>
+
                     </div>
 
                 </div>
@@ -1272,463 +1643,1561 @@
                 <div class="booking-body">
 
                     <div class="info-grid">
+
                         <div class="info-item">
-                            <span class="info-label">Người đặt</span>
+
+                            <span class="info-label">
+                                Người đặt
+                            </span>
+
                             <div class="info-value primary">
-                                {{ $booking->user->name ?? 'Không xác định' }}
+
+                                {{ $booking->user->name
+                                    ?? 'Không xác định' }}
+
                             </div>
+
                         </div>
 
                         <div class="info-item">
-                            <span class="info-label">Email tài khoản</span>
+
+                            <span class="info-label">
+                                Email tài khoản
+                            </span>
+
                             <div class="info-value">
+
                                 {{ $booking->user->email ?? '-' }}
+
                             </div>
+
                         </div>
 
                         <div class="info-item">
-                            <span class="info-label">Ngày đặt</span>
+
+                            <span class="info-label">
+                                Ngày giờ đặt vé
+                            </span>
+
                             <div class="info-value">
-                                {{ optional($booking->created_at)->timezone('Asia/Ho_Chi_Minh')->format('d/m/Y H:i') }}
+
+                                {{ $booking->created_at
+                                    ? $booking->created_at
+                                        ->copy()
+                                        ->timezone('Asia/Ho_Chi_Minh')
+                                        ->format('d/m/Y H:i:s')
+                                    : '-' }}
+
                             </div>
+
                         </div>
 
                         <div class="info-item">
-                            <span class="info-label">Thanh toán đơn</span>
+
+                            <span class="info-label">
+                                Thanh toán đơn
+                            </span>
+
                             <div class="info-value">
+
                                 @if($booking->payment_status === 'paid')
-                                    <span class="badge badge-success">Đã thanh toán</span>
-                                @elseif($booking->payment_status === 'pending')
-                                    <span class="badge badge-warning">Chờ thanh toán</span>
+
+                                    <span class="badge badge-success">
+                                        Đã thanh toán
+                                    </span>
+
+                                @elseif(
+                                    in_array(
+                                        $booking->payment_status,
+                                        ['pending', 'unpaid'],
+                                        true
+                                    )
+                                )
+
+                                    <span class="badge badge-warning">
+                                        Chờ thanh toán
+                                    </span>
+
                                 @else
-                                    <span class="badge badge-dark">{{ $booking->payment_status ?? 'Không xác định' }}</span>
+
+                                    <span class="badge badge-dark">
+
+                                        {{ $booking->payment_status
+                                            ?? 'Không xác định' }}
+
+                                    </span>
+
                                 @endif
+
                             </div>
+
                         </div>
+
                     </div>
 
+                    {{-- THỐNG KÊ VÉ --}}
+
                     <div class="booking-stats">
+
                         <div class="stat-box">
-                            <span>Tổng số vé</span>
-                            <strong>{{ $totalTickets }}</strong>
+
+                            <span>
+                                Tổng số vé
+                            </span>
+
+                            <strong>
+                                {{ $totalTickets }}
+                            </strong>
+
                         </div>
 
                         <div class="stat-box success">
-                            <span>Vé còn hiệu lực</span>
-                            <strong>{{ $activeTickets }}</strong>
+
+                            <span>
+                                Vé còn hiệu lực
+                            </span>
+
+                            <strong>
+                                {{ $activeTickets }}
+                            </strong>
+
                         </div>
 
                         <div class="stat-box">
-                            <span>Vé đã sử dụng</span>
-                            <strong>{{ $usedTickets }}</strong>
+
+                            <span>
+                                Vé đã sử dụng
+                            </span>
+
+                            <strong>
+                                {{ $usedTickets }}
+                            </strong>
+
                         </div>
 
                         <div class="stat-box danger">
-                            <span>Vé đã hủy</span>
-                            <strong>{{ $cancelledTickets }}</strong>
+
+                            <span>
+                                Vé đã hủy
+                            </span>
+
+                            <strong>
+                                {{ $cancelledTickets }}
+                            </strong>
+
                         </div>
 
                         <div class="stat-box warning">
-                            <span>Chờ / đã hoàn tiền</span>
-                            <strong>{{ $waitingRefundTickets }} / {{ $refundedTickets }}</strong>
+
+                            <span>
+                                Chờ / đã hoàn tiền
+                            </span>
+
+                            <strong>
+
+                                {{ $waitingRefundTickets }}
+                                /
+                                {{ $refundedTickets }}
+
+                            </strong>
+
                         </div>
+
                     </div>
+
+                    {{-- ====================================== --}}
+                    {{-- DANH SÁCH VÉ CẦN HOÀN TIỀN TRONG ĐƠN --}}
+                    {{-- ====================================== --}}
+
+                    @if($waitingRefundTickets > 0)
+
+                        <div class="waiting-refund-summary">
+
+                            <h3>
+
+                                Có {{ $waitingRefundTickets }}
+                                vé đang chờ hoàn tiền
+
+                            </h3>
+
+                            <p>
+
+                                Chọn đúng mã vé cần xử lý.
+                                Hệ thống sẽ chuyển đến thông tin
+                                hoàn tiền của vé đó.
+
+                                Những vé khác trong cùng đơn
+                                không bị ảnh hưởng.
+
+                            </p>
+
+                            <div class="waiting-refund-total">
+
+                                <span>
+                                    Tổng số tiền đang chờ hoàn
+                                </span>
+
+                                <strong>
+
+                                    {{ number_format(
+                                        (float) $totalWaitingRefundAmount,
+                                        0,
+                                        ',',
+                                        '.'
+                                    ) }} đ
+
+                                </strong>
+
+                            </div>
+
+                            <div class="waiting-refund-table-wrapper">
+
+                                <table class="waiting-refund-table">
+
+                                    <thead>
+
+                                        <tr>
+                                            <th>STT</th>
+                                            <th>Mã vé</th>
+                                            <th>Hành khách</th>
+                                            <th>Tiền hoàn</th>
+                                            <th>Trạng thái</th>
+                                            <th>Thao tác</th>
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody>
+
+                                        @foreach($waitingRefundList as $refundTicket)
+
+                                            <tr>
+
+                                                <td>
+                                                    {{ $loop->iteration }}
+                                                </td>
+
+                                                <td>
+
+                                                    <span class="waiting-ticket-code">
+
+                                                        {{ $refundTicket->ticket_code }}
+
+                                                    </span>
+
+                                                </td>
+
+                                                <td>
+
+                                                    {{ $refundTicket->passenger_name }}
+
+                                                </td>
+
+                                                <td>
+
+                                                    <span class="waiting-ticket-amount">
+
+                                                        {{ number_format(
+                                                            (float) (
+                                                                $refundTicket->refund_amount
+                                                                ?? 0
+                                                            ),
+                                                            0,
+                                                            ',',
+                                                            '.'
+                                                        ) }} đ
+
+                                                    </span>
+
+                                                </td>
+
+                                                <td>
+
+                                                    <span class="badge badge-warning">
+                                                        Chờ hoàn tiền
+                                                    </span>
+
+                                                </td>
+
+                                                <td>
+
+                                                    <a
+                                                        href="#ticket-{{ $refundTicket->id }}"
+                                                        class="jump-refund-btn"
+                                                    >
+                                                        Xử lý hoàn tiền
+                                                    </a>
+
+                                                </td>
+
+                                            </tr>
+
+                                        @endforeach
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    @endif
 
                 </div>
 
             </section>
 
-            {{-- TICKETS --}}
+            {{-- ====================================== --}}
+            {{-- DANH SÁCH VÉ TRONG ĐƠN --}}
+            {{-- ====================================== --}}
+
             <div class="tickets-title">
+
                 <div class="tickets-title-line"></div>
+
                 <div>
-                    <h2>Danh sách vé trong đơn</h2>
-                    <span>Mỗi khối dưới đây là một vé riêng của một hành khách.</span>
+
+                    <h2>
+                        Danh sách vé trong đơn
+                    </h2>
+
+                    <span>
+
+                        Mỗi khối dưới đây là một vé riêng
+                        của một hành khách.
+
+                    </span>
+
                 </div>
+
             </div>
 
             @forelse($booking->tickets as $index => $ticket)
-                <section class="ticket-card">
+
+                @php
+
+                    $isWaitingRefund =
+                        $ticket->ticket_status === 'cancelled'
+                        && $ticket->refund_status === 'waiting_confirmation';
+
+                    $checkedInAt =
+                        $checkInTimes->get($ticket->id);
+
+                    $departureAt = $ticket->flight
+                        ? $ticket->flight->departureDateTime()
+                        : null;
+
+                    $arrivalAt = $ticket->flight
+                        ? $ticket->flight->arrivalDateTime()
+                        : null;
+
+                @endphp
+
+                <section
+                    id="ticket-{{ $ticket->id }}"
+                    class="ticket-card {{ $isWaitingRefund
+                        ? 'ticket-waiting-refund'
+                        : '' }}"
+                >
+
+                    {{-- TIÊU ĐỀ TỪNG VÉ --}}
 
                     <div class="ticket-header">
 
                         <div class="ticket-title-wrap">
+
                             <div class="ticket-icon">
+
                                 <svg viewBox="0 0 24 24">
                                     <path d="M4 7h16v10H4z"/>
                                     <path d="M8 11h8"/>
                                     <path d="M8 15h5"/>
                                 </svg>
+
                             </div>
 
                             <div>
+
                                 <h3>
+
                                     Vé {{ $ticket->ticket_code }}
+
                                 </h3>
+
                                 <p>
+
                                     Hành khách {{ $index + 1 }}:
+
                                     {{ $ticket->passenger_name }}
+
                                 </p>
+
                             </div>
+
                         </div>
 
-                        <div class="ticket-status-wrap">
-                            <span class="ticket-status-label">Trạng thái vé</span>
+                        {{-- TRẠNG THÁI VÉ --}}
 
-                            @if($ticket->ticket_status === 'active')
-                                <span class="badge badge-success">Còn hiệu lực</span>
-                            @elseif($ticket->ticket_status === 'used')
-                                <span class="badge badge-blue">Đã sử dụng</span>
-                            @elseif($ticket->ticket_status === 'cancelled')
-                                <span class="badge badge-danger">Đã hủy</span>
-                            @else
-                                <span class="badge badge-dark">{{ $ticket->ticket_status }}</span>
-                            @endif
+                        <div class="ticket-status-wrap">
+
+                            <span class="ticket-status-label">
+                                Trạng thái vé
+                            </span>
+
+                            <div class="ticket-status-badges">
+
+                                @if($ticket->ticket_status === 'active')
+
+                                    <span class="badge badge-success">
+                                        Còn hiệu lực
+                                    </span>
+
+                                @elseif($ticket->ticket_status === 'used')
+
+                                    <span class="badge badge-blue">
+                                        Đã sử dụng
+                                    </span>
+
+                                @elseif($ticket->ticket_status === 'cancelled')
+
+                                    <span class="badge badge-danger">
+                                        Đã hủy
+                                    </span>
+
+                                    @if($ticket->refund_status === 'waiting_confirmation')
+
+                                        <span class="badge badge-warning">
+                                            Chờ hoàn tiền
+                                        </span>
+
+                                    @elseif($ticket->refund_status === 'refunded')
+
+                                        <span class="badge badge-success">
+                                            Đã hoàn tiền
+                                        </span>
+
+                                    @endif
+
+                                @elseif($ticket->ticket_status === 'pending')
+
+                                    <span class="badge badge-warning">
+                                        Chờ xác nhận
+                                    </span>
+
+                                @else
+
+                                    <span class="badge badge-dark">
+
+                                        {{ $ticket->ticket_status }}
+
+                                    </span>
+
+                                @endif
+
+                            </div>
+
                         </div>
 
                     </div>
 
                     <div class="ticket-body">
 
-                        {{-- FLIGHT SUMMARY --}}
+                        {{-- ====================================== --}}
+                        {{-- THÔNG TIN HÀNH TRÌNH --}}
+                        {{-- ====================================== --}}
+
                         <div class="flight-summary">
 
                             <div class="airport-block">
+
                                 <div class="airport-city">
-                                    {{ $ticket->flight?->departureAirport?->city ?? '---' }}
+
+                                    {{ $ticket->flight?->departureAirport?->city
+                                        ?? '---' }}
+
                                 </div>
+
                                 <div class="airport-label">
-                                    {{ $ticket->flight?->departureAirport?->name ?? 'Sân bay đi' }}<br>
-                                    {{ optional($ticket->flight?->flight_date)->format('d/m/Y') }}
-                                    ·
-                                    {{ $ticket->flight?->departure_time }}
+
+                                    {{ $ticket->flight?->departureAirport?->name
+                                        ?? 'Sân bay đi' }}
+
+                                    <br>
+
+                                    {{ $departureAt
+                                        ? $departureAt->format('d/m/Y H:i')
+                                        : '---' }}
+
                                 </div>
+
                             </div>
 
                             <div class="route-center">
+
                                 <div class="flight-code">
-                                    {{ $ticket->flight?->flight_code ?? '---' }}
+
+                                    {{ $ticket->flight?->flight_code
+                                        ?? '---' }}
+
                                 </div>
 
                                 <div class="route-line">
+
                                     <div class="line"></div>
+
                                     <div class="plane-svg">
+
                                         <svg viewBox="0 0 24 24">
                                             <path d="M2 16l20-5-20-5 3 5-3 5z"/>
                                         </svg>
+
                                     </div>
+
                                     <div class="line"></div>
+
                                 </div>
+
                             </div>
 
                             <div class="airport-block">
+
                                 <div class="airport-city">
-                                    {{ $ticket->flight?->arrivalAirport?->city ?? '---' }}
+
+                                    {{ $ticket->flight?->arrivalAirport?->city
+                                        ?? '---' }}
+
                                 </div>
+
                                 <div class="airport-label">
-                                    {{ $ticket->flight?->arrivalAirport?->name ?? 'Sân bay đến' }}<br>
-                                    {{ optional($ticket->flight?->flight_date)->format('d/m/Y') }}
-                                    ·
-                                    {{ $ticket->flight?->arrival_time }}
+
+                                    {{ $ticket->flight?->arrivalAirport?->name
+                                        ?? 'Sân bay đến' }}
+
+                                    <br>
+
+                                    {{ $arrivalAt
+                                        ? $arrivalAt->format('d/m/Y H:i')
+                                        : '---' }}
+
                                 </div>
+
                             </div>
 
                         </div>
 
-                        {{-- PASSENGER INFO --}}
+                        {{-- ====================================== --}}
+                        {{-- THÔNG TIN HÀNH KHÁCH --}}
+                        {{-- ====================================== --}}
+
                         <div class="ticket-section">
-                            <div class="section-title">Thông tin hành khách</div>
+
+                            <div class="section-title">
+                                Thông tin hành khách
+                            </div>
 
                             <div class="detail-grid">
+
                                 <div class="detail-item">
-                                    <span class="detail-label">Họ và tên</span>
+
+                                    <span class="detail-label">
+                                        Họ và tên
+                                    </span>
+
                                     <div class="detail-value strong">
+
                                         {{ $ticket->passenger_name }}
+
                                     </div>
+
                                 </div>
 
                                 <div class="detail-item">
-                                    <span class="detail-label">Ngày sinh</span>
+
+                                    <span class="detail-label">
+                                        Ngày sinh
+                                    </span>
+
                                     <div class="detail-value">
-                                        {{ optional($ticket->date_of_birth)->format('d/m/Y') ?: '-' }}
+
+                                        {{ optional($ticket->date_of_birth)
+                                            ->format('d/m/Y') ?: '-' }}
+
                                     </div>
+
                                 </div>
 
                                 <div class="detail-item">
-                                    <span class="detail-label">Giới tính</span>
+
+                                    <span class="detail-label">
+                                        Giới tính
+                                    </span>
+
                                     <div class="detail-value">
+
                                         {{ $ticket->gender ?: '-' }}
+
                                     </div>
+
                                 </div>
 
                                 <div class="detail-item">
-                                    <span class="detail-label">CCCD / Hộ chiếu</span>
+
+                                    <span class="detail-label">
+                                        CCCD / Hộ chiếu
+                                    </span>
+
                                     <div class="detail-value">
+
                                         {{ $ticket->identity_number ?: '-' }}
+
                                     </div>
+
                                 </div>
 
                                 <div class="detail-item">
-                                    <span class="detail-label">Số điện thoại</span>
+
+                                    <span class="detail-label">
+                                        Số điện thoại
+                                    </span>
+
                                     <div class="detail-value">
+
                                         {{ $ticket->phone ?: '-' }}
+
                                     </div>
+
                                 </div>
 
                                 <div class="detail-item">
-                                    <span class="detail-label">Email hành khách</span>
+
+                                    <span class="detail-label">
+                                        Email hành khách
+                                    </span>
+
                                     <div class="detail-value">
+
                                         {{ $ticket->email ?: '-' }}
+
                                     </div>
+
                                 </div>
 
                                 <div class="detail-item">
-                                    <span class="detail-label">Mã chuyến bay</span>
+
+                                    <span class="detail-label">
+                                        Mã chuyến bay
+                                    </span>
+
                                     <div class="detail-value">
+
                                         {{ $ticket->flight?->flight_code ?: '-' }}
+
                                     </div>
+
                                 </div>
 
                                 <div class="detail-item">
-                                    <span class="detail-label">Máy bay</span>
+
+                                    <span class="detail-label">
+                                        Máy bay
+                                    </span>
+
                                     <div class="detail-value">
-                                        {{ $ticket->flight?->aircraft?->name ?? $ticket->flight?->aircraft?->code ?? '-' }}
+
+                                        {{ $ticket->flight?->aircraft?->name
+                                            ?? $ticket->flight?->aircraft?->code
+                                            ?? '-' }}
+
                                     </div>
+
                                 </div>
+
                             </div>
+
                         </div>
 
-                        {{-- SEAT + PRICE --}}
+                        {{-- ====================================== --}}
+                        {{-- THỜI GIAN CHECK-IN --}}
+                        {{-- ====================================== --}}
+
                         <div class="ticket-section">
-                            <div class="section-title">Ghế và giá vé</div>
+
+                            <div class="section-title">
+                                Thông tin check-in
+                            </div>
 
                             <div class="detail-grid">
-                                <div class="detail-item">
-                                    <span class="detail-label">Ghế</span>
-                                    <div class="detail-value strong">
-                                        {{ $ticket->flightSeat?->seat_number ?? '-' }}
-                                    </div>
-                                </div>
 
                                 <div class="detail-item">
-                                    <span class="detail-label">Hạng ghế</span>
+
+                                    <span class="detail-label">
+                                        Giờ khởi hành
+                                    </span>
+
                                     <div class="detail-value">
-                                        {{ $ticket->seat_class === 'vip' ? 'VIP' : 'Phổ thông' }}
+
+                                        {{ $departureAt
+                                            ? $departureAt->format('d/m/Y H:i')
+                                            : '-' }}
+
                                     </div>
+
                                 </div>
 
                                 <div class="detail-item">
-                                    <span class="detail-label">Giá vé</span>
-                                    <div class="detail-value price-value">
-                                        {{ number_format((float) $ticket->price, 0, ',', '.') }} đ
+
+                                    <span class="detail-label">
+                                        Mở check-in
+                                    </span>
+
+                                    <div class="detail-value">
+
+                                        {{ $ticket->flight
+                                            ? $ticket->flight
+                                                ->checkInOpensAt()
+                                                ->format('d/m/Y H:i')
+                                            : '-' }}
+
                                     </div>
+
                                 </div>
 
                                 <div class="detail-item">
-                                    <span class="detail-label">Tổng vé + hành lý</span>
-                                    <div class="detail-value price-value">
-                                        {{ number_format((float) $ticket->price + (float) $ticket->baggage_price, 0, ',', '.') }} đ
+
+                                    <span class="detail-label">
+                                        Đóng check-in
+                                    </span>
+
+                                    <div class="detail-value">
+
+                                        {{ $ticket->flight
+                                            ? $ticket->flight
+                                                ->checkInClosesAt()
+                                                ->format('d/m/Y H:i')
+                                            : '-' }}
+
                                     </div>
+
                                 </div>
+
+                                <div class="detail-item">
+
+                                    <span class="detail-label">
+                                        Trạng thái check-in
+                                    </span>
+
+                                    <div class="detail-value">
+
+                                        @if($ticket->ticket_status === 'used')
+
+                                            <span class="badge badge-success">
+                                                Đã check-in
+                                            </span>
+
+                                        @elseif($ticket->ticket_status === 'cancelled')
+
+                                            <span class="badge badge-danger">
+                                                Vé đã hủy
+                                            </span>
+
+                                        @else
+
+                                            <span class="badge badge-dark">
+                                                Chưa check-in
+                                            </span>
+
+                                        @endif
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div
+                                class="checkin-time-box {{ $checkedInAt
+                                    ? 'checked'
+                                    : '' }}"
+                            >
+
+                                <span>
+                                    THỜI GIAN CHECK-IN THỰC TẾ
+                                </span>
+
+                                <strong>
+
+                                    @if($checkedInAt)
+
+                                        {{ \Carbon\Carbon::parse(
+                                            $checkedInAt,
+                                            config('app.timezone')
+                                        )->timezone('Asia/Ho_Chi_Minh')
+                                            ->format('d/m/Y H:i:s') }}
+
+                                    @else
+
+                                        Chưa có thời gian check-in được ghi nhận
+
+                                    @endif
+
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        {{-- ====================================== --}}
+                        {{-- GHẾ VÀ GIÁ VÉ --}}
+                        {{-- ====================================== --}}
+
+                        <div class="ticket-section">
+
+                            <div class="section-title">
+                                Ghế và giá vé
+                            </div>
+
+                            <div class="detail-grid">
+
+                                <div class="detail-item">
+
+                                    <span class="detail-label">
+                                        Ghế
+                                    </span>
+
+                                    <div class="detail-value strong">
+
+                                        {{ $ticket->flightSeat?->seat_number
+                                            ?? '-' }}
+
+                                    </div>
+
+                                </div>
+
+                                <div class="detail-item">
+
+                                    <span class="detail-label">
+                                        Hạng ghế
+                                    </span>
+
+                                    <div class="detail-value">
+
+                                        {{ $ticket->seat_class === 'vip'
+                                            ? 'VIP'
+                                            : 'Phổ thông' }}
+
+                                    </div>
+
+                                </div>
+
+                                <div class="detail-item">
+
+                                    <span class="detail-label">
+                                        Giá vé
+                                    </span>
+
+                                    <div class="detail-value price-value">
+
+                                        {{ number_format(
+                                            (float) $ticket->price,
+                                            0,
+                                            ',',
+                                            '.'
+                                        ) }} đ
+
+                                    </div>
+
+                                </div>
+
+                                <div class="detail-item">
+
+                                    <span class="detail-label">
+                                        Tổng vé + hành lý
+                                    </span>
+
+                                    <div class="detail-value price-value">
+
+                                        {{ number_format(
+                                            (float) $ticket->price
+                                            + (float) $ticket->baggage_price,
+                                            0,
+                                            ',',
+                                            '.'
+                                        ) }} đ
+
+                                    </div>
+
+                                </div>
+
                             </div>
 
                             <div class="ticket-summary-box">
+
                                 <div class="summary-row">
-                                    <span>Hành lý ký gửi</span>
+
+                                    <span>
+                                        Hành lý ký gửi
+                                    </span>
+
                                     <strong>
-                                        {{ (int) $ticket->baggage_weight > 0 ? ((int) $ticket->baggage_weight . ' kg') : 'Không mua thêm' }}
+
+                                        {{ (int) $ticket->baggage_weight > 0
+                                            ? (
+                                                (int) $ticket->baggage_weight
+                                                . ' kg'
+                                            )
+                                            : 'Không mua thêm' }}
+
                                     </strong>
+
                                 </div>
 
                                 <div class="summary-row">
-                                    <span>Phí hành lý</span>
+
+                                    <span>
+                                        Phí hành lý
+                                    </span>
+
                                     <strong>
-                                        {{ number_format((float) $ticket->baggage_price, 0, ',', '.') }} đ
+
+                                        {{ number_format(
+                                            (float) $ticket->baggage_price,
+                                            0,
+                                            ',',
+                                            '.'
+                                        ) }} đ
+
                                     </strong>
+
                                 </div>
 
                                 <div class="summary-row total">
-                                    <span>Tổng tiền của vé này</span>
+
+                                    <span>
+                                        Tổng tiền của vé này
+                                    </span>
+
                                     <strong>
-                                        {{ number_format((float) $ticket->price + (float) $ticket->baggage_price, 0, ',', '.') }} đ
+
+                                        {{ number_format(
+                                            (float) $ticket->price
+                                            + (float) $ticket->baggage_price,
+                                            0,
+                                            ',',
+                                            '.'
+                                        ) }} đ
+
                                     </strong>
+
                                 </div>
+
                             </div>
+
                         </div>
 
-                        {{-- REFUND SECTION --}}
-                        <div class="ticket-section">
-                            <div class="section-title">Tình trạng hủy vé / hoàn tiền</div>
+                        {{-- ====================================== --}}
+                        {{-- TÌNH TRẠNG HỦY VÉ / HOÀN TIỀN --}}
+                        {{-- ====================================== --}}
 
-                            @if($ticket->refund_status === 'waiting_confirmation')
+                        <div class="ticket-section">
+
+                            <div class="section-title">
+                                Tình trạng hủy vé / hoàn tiền
+                            </div>
+
+                            {{-- VÉ CHỜ HOÀN TIỀN --}}
+
+                            @if(
+                                $ticket->ticket_status === 'cancelled'
+                                && $ticket->refund_status === 'waiting_confirmation'
+                            )
+
                                 <div class="refund-box waiting">
+
                                     <div class="refund-box-header">
+
                                         <div>
-                                            <h4>Yêu cầu hoàn tiền đang chờ admin xử lý</h4>
+
+                                            <h4>
+                                                Yêu cầu hoàn tiền đang chờ Admin xử lý
+                                            </h4>
+
                                             <p>
-                                                Vé này đã được khách hàng xác nhận hủy.
-                                                Ghế đã được giải phóng. Admin chỉ cần kiểm tra thông tin và bấm
-                                                <strong>Xác nhận đã hoàn tiền</strong> sau khi chuyển khoản xong.
+
+                                                Vé này đã được khách hàng
+                                                xác nhận hủy.
+
+                                                Ghế đã được giải phóng.
+
+                                                Admin kiểm tra thông tin,
+                                                thực hiện chuyển khoản
+                                                và bấm
+
+                                                <strong>
+                                                    Xác nhận đã hoàn tiền
+                                                </strong>
+
+                                                sau khi chuyển khoản xong.
+
                                             </p>
+
                                         </div>
 
-                                        <span class="badge badge-warning">Chờ hoàn tiền</span>
+                                        <span class="badge badge-warning">
+                                            Chờ hoàn tiền
+                                        </span>
+
                                     </div>
 
                                     <div class="refund-box-body">
+
                                         <div class="refund-grid">
+
                                             <div class="refund-item">
-                                                <span>Số tiền hoàn</span>
+
+                                                <span>
+                                                    Số tiền hoàn
+                                                </span>
+
                                                 <strong class="refund-amount">
-                                                    {{ number_format((float) ($ticket->refund_amount ?? 0), 0, ',', '.') }} đ
+
+                                                    {{ number_format(
+                                                        (float) (
+                                                            $ticket->refund_amount
+                                                            ?? 0
+                                                        ),
+                                                        0,
+                                                        ',',
+                                                        '.'
+                                                    ) }} đ
+
                                                 </strong>
+
                                             </div>
 
                                             <div class="refund-item">
-                                                <span>Ngân hàng</span>
-                                                <strong>{{ $ticket->refund_bank_name ?? '-' }}</strong>
+
+                                                <span>
+                                                    Ngân hàng
+                                                </span>
+
+                                                <strong>
+
+                                                    {{ $ticket->refund_bank_name
+                                                        ?? '-' }}
+
+                                                </strong>
+
                                             </div>
 
                                             <div class="refund-item">
-                                                <span>Số tài khoản</span>
-                                                <strong>{{ $ticket->refund_account_number ?? '-' }}</strong>
+
+                                                <span>
+                                                    Số tài khoản
+                                                </span>
+
+                                                <strong>
+
+                                                    {{ $ticket->refund_account_number
+                                                        ?? '-' }}
+
+                                                </strong>
+
                                             </div>
 
                                             <div class="refund-item">
-                                                <span>Chủ tài khoản</span>
-                                                <strong>{{ $ticket->refund_account_name ?? '-' }}</strong>
+
+                                                <span>
+                                                    Chủ tài khoản
+                                                </span>
+
+                                                <strong>
+
+                                                    {{ $ticket->refund_account_name
+                                                        ?? '-' }}
+
+                                                </strong>
+
                                             </div>
+
                                         </div>
 
                                         <div class="refund-note waiting">
-                                            Vé này thuộc cùng đơn với các vé khác, nhưng chỉ
-                                            <strong>riêng vé {{ $ticket->ticket_code }}</strong>
-                                            đang có yêu cầu hoàn tiền.
-                                            Những vé còn lại trong cùng đơn nếu chưa hủy thì vẫn giữ nguyên trạng thái bình thường.
+
+                                            Vé cần xử lý hoàn tiền:
+
+                                            <strong>
+                                                {{ $ticket->ticket_code }}
+                                            </strong>
+
+                                            <br>
+
+                                            Hành khách:
+
+                                            <strong>
+                                                {{ $ticket->passenger_name }}
+                                            </strong>
+
+                                            <br>
+
+                                            Số tiền cần hoàn:
+
+                                            <strong>
+
+                                                {{ number_format(
+                                                    (float) (
+                                                        $ticket->refund_amount
+                                                        ?? 0
+                                                    ),
+                                                    0,
+                                                    ',',
+                                                    '.'
+                                                ) }} đ
+
+                                            </strong>
+
+                                            <br>
+
+                                            Thao tác xác nhận chỉ áp dụng
+                                            cho vé này.
+
+                                            Những vé còn lại trong cùng đơn
+                                            vẫn giữ nguyên trạng thái.
+
                                         </div>
 
+                                        {{-- ====================================== --}}
+                                        {{-- GIỮ NGUYÊN ROUTE XÁC NHẬN HOÀN TIỀN --}}
+                                        {{-- ====================================== --}}
+
                                         <div class="refund-actions">
+
                                             <form
-                                                action="{{ route('admin.bookings.confirm-refund', [$booking->id, $ticket->id]) }}"
+                                                action="{{ route(
+                                                    'admin.bookings.confirm-refund',
+                                                    [
+                                                        $booking->id,
+                                                        $ticket->id
+                                                    ]
+                                                ) }}"
                                                 method="POST"
-                                                onsubmit="return confirm('Bạn xác nhận đã hoàn tiền cho vé {{ $ticket->ticket_code }}?');"
+                                                onsubmit="return confirmRefundTicket(this);"
+                                                data-ticket-code="{{ $ticket->ticket_code }}"
+                                                data-passenger-name="{{ $ticket->passenger_name }}"
+                                                data-refund-amount="{{ number_format(
+                                                    (float) (
+                                                        $ticket->refund_amount
+                                                        ?? 0
+                                                    ),
+                                                    0,
+                                                    ',',
+                                                    '.'
+                                                ) }} đ"
                                             >
+
                                                 @csrf
+
                                                 <button
                                                     type="submit"
                                                     class="refund-confirm-btn"
                                                 >
+
                                                     Xác nhận đã hoàn tiền cho vé này
+
                                                 </button>
+
                                             </form>
+
                                         </div>
+
                                     </div>
+
                                 </div>
 
+                            {{-- VÉ ĐÃ HOÀN TIỀN --}}
+
                             @elseif($ticket->refund_status === 'refunded')
+
                                 <div class="refund-box refunded">
+
                                     <div class="refund-box-header">
+
                                         <div>
-                                            <h4>Đã hoàn tiền cho khách hàng</h4>
+
+                                            <h4>
+                                                Đã hoàn tiền cho khách hàng
+                                            </h4>
+
                                             <p>
-                                                Yêu cầu hoàn tiền của vé này đã được xử lý hoàn tất.
+
+                                                Yêu cầu hoàn tiền của vé này
+                                                đã được Admin xác nhận
+                                                xử lý hoàn tất.
+
                                             </p>
+
                                         </div>
 
-                                        <span class="badge badge-success">Đã hoàn tiền</span>
+                                        <span class="badge badge-success">
+                                            Đã hoàn tiền
+                                        </span>
+
                                     </div>
 
                                     <div class="refund-box-body">
+
                                         <div class="refund-grid">
+
                                             <div class="refund-item">
-                                                <span>Số tiền hoàn</span>
+
+                                                <span>
+                                                    Số tiền hoàn
+                                                </span>
+
                                                 <strong class="refund-amount">
-                                                    {{ number_format((float) ($ticket->refund_amount ?? 0), 0, ',', '.') }} đ
+
+                                                    {{ number_format(
+                                                        (float) (
+                                                            $ticket->refund_amount
+                                                            ?? 0
+                                                        ),
+                                                        0,
+                                                        ',',
+                                                        '.'
+                                                    ) }} đ
+
                                                 </strong>
+
                                             </div>
 
                                             <div class="refund-item">
-                                                <span>Ngân hàng</span>
-                                                <strong>{{ $ticket->refund_bank_name ?? '-' }}</strong>
+
+                                                <span>
+                                                    Ngân hàng
+                                                </span>
+
+                                                <strong>
+
+                                                    {{ $ticket->refund_bank_name
+                                                        ?? '-' }}
+
+                                                </strong>
+
                                             </div>
 
                                             <div class="refund-item">
-                                                <span>Số tài khoản</span>
-                                                <strong>{{ $ticket->refund_account_number ?? '-' }}</strong>
+
+                                                <span>
+                                                    Số tài khoản
+                                                </span>
+
+                                                <strong>
+
+                                                    {{ $ticket->refund_account_number
+                                                        ?? '-' }}
+
+                                                </strong>
+
                                             </div>
 
                                             <div class="refund-item">
-                                                <span>Chủ tài khoản</span>
-                                                <strong>{{ $ticket->refund_account_name ?? '-' }}</strong>
+
+                                                <span>
+                                                    Chủ tài khoản
+                                                </span>
+
+                                                <strong>
+
+                                                    {{ $ticket->refund_account_name
+                                                        ?? '-' }}
+
+                                                </strong>
+
                                             </div>
+
                                         </div>
 
                                         <div class="refund-note refunded">
-                                            Admin đã xác nhận hoàn tiền xong cho vé
-                                            <strong>{{ $ticket->ticket_code }}</strong>.
-                                            Nếu đơn này có nhiều vé thì chỉ vé này được hoàn tiền,
-                                            các vé khác vẫn hiển thị đúng trạng thái riêng của chúng.
+
+                                            Admin đã xác nhận hoàn tiền
+                                            xong cho vé
+
+                                            <strong>
+                                                {{ $ticket->ticket_code }}
+                                            </strong>.
+
+                                            <br>
+
+                                            Hành khách:
+
+                                            <strong>
+                                                {{ $ticket->passenger_name }}
+                                            </strong>
+
+                                            <br>
+
+                                            Nếu đơn có nhiều vé thì
+                                            chỉ vé này được xác nhận
+                                            hoàn tiền.
+
+                                            Các vé khác vẫn hiển thị
+                                            đúng trạng thái riêng.
+
                                         </div>
+
+                                        <div class="refunded-time">
+
+                                            Thời gian xác nhận hoàn tiền:
+
+                                            @if($ticket->refunded_at)
+
+                                                {{ \Carbon\Carbon::parse(
+                                                    $ticket->refunded_at,
+                                                    config('app.timezone')
+                                                )->timezone('Asia/Ho_Chi_Minh')
+                                                    ->format('d/m/Y H:i:s') }}
+
+                                            @else
+
+                                                Chưa có thời gian ghi nhận
+
+                                            @endif
+
+                                        </div>
+
                                     </div>
+
                                 </div>
+
+                            {{-- VÉ ĐÃ HỦY NHƯNG CHƯA CÓ TRẠNG THÁI HOÀN TIỀN --}}
 
                             @elseif($ticket->ticket_status === 'cancelled')
+
                                 <div class="refund-box none">
+
                                     <div class="refund-box-header">
+
                                         <div>
-                                            <h4>Vé đã hủy nhưng chưa có trạng thái hoàn tiền</h4>
+
+                                            <h4>
+                                                Vé đã hủy
+                                            </h4>
+
                                             <p>
-                                                Vé này đã chuyển sang trạng thái hủy.
-                                                Nếu đây là trường hợp đặc biệt chưa ghi nhận hoàn tiền thì kiểm tra lại dữ liệu trong CSDL.
+
+                                                Vé này đã chuyển sang
+                                                trạng thái hủy nhưng
+                                                không có yêu cầu hoàn tiền
+                                                đang chờ xử lý.
+
                                             </p>
+
                                         </div>
 
-                                        <span class="badge badge-danger">Đã hủy</span>
+                                        <span class="badge badge-danger">
+                                            Đã hủy
+                                        </span>
+
                                     </div>
 
                                     <div class="refund-box-body">
+
                                         <div class="refund-note none">
-                                            Không tìm thấy trạng thái `refund_status`.
-                                            Bạn nên kiểm tra lại dữ liệu của vé này nếu muốn theo dõi hoàn tiền rõ ràng.
+
+                                            Trạng thái hoàn tiền:
+
+                                            <strong>
+
+                                                {{ $ticket->refund_status
+                                                    ?? 'Chưa ghi nhận' }}
+
+                                            </strong>
+
+                                            <br>
+
+                                            Admin có thể kiểm tra lại dữ liệu
+                                            của vé này nếu cần đối soát.
+
                                         </div>
+
                                     </div>
+
                                 </div>
+
+                            {{-- VÉ KHÔNG CÓ YÊU CẦU HOÀN TIỀN --}}
 
                             @else
+
                                 <div class="refund-box none">
+
                                     <div class="refund-box-header">
+
                                         <div>
-                                            <h4>Không có yêu cầu hoàn tiền</h4>
+
+                                            <h4>
+                                                Không có yêu cầu hoàn tiền
+                                            </h4>
+
                                             <p>
-                                                Vé này hiện chưa có thao tác hủy / hoàn tiền.
+
+                                                Vé này hiện chưa có
+                                                yêu cầu hủy / hoàn tiền
+                                                hợp lệ đang chờ xử lý.
+
                                             </p>
+
                                         </div>
 
-                                        <span class="badge badge-dark">Bình thường</span>
+                                        <span class="badge badge-dark">
+                                            Bình thường
+                                        </span>
+
                                     </div>
 
                                     <div class="refund-box-body">
+
                                         <div class="refund-note none">
-                                            Vé <strong>{{ $ticket->ticket_code }}</strong> vẫn đang hoạt động bình thường
-                                            hoặc đã sử dụng, không có yêu cầu hoàn tiền nào gắn với vé này.
+
+                                            Vé
+
+                                            <strong>
+                                                {{ $ticket->ticket_code }}
+                                            </strong>
+
+                                            không có yêu cầu hoàn tiền
+                                            hợp lệ cần Admin xác nhận.
+
                                         </div>
+
                                     </div>
+
                                 </div>
+
                             @endif
 
                         </div>
 
                     </div>
+
                 </section>
+
             @empty
+
                 <div class="empty-box">
+
                     Không có vé nào trong đơn đặt vé này.
+
                 </div>
+
             @endforelse
 
+            <div class="bottom-actions">
+
+                <a
+                    href="{{ route('admin.bookings.index') }}"
+                    class="back-btn"
+                >
+
+                    ← Quay lại danh sách vé
+
+                </a>
+
+            </div>
+
         </div>
+
     </main>
+
 </div>
+
+<script>
+
+    /*
+    |--------------------------------------------------------------------------
+    | XÁC NHẬN ĐÚNG VÉ TRƯỚC KHI HOÀN TIỀN
+    |--------------------------------------------------------------------------
+    */
+
+    function confirmRefundTicket(form) {
+
+        const ticketCode =
+            form.dataset.ticketCode || '';
+
+        const passengerName =
+            form.dataset.passengerName || '';
+
+        const refundAmount =
+            form.dataset.refundAmount || '0 đ';
+
+        const message =
+            'XÁC NHẬN ĐÃ HOÀN TIỀN\n\n'
+            + 'Mã vé: ' + ticketCode + '\n'
+            + 'Hành khách: ' + passengerName + '\n'
+            + 'Số tiền hoàn: ' + refundAmount + '\n\n'
+            + 'Bạn đã chuyển khoản hoàn tiền cho khách hàng chưa?\n\n'
+            + 'Thao tác chỉ xác nhận hoàn tiền cho vé này, '
+            + 'không ảnh hưởng các vé khác trong cùng đơn.';
+
+        return window.confirm(message);
+
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | TỰ ĐỘNG CUỘN ĐẾN ĐÚNG VÉ ĐƯỢC CHỌN
+    |--------------------------------------------------------------------------
+    */
+
+    (function () {
+
+        function scrollToSelectedTicket() {
+
+            const hash = window.location.hash;
+
+            if (
+                !hash
+                || !/^#ticket-\d+$/.test(hash)
+            ) {
+
+                return;
+
+            }
+
+            const ticketId =
+                hash.substring(1);
+
+            const ticketElement =
+                document.getElementById(ticketId);
+
+            if (!ticketElement) {
+
+                return;
+
+            }
+
+            ticketElement.scrollIntoView({
+
+                behavior: 'smooth',
+
+                block: 'start'
+
+            });
+
+        }
+
+        window.addEventListener(
+            'load',
+            scrollToSelectedTicket
+        );
+
+        window.addEventListener(
+            'hashchange',
+            scrollToSelectedTicket
+        );
+
+    })();
+
+</script>
 
 </body>
 </html>

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -232,8 +231,7 @@
             font-weight: bold;
         }
 
-
-        /* CHỈ BỔ SUNG NÚT XEM LỊCH SỬ YÊU CẦU THANH TOÁN */
+        /* LỊCH SỬ YÊU CẦU THANH TOÁN */
 
         .booking-summary-actions {
             display: flex;
@@ -382,9 +380,7 @@
             margin-bottom: 3px;
         }
 
-        /* ====================================
-           CHIA NHÓM CHUYẾN ĐI - CHUYẾN VỀ
-        ==================================== */
+        /* CHIA NHÓM CHUYẾN ĐI - CHUYẾN VỀ */
 
         .tickets-area {
             padding: 22px 24px 5px;
@@ -599,6 +595,102 @@
 
         .price {
             color: #b42318;
+        }
+
+        /* =====================================
+           THÔNG TIN THỜI GIAN CHECK-IN
+        ===================================== */
+
+        .checkin-box {
+            margin: 0 18px 16px;
+            padding: 14px 16px;
+            background: #f8fafc;
+            border: 1px solid #dfe6ed;
+            border-radius: 7px;
+        }
+
+        .checkin-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .checkin-title {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .checkin-status {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .checkin-status.upcoming {
+            background: #fff8e4;
+            border: 1px solid #ead795;
+            color: #79641d;
+        }
+
+        .checkin-status.open,
+        .checkin-status.completed {
+            background: #e9f7ef;
+            border: 1px solid #c5e6d2;
+            color: #17643d;
+        }
+
+        .checkin-status.closed,
+        .checkin-status.departed,
+        .checkin-status.cancelled {
+            background: #fdebed;
+            border: 1px solid #efc3c8;
+            color: #842029;
+        }
+
+        .checkin-status.unavailable {
+            background: #eef0f2;
+            border: 1px solid #d7dde1;
+            color: #59636c;
+        }
+
+        .checkin-time-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .checkin-time-item {
+            padding: 10px 12px;
+            background: white;
+            border: 1px solid #e5eaee;
+            border-radius: 5px;
+        }
+
+        .checkin-time-label {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+
+        .checkin-time-value {
+            color: var(--primary-dark);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .checkin-message {
+            margin-top: 10px;
+            color: #65717c;
+            font-size: 11px;
+            line-height: 1.6;
         }
 
         /* ĐỔI VÉ - HỦY VÉ */
@@ -965,6 +1057,10 @@
             .btn {
                 width: 100%;
             }
+
+            .checkin-time-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 390px) {
@@ -976,6 +1072,18 @@
 </head>
 
 <body>
+
+@php
+    /*
+    |--------------------------------------------------------------------------
+    | THỜI GIAN HIỆN TẠI THEO GIỜ VIỆT NAM
+    |--------------------------------------------------------------------------
+    */
+
+    $currentTime = now(
+        \App\Models\Flight::TIMEZONE
+    );
+@endphp
 
 {{-- TOP BAR --}}
 
@@ -1038,6 +1146,7 @@
 
                 <form action="{{ route('dang-xuat') }}" method="POST">
                     @csrf
+
                     <button type="submit" class="logout-btn">
                         Đăng xuất
                     </button>
@@ -1104,6 +1213,43 @@
 
     @forelse($bookings as $booking)
 
+        @php
+            /*
+             * Kiểm tra hạn thanh toán của đơn.
+             * Không tự thay đổi trạng thái trong CSDL tại View.
+             */
+
+            $bookingDeadline = null;
+
+            if (
+                $booking->payment_status === 'unpaid'
+                && $booking->booking_status === 'pending'
+                && $booking->expires_at
+            ) {
+                $bookingDeadline = $booking->expires_at
+                    ->copy()
+                    ->setTimezone(
+                        \App\Models\Flight::TIMEZONE
+                    );
+
+                foreach ($booking->tickets as $bookingTicket) {
+                    if ($bookingTicket->flight) {
+
+                        $flightDeadline =
+                            $bookingTicket->flight->bookingClosesAt();
+
+                        if ($flightDeadline->lt($bookingDeadline)) {
+                            $bookingDeadline = $flightDeadline;
+                        }
+                    }
+                }
+            }
+
+            $bookingExpired =
+                $bookingDeadline !== null
+                && $currentTime->gte($bookingDeadline);
+        @endphp
+
         <section class="booking {{ $booking->booking_status === 'cancelled' ? 'cancelled-booking' : '' }}">
 
             {{-- HEADER ĐƠN --}}
@@ -1120,6 +1266,7 @@
                 </div>
 
                 @if($booking->booking_status === 'cancelled')
+
                     <span class="payment-status cancelled">
                         {{
                             $booking->tickets->contains(
@@ -1131,21 +1278,35 @@
                     </span>
 
                 @elseif($booking->payment_status === 'paid')
+
                     <span class="payment-status paid">
                         Đã thanh toán
                     </span>
 
+                @elseif($bookingExpired)
+
+                    <span class="payment-status cancelled">
+                        Hết hạn thanh toán
+                    </span>
+
                 @else
-                    <span class="payment-status unpaid">
+
+                    <span
+                        class="payment-status unpaid"
+                        data-booking-payment-status
+                    >
                         Chưa thanh toán
                     </span>
+
                 @endif
             </div>
 
             {{-- THÔNG TIN ĐƠN --}}
 
             <div class="booking-info">
+
                 <div class="booking-info-item">
+
                     <span class="booking-info-label">
                         Ngày đặt
                     </span>
@@ -1153,21 +1314,26 @@
                     <span class="booking-info-value">
                         {{
                             $booking->created_at
+                                ->copy()
                                 ->timezone('Asia/Ho_Chi_Minh')
                                 ->format('d/m/Y H:i')
                         }}
                     </span>
+
                 </div>
 
                 <div class="booking-info-item">
+
                     <span class="booking-info-label">
                         Tổng tiền
                     </span>
 
                     <span class="total-value">
-                        {{ number_format($booking->total_amount, 0, ',', '.') }} đ
+                        {{ number_format($booking->total_amount, 0, ',', '.') }} VNĐ
                     </span>
+
                 </div>
+
             </div>
 
             {{-- THÔNG BÁO ĐƠN ĐÃ HỦY --}}
@@ -1175,23 +1341,62 @@
             @if($booking->booking_status === 'cancelled')
 
                 <div class="expired-notice">
+
                     @if($booking->tickets->contains(
                         fn($ticket) => !empty($ticket->refund_status)
                     ))
+
                         <strong>
                             Vé đã được hủy theo yêu cầu của khách hàng.
                         </strong>
 
                         Ghế đã được giải phóng.
                         Thông tin hoàn tiền được hiển thị tại từng vé.
+
                     @else
+
                         <strong>
                             Đơn đặt vé đã hết thời gian giữ ghế.
                         </strong>
 
                         Ghế của đơn này đã được giải phóng.
                         Bạn cần đặt vé mới nếu vẫn muốn chọn chuyến bay.
+
                     @endif
+
+                </div>
+
+            @elseif($bookingDeadline !== null)
+
+                <div
+                    class="expired-notice"
+                    data-booking-deadline="{{ $bookingDeadline->getTimestamp() }}"
+                    style="{{ $bookingExpired ? '' : 'background:#fffaf0;border-color:#ead795;color:#70622f;' }}"
+                >
+
+                    @if($bookingExpired)
+
+                        <strong>
+                            Đơn đặt vé đã hết hạn thanh toán.
+                        </strong>
+
+                        Không tiếp tục chuyển khoản cho đơn này.
+
+                    @else
+
+                        <strong>
+                            Hạn thanh toán:
+                            {{ $bookingDeadline->format('d/m/Y H:i:s') }}
+                        </strong>
+
+                        Thời gian giữ chỗ còn lại:
+
+                        <b data-hold-countdown>
+                            --:--
+                        </b>
+
+                    @endif
+
                 </div>
 
             @endif
@@ -1201,6 +1406,7 @@
             =========================================== --}}
 
             @php
+
                 /*
                  * Chỉ lấy vé có chuyến bay.
                  * Sắp xếp theo ngày và giờ khởi hành.
@@ -1233,6 +1439,7 @@
 
                 $outboundArrivalId =
                     $firstTicket?->flight?->arrival_airport_id;
+
             @endphp
 
             <div class="tickets-area">
@@ -1244,6 +1451,7 @@
                 @foreach($ticketGroups as $direction => $groupTickets)
 
                     @php
+
                         $representative = $groupTickets->first()->flight;
 
                         $isOutboundGroup =
@@ -1267,6 +1475,7 @@
                                     ? 'CHUYẾN VỀ'
                                     : 'CHẶNG BAY KHÁC'
                             );
+
                     @endphp
 
                     {{-- NHÓM CHUYẾN --}}
@@ -1276,6 +1485,7 @@
                         <div class="flight-leg-heading">
 
                             <div>
+
                                 <div class="flight-leg-title">
                                     {{ $groupTitle }}
                                 </div>
@@ -1285,6 +1495,7 @@
                                     →
                                     {{ $representative->arrivalAirport->city }}
                                 </div>
+
                             </div>
 
                             <span class="flight-leg-count">
@@ -1297,13 +1508,142 @@
 
                         @foreach($groupTickets as $ticket)
 
-                            <div class="ticket">
+                            @php
+
+                                /*
+                                |--------------------------------------------------------------------------
+                                | THỜI GIAN CHUYẾN BAY VÀ CHECK-IN
+                                |--------------------------------------------------------------------------
+                                */
+
+                                $departureAt =
+                                    $ticket->flight->departureDateTime();
+
+                                $arrivalAt =
+                                    $ticket->flight->arrivalDateTime();
+
+                                $checkInOpensAt =
+                                    $ticket->flight->checkInOpensAt();
+
+                                $checkInClosesAt =
+                                    $ticket->flight->checkInClosesAt();
+
+                                $isDeparted =
+                                    $currentTime->gte($departureAt);
+
+                                /*
+                                 * Kiểm tra điều kiện của từng vé.
+                                 */
+
+                                $canManageTicket =
+                                    $booking->payment_status === 'paid'
+                                    && $booking->booking_status === 'confirmed'
+                                    && $ticket->ticket_status === 'active'
+                                    && !$isDeparted;
+
+                                $canCheckInTicket =
+                                    $booking->payment_status === 'paid'
+                                    && $booking->booking_status === 'confirmed'
+                                    && $ticket->ticket_status === 'active';
+
+                                /*
+                                 * Chỉ tính trạng thái để hiển thị.
+                                 * Không cập nhật ticket_status trong CSDL.
+                                 */
+
+                                $checkInState = 'unavailable';
+
+                                $checkInText =
+                                    'Chưa đủ điều kiện check-in';
+
+                                $checkInMessage =
+                                    'Vui lòng hoàn tất thanh toán để sử dụng vé.';
+
+                                if (
+                                    $ticket->ticket_status === 'cancelled'
+                                    || $booking->booking_status === 'cancelled'
+                                ) {
+
+                                    $checkInState = 'cancelled';
+
+                                    $checkInText = 'Vé đã hủy';
+
+                                    $checkInMessage =
+                                        'Vé này không còn hiệu lực check-in.';
+
+                                } elseif (
+                                    $ticket->ticket_status === 'used'
+                                ) {
+
+                                    $checkInState = 'completed';
+
+                                    $checkInText = 'Đã check-in';
+
+                                    $checkInMessage =
+                                        'Hành khách đã được nhân viên kiểm tra vé.';
+
+                                } elseif ($canCheckInTicket) {
+
+                                    if ($currentTime->gte($departureAt)) {
+
+                                        $checkInState = 'departed';
+
+                                        $checkInText =
+                                            'Đã đến giờ khởi hành';
+
+                                        $checkInMessage =
+                                            'Đã qua thời gian thực hiện check-in cho chuyến bay này.';
+
+                                    } elseif (
+                                        $currentTime->gte($checkInClosesAt)
+                                    ) {
+
+                                        $checkInState = 'closed';
+
+                                        $checkInText =
+                                            'Quá hạn check-in';
+
+                                        $checkInMessage =
+                                            'Quầy check-in đã đóng. Vui lòng liên hệ bộ phận hỗ trợ.';
+
+                                    } elseif (
+                                        $currentTime->gte($checkInOpensAt)
+                                    ) {
+
+                                        $checkInState = 'open';
+
+                                        $checkInText =
+                                            'Đang mở check-in';
+
+                                        $checkInMessage =
+                                            'Vui lòng đến quầy check-in để nhân viên xác thực trước giờ đóng check-in.';
+
+                                    } else {
+
+                                        $checkInState = 'upcoming';
+
+                                        $checkInText =
+                                            'Chưa mở check-in';
+
+                                        $checkInMessage =
+                                            'Vui lòng có mặt tại sân bay trước thời gian đóng check-in.';
+
+                                    }
+                                }
+
+                            @endphp
+
+                            <div
+                                class="ticket"
+                                data-flight-departure="{{ $departureAt->getTimestamp() }}"
+                            >
 
                                 {{-- MÃ VÉ VÀ HẠNG GHẾ --}}
 
                                 <div class="ticket-top">
 
                                     <div>
+
                                         <div class="ticket-code-label">
                                             Mã vé
                                         </div>
@@ -1311,16 +1651,21 @@
                                         <div class="ticket-code">
                                             {{ $ticket->ticket_code }}
                                         </div>
+
                                     </div>
 
                                     @if($ticket->seat_class === 'vip')
+
                                         <span class="seat-class vip">
                                             VIP
                                         </span>
+
                                     @else
+
                                         <span class="seat-class economy">
                                             PHỔ THÔNG
                                         </span>
+
                                     @endif
 
                                 </div>
@@ -1330,56 +1675,45 @@
                                 <div class="route">
 
                                     <div class="airport">
+
                                         <div class="airport-city">
                                             {{ $ticket->flight->departureAirport->city }}
                                         </div>
 
                                         <div class="airport-date">
-                                            {{
-                                                $ticket->flight->flight_date
-                                                    ->format('d/m/Y')
-                                            }}
+                                            {{ $departureAt->format('d/m/Y') }}
                                         </div>
 
                                         <div class="airport-time">
-                                            {{
-                                                substr(
-                                                    $ticket->flight->departure_time,
-                                                    0,
-                                                    5
-                                                )
-                                            }}
+                                            {{ $departureAt->format('H:i') }}
                                         </div>
+
                                     </div>
 
                                     <div class="route-line">
+
                                         <div class="line"></div>
+
                                         <span>
                                             {{ $ticket->flight->flight_code }}
                                         </span>
+
                                     </div>
 
                                     <div class="airport">
+
                                         <div class="airport-city">
                                             {{ $ticket->flight->arrivalAirport->city }}
                                         </div>
 
                                         <div class="airport-date">
-                                            {{
-                                                $ticket->flight->flight_date
-                                                    ->format('d/m/Y')
-                                            }}
+                                            {{ $arrivalAt->format('d/m/Y') }}
                                         </div>
 
                                         <div class="airport-time">
-                                            {{
-                                                substr(
-                                                    $ticket->flight->arrival_time,
-                                                    0,
-                                                    5
-                                                )
-                                            }}
+                                            {{ $arrivalAt->format('H:i') }}
                                         </div>
+
                                     </div>
 
                                 </div>
@@ -1389,6 +1723,7 @@
                                 <div class="ticket-details">
 
                                     <div class="ticket-detail">
+
                                         <span class="ticket-detail-label">
                                             Hành khách
                                         </span>
@@ -1396,9 +1731,11 @@
                                         <span class="ticket-detail-value">
                                             {{ $ticket->passenger_name }}
                                         </span>
+
                                     </div>
 
                                     <div class="ticket-detail">
+
                                         <span class="ticket-detail-label">
                                             Chuyến bay
                                         </span>
@@ -1406,9 +1743,11 @@
                                         <span class="ticket-detail-value">
                                             {{ $ticket->flight->flight_code }}
                                         </span>
+
                                     </div>
 
                                     <div class="ticket-detail">
+
                                         <span class="ticket-detail-label">
                                             Ghế
                                         </span>
@@ -1416,9 +1755,11 @@
                                         <span class="ticket-detail-value seat-number">
                                             {{ $ticket->flightSeat->seat_number }}
                                         </span>
+
                                     </div>
 
                                     <div class="ticket-detail">
+
                                         <span class="ticket-detail-label">
                                             Giá vé
                                         </span>
@@ -1431,25 +1772,35 @@
                                                     ',',
                                                     '.'
                                                 )
-                                            }} đ
+                                            }} VNĐ
                                         </span>
+
                                     </div>
 
                                     <div class="ticket-detail">
+
                                         <span class="ticket-detail-label">
                                             Hành lý ký gửi
                                         </span>
 
                                         <span class="ticket-detail-value">
+
                                             @if((int) $ticket->baggage_weight > 0)
+
                                                 {{ (int) $ticket->baggage_weight }} kg
+
                                             @else
+
                                                 Không mua thêm
+
                                             @endif
+
                                         </span>
+
                                     </div>
 
                                     <div class="ticket-detail">
+
                                         <span class="ticket-detail-label">
                                             Phí hành lý
                                         </span>
@@ -1462,8 +1813,74 @@
                                                     ',',
                                                     '.'
                                                 )
-                                            }} đ
+                                            }} VNĐ
                                         </span>
+
+                                    </div>
+
+                                </div>
+
+                                {{-- =====================================
+                                     THÔNG TIN CHECK-IN TỪNG VÉ
+                                ===================================== --}}
+
+                                <div
+                                    class="checkin-box"
+                                    data-checkin-box
+                                    data-checkin-eligible="{{ $canCheckInTicket ? '1' : '0' }}"
+                                    data-checkin-open="{{ $checkInOpensAt->getTimestamp() }}"
+                                    data-checkin-close="{{ $checkInClosesAt->getTimestamp() }}"
+                                    data-checkin-departure="{{ $departureAt->getTimestamp() }}"
+                                >
+
+                                    <div class="checkin-header">
+
+                                        <span class="checkin-title">
+                                            Thông tin check-in
+                                        </span>
+
+                                        <span
+                                            class="checkin-status {{ $checkInState }}"
+                                            data-checkin-status
+                                        >
+                                            {{ $checkInText }}
+                                        </span>
+
+                                    </div>
+
+                                    <div class="checkin-time-grid">
+
+                                        <div class="checkin-time-item">
+
+                                            <span class="checkin-time-label">
+                                                Thời gian mở check-in
+                                            </span>
+
+                                            <span class="checkin-time-value">
+                                                {{ $checkInOpensAt->format('H:i - d/m/Y') }}
+                                            </span>
+
+                                        </div>
+
+                                        <div class="checkin-time-item">
+
+                                            <span class="checkin-time-label">
+                                                Thời gian đóng check-in
+                                            </span>
+
+                                            <span class="checkin-time-value">
+                                                {{ $checkInClosesAt->format('H:i - d/m/Y') }}
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div
+                                        class="checkin-message"
+                                        data-checkin-message
+                                    >
+                                        {{ $checkInMessage }}
                                     </div>
 
                                 </div>
@@ -1483,7 +1900,7 @@
                                                     ',',
                                                     '.'
                                                 )
-                                            }} đ
+                                            }} VNĐ
                                         </strong>
 
                                         <p>
@@ -1505,11 +1922,17 @@
                                             Trạng thái:
 
                                             @if($ticket->refund_status === 'refunded')
-                                                <strong>Đã hoàn tiền</strong>
+
+                                                <strong>
+                                                    Đã hoàn tiền
+                                                </strong>
+
                                             @else
+
                                                 <strong>
                                                     Chờ Admin xác nhận hoàn tiền
                                                 </strong>
+
                                             @endif
                                         </p>
 
@@ -1520,15 +1943,6 @@
                                 {{-- ====================================
                                      ĐỔI VÉ - HỦY VÉ TỪNG HÀNH KHÁCH
                                 ==================================== --}}
-
-                                @php
-                                    $canManageTicket =
-                                        $booking->payment_status === 'paid'
-                                        && $booking->booking_status === 'confirmed'
-                                        && $ticket->ticket_status === 'active'
-                                        && !$ticket->flight->flight_date
-                                            ->isBefore(now()->startOfDay());
-                                @endphp
 
                                 @if($canManageTicket)
 
@@ -1548,7 +1962,10 @@
 
                                         </div>
 
-                                        <div class="ticket-action-links">
+                                        <div
+                                            class="ticket-action-links"
+                                            data-ticket-manage-actions
+                                        >
 
                                             <a
                                                 href="{{ route(
@@ -1572,6 +1989,15 @@
 
                                         </div>
 
+                                        <span
+                                            class="ticket-action-notice"
+                                            data-ticket-departed-notice
+                                            style="display:none;"
+                                        >
+                                            Đã đến giờ khởi hành.
+                                            Không thể đổi hoặc hủy vé.
+                                        </span>
+
                                     </div>
 
                                 @elseif(
@@ -1582,6 +2008,7 @@
                                     <div class="ticket-actions">
 
                                         <div class="ticket-owner">
+
                                             <span class="ticket-owner-label">
                                                 Hành khách
                                             </span>
@@ -1591,6 +2018,7 @@
                                                 — Ghế
                                                 {{ $ticket->flightSeat->seat_number }}
                                             </span>
+
                                         </div>
 
                                         <span class="ticket-action-notice">
@@ -1604,6 +2032,7 @@
                                     <div class="ticket-actions">
 
                                         <div class="ticket-owner">
+
                                             <span class="ticket-owner-label">
                                                 Hành khách
                                             </span>
@@ -1611,10 +2040,38 @@
                                             <span class="ticket-owner-name">
                                                 {{ $ticket->passenger_name }}
                                             </span>
+
                                         </div>
 
                                         <span class="ticket-action-notice">
                                             Vé đã sử dụng
+                                        </span>
+
+                                    </div>
+
+                                @elseif(
+                                    $isDeparted
+                                    && $ticket->ticket_status === 'active'
+                                    && $booking->payment_status === 'paid'
+                                )
+
+                                    <div class="ticket-actions">
+
+                                        <div class="ticket-owner">
+
+                                            <span class="ticket-owner-label">
+                                                Hành khách
+                                            </span>
+
+                                            <span class="ticket-owner-name">
+                                                {{ $ticket->passenger_name }}
+                                            </span>
+
+                                        </div>
+
+                                        <span class="ticket-action-notice">
+                                            Đã đến giờ khởi hành.
+                                            Không thể đổi hoặc hủy vé.
                                         </span>
 
                                     </div>
@@ -1634,16 +2091,19 @@
             {{-- TÍNH TỔNG TIỀN --}}
 
             @php
+
                 $bookingTicketTotal =
                     (float) $booking->tickets->sum('price');
 
                 $bookingBaggageTotal =
                     (float) $booking->tickets->sum('baggage_price');
+
             @endphp
 
             <div class="cost-summary">
 
                 <div class="cost-summary-row">
+
                     <span class="cost-summary-label">
                         Tổng giá vé
                     </span>
@@ -1656,11 +2116,13 @@
                                 ',',
                                 '.'
                             )
-                        }} đ
+                        }} VNĐ
                     </span>
+
                 </div>
 
                 <div class="cost-summary-row">
+
                     <span class="cost-summary-label">
                         Tổng phí hành lý
                     </span>
@@ -1673,11 +2135,13 @@
                                 ',',
                                 '.'
                             )
-                        }} đ
+                        }} VNĐ
                     </span>
+
                 </div>
 
                 <div class="cost-summary-row total">
+
                     <span class="cost-summary-label">
                         Tổng đơn
                     </span>
@@ -1690,8 +2154,9 @@
                                 ',',
                                 '.'
                             )
-                        }} đ
+                        }} VNĐ
                     </span>
+
                 </div>
 
             </div>
@@ -1724,6 +2189,12 @@
                         Xem vé điện tử
                     </a>
 
+                @elseif($bookingExpired)
+
+                    <span class="cancelled-text">
+                        Đơn đã hết hạn thanh toán.
+                    </span>
+
                 @else
 
                     <a
@@ -1732,9 +2203,18 @@
                             $booking->id
                         ) }}"
                         class="btn btn-pay"
+                        data-continue-payment
                     >
                         Tiếp tục thanh toán
                     </a>
+
+                    <span
+                        class="cancelled-text"
+                        data-payment-expired-message
+                        style="display:none;"
+                    >
+                        Đơn đã hết hạn thanh toán.
+                    </span>
 
                 @endif
 
@@ -1771,12 +2251,14 @@
     @endforelse
 
     <div class="bottom-actions">
+
         <a
             href="{{ route('trang-chu') }}"
             class="back-button"
         >
             ← Quay lại trang chủ
         </a>
+
     </div>
 
 </main>
@@ -1784,6 +2266,7 @@
 {{-- FOOTER --}}
 
 <footer>
+
     <div class="footer-logo">
         Viet<span>jet</span>
     </div>
@@ -1791,7 +2274,347 @@
     <p>
         Website đặt vé máy bay tích hợp nhận diện khuôn mặt.
     </p>
+
 </footer>
+
+{{-- ==============================================
+     CẬP NHẬT TRẠNG THÁI THEO THỜI GIAN THỰC
+============================================== --}}
+
+<script>
+
+    (function () {
+
+        /*
+        |--------------------------------------------------------------------------
+        | LẤY THỜI GIAN TỪ MÁY CHỦ
+        |--------------------------------------------------------------------------
+        */
+
+        const serverNow =
+            {{ $currentTime->getTimestamp() }} * 1000;
+
+        const startedAt = performance.now();
+
+        function currentServerTime() {
+
+            return serverNow
+                + (performance.now() - startedAt);
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | CẬP NHẬT TRẠNG THÁI CHECK-IN
+        |--------------------------------------------------------------------------
+        |
+        | Chỉ thay đổi giao diện.
+        | Không cập nhật CSDL.
+        | Không thực hiện xác thực hành khách.
+        |
+        */
+
+        function updateCheckInStatus() {
+
+            const now = currentServerTime();
+
+            document.querySelectorAll(
+                '[data-checkin-box]'
+            ).forEach(function (box) {
+
+                /*
+                 * Vé đã hủy, đã check-in hoặc chưa thanh toán
+                 * không tự thay đổi trạng thái theo giờ.
+                 */
+
+                if (
+                    box.dataset.checkinEligible !== '1'
+                ) {
+
+                    return;
+
+                }
+
+                const opensAt =
+                    Number(box.dataset.checkinOpen) * 1000;
+
+                const closesAt =
+                    Number(box.dataset.checkinClose) * 1000;
+
+                const departureAt =
+                    Number(box.dataset.checkinDeparture) * 1000;
+
+                const status = box.querySelector(
+                    '[data-checkin-status]'
+                );
+
+                const message = box.querySelector(
+                    '[data-checkin-message]'
+                );
+
+                if (!status || !message) {
+
+                    return;
+
+                }
+
+                let state;
+                let text;
+                let description;
+
+                if (now >= departureAt) {
+
+                    state = 'departed';
+
+                    text =
+                        'Đã đến giờ khởi hành';
+
+                    description =
+                        'Đã qua thời gian thực hiện check-in cho chuyến bay này.';
+
+                } else if (now >= closesAt) {
+
+                    state = 'closed';
+
+                    text =
+                        'Quá hạn check-in';
+
+                    description =
+                        'Quầy check-in đã đóng. Vui lòng liên hệ bộ phận hỗ trợ.';
+
+                } else if (now >= opensAt) {
+
+                    state = 'open';
+
+                    text =
+                        'Đang mở check-in';
+
+                    description =
+                        'Vui lòng đến quầy check-in để nhân viên xác thực trước giờ đóng check-in.';
+
+                } else {
+
+                    state = 'upcoming';
+
+                    text =
+                        'Chưa mở check-in';
+
+                    description =
+                        'Vui lòng có mặt tại sân bay trước thời gian đóng check-in.';
+
+                }
+
+                status.className =
+                    'checkin-status ' + state;
+
+                status.textContent = text;
+
+                message.textContent = description;
+
+            });
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | KHÓA NÚT ĐỔI VÉ - HỦY VÉ KHI ĐẾN GIỜ BAY
+        |--------------------------------------------------------------------------
+        */
+
+        function updateTicketActions() {
+
+            const now = currentServerTime();
+
+            document.querySelectorAll(
+                '[data-flight-departure]'
+            ).forEach(function (ticket) {
+
+                const departureAt =
+                    Number(ticket.dataset.flightDeparture) * 1000;
+
+                if (now < departureAt) {
+
+                    return;
+
+                }
+
+                const actions = ticket.querySelector(
+                    '[data-ticket-manage-actions]'
+                );
+
+                const notice = ticket.querySelector(
+                    '[data-ticket-departed-notice]'
+                );
+
+                if (actions) {
+
+                    actions.style.display = 'none';
+
+                }
+
+                if (notice) {
+
+                    notice.style.display = 'inline';
+
+                }
+
+            });
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | ĐỒNG HỒ GIỮ CHỖ TẠI LỊCH SỬ VÉ
+        |--------------------------------------------------------------------------
+        */
+
+        function updateBookingDeadlines() {
+
+            const now = currentServerTime();
+
+            document.querySelectorAll(
+                '[data-booking-deadline]'
+            ).forEach(function (box) {
+
+                const deadline =
+                    Number(box.dataset.bookingDeadline) * 1000;
+
+                const remaining =
+                    deadline - now;
+
+                const booking = box.closest(
+                    '.booking'
+                );
+
+                const countdown = box.querySelector(
+                    '[data-hold-countdown]'
+                );
+
+                if (remaining <= 0) {
+
+                    box.style.background = '#fff5f5';
+
+                    box.style.borderColor = '#f0c8cb';
+
+                    box.style.color = '#8d2830';
+
+                    box.innerHTML =
+                        '<strong>Đơn đặt vé đã hết hạn thanh toán.</strong>'
+                        + 'Không tiếp tục chuyển khoản cho đơn này.';
+
+                    if (booking) {
+
+                        const payButton =
+                            booking.querySelector(
+                                '[data-continue-payment]'
+                            );
+
+                        const expiredMessage =
+                            booking.querySelector(
+                                '[data-payment-expired-message]'
+                            );
+
+                        const paymentStatus =
+                            booking.querySelector(
+                                '[data-booking-payment-status]'
+                            );
+
+                        if (payButton) {
+
+                            payButton.style.display =
+                                'none';
+
+                        }
+
+                        if (expiredMessage) {
+
+                            expiredMessage.style.display =
+                                'inline';
+
+                        }
+
+                        if (paymentStatus) {
+
+                            paymentStatus.className =
+                                'payment-status cancelled';
+
+                            paymentStatus.textContent =
+                                'Hết hạn thanh toán';
+
+                        }
+
+                    }
+
+                    box.removeAttribute(
+                        'data-booking-deadline'
+                    );
+
+                    return;
+
+                }
+
+                const totalSeconds = Math.ceil(
+                    remaining / 1000
+                );
+
+                const minutes = String(
+                    Math.floor(totalSeconds / 60)
+                ).padStart(2, '0');
+
+                const seconds = String(
+                    totalSeconds % 60
+                ).padStart(2, '0');
+
+                if (countdown) {
+
+                    countdown.textContent =
+                        minutes + ':' + seconds;
+
+                }
+
+            });
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | CẬP NHẬT GIAO DIỆN
+        |--------------------------------------------------------------------------
+        */
+
+        function updateAllTimeStatuses() {
+
+            updateCheckInStatus();
+
+            updateTicketActions();
+
+            updateBookingDeadlines();
+
+        }
+
+        updateAllTimeStatuses();
+
+        setInterval(
+            updateAllTimeStatuses,
+            1000
+        );
+
+        document.addEventListener(
+            'visibilitychange',
+            function () {
+
+                if (!document.hidden) {
+
+                    updateAllTimeStatuses();
+
+                }
+
+            }
+        );
+
+    })();
+
+</script>
 
 </body>
 </html>

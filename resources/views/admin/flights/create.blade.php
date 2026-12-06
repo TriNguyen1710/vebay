@@ -1084,6 +1084,8 @@
 
                 <div class="form-body">
 
+    @include('admin.flights.partials.flight-time')
+
                     @if($errors->any())
 
                         <div class="error-box">
