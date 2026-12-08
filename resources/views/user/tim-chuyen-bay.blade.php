@@ -563,8 +563,8 @@
 <div class="top-bar">
     <div class="top-bar-inner">
         <div class="top-bar-group">
-            <span>Đặt vé máy bay trực tuyến</span>
-            <span>Hỗ trợ: 1900 6868</span>
+            <!-- <span>Đặt vé máy bay trực tuyến</span>
+            <span>Hỗ trợ: 1900 6868</span> -->
         </div>
         <div class="top-bar-group">
             @auth
