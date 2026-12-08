@@ -321,7 +321,7 @@
 <header class="header">
     <div class="header-inner">
         <a href="{{ route('trang-chu') }}" class="logo">
-            Viet<span>jet</span>
+            Viet<span>Jet</span>
         </a>
 
         <a href="{{ route('ticket.change.flight', $ticket->id) }}" class="back">

@@ -988,7 +988,7 @@
             href="{{ route('trang-chu') }}"
             class="logo"
         >
-            Viet<span>jet</span>
+            Viet<span>Jet</span>
         </a>
 
         <div class="header-right">

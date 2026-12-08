@@ -758,6 +758,220 @@
                 grid-template-columns: 1fr;
             }
         }
+
+/* =========================================
+   ĐỒNG BỘ HEADER - NAVBAR VIETJET
+========================================= */
+
+/* THANH THÔNG TIN TRÊN CÙNG */
+
+.top-bar {
+    background: #00294f;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.top-bar-inner {
+    max-width: 1240px;
+    min-height: 36px;
+    margin: auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.top-left,
+.top-right,
+.top-group,
+.top-bar-group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.top-bar a {
+    color: #ffffff;
+    opacity: 1;
+    text-decoration: none;
+}
+
+.top-bar a:hover {
+    color: #f4b400;
+}
+
+/* HEADER */
+
+.header {
+    background: #ffffff;
+    border-bottom: none;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+/* THANH MENU */
+
+.navbar {
+    max-width: 1240px;
+    min-height: 76px;
+    margin: auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+/* LOGO VIETJET */
+
+.navbar .logo {
+    color: #003b70;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.navbar .logo span {
+    color: #f4b400;
+}
+
+/* DANH SÁCH CHỨC NĂNG */
+
+.navbar .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* TRANG CHỦ - ĐẶT VÉ - LỊCH SỬ VÉ
+   THÔNG BÁO - LIÊN HỆ */
+
+.navbar .nav-link {
+    display: inline-block;
+    color: #293241;
+    padding: 27px 13px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+/* HIỆU ỨNG KHI RÊ CHUỘT
+   VÀ TRANG ĐANG ĐƯỢC CHỌN */
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #003b70;
+    border-bottom-color: #f4b400;
+}
+
+/* KHU VỰC TÀI KHOẢN */
+
+.navbar .nav-actions,
+.navbar .user-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* TÊN KHÁCH HÀNG */
+
+.navbar .user-name {
+    color: #003b70;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* NÚT ĐĂNG NHẬP VÀ ĐĂNG KÝ */
+
+.navbar .btn-login,
+.navbar .btn-register {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    min-height: 0;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.5;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.navbar .btn-login {
+    border: 1px solid #003b70;
+    background: #ffffff;
+    color: #003b70;
+}
+
+.navbar .btn-register {
+    border: 1px solid #003b70;
+    background: #003b70;
+    color: #ffffff;
+}
+
+/* NÚT ĐĂNG XUẤT */
+
+.navbar .logout-btn {
+    padding: 9px 13px;
+    border: none;
+    border-radius: 7px;
+    background: #e2231a;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.navbar .logout-btn:hover {
+    background: #bf1c14;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .navbar .nav-menu {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .top-bar {
+        display: none;
+    }
+
+    .navbar {
+        min-height: 65px;
+        gap: 12px;
+    }
+
+    .navbar .logo {
+        font-size: 24px;
+    }
+
+    .navbar .user-name {
+        display: none;
+    }
+
+    .navbar .btn-login,
+    .navbar .btn-register {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+}
+
     </style>
 </head>
 

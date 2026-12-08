@@ -11,7 +11,7 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Thêm sân bay - SkyGo Admin</title>
+    <title>Thêm sân bay - Vietjet Admin</title>
 
     <style>
         * {

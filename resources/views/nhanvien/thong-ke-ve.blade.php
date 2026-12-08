@@ -1139,7 +1139,7 @@
             <footer class="footer">
 
                 <span>
-                    SkyGo Airport Operations
+                    Airport Operations
                 </span>
 
                 <span>

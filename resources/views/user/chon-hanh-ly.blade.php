@@ -821,7 +821,7 @@
         <nav class="navbar">
 
             <a href="{{ route('trang-chu') }}" class="brand">
-                Viet<span>jet</span>
+                Viet<span>Jet</span>
             </a>
 
             <div class="nav-menu">
@@ -1512,7 +1512,7 @@
 <footer class="site-footer">
 
     <div class="footer-logo">
-        Viet<span>jet</span>
+        Viet<span>Jet</span>
     </div>
 
     <p>
