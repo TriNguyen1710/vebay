@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CustomerPasswordController;
 use App\Http\Controllers\FlightSearchController;
 use App\Http\Controllers\SeatSelectionController;
 use App\Http\Controllers\PassengerController;
@@ -51,6 +52,35 @@ Route::post(
     [AuthController::class, 'login']
 )->name('dang-nhap.xu-ly');
 
+/*
+|--------------------------------------------------------------------------
+| QUÊN MẬT KHẨU KHÁCH HÀNG VÀ NHÂN VIÊN
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/quen-mat-khau',
+    [CustomerPasswordController::class, 'showForgotPassword']
+)->name('password.request');
+
+Route::post(
+    '/quen-mat-khau',
+    [CustomerPasswordController::class, 'sendResetLink']
+)
+    ->middleware('throttle:5,1')
+    ->name('password.email');
+
+Route::get(
+    '/dat-lai-mat-khau/{token}',
+    [CustomerPasswordController::class, 'showResetPassword']
+)->name('password.reset');
+
+Route::post(
+    '/dat-lai-mat-khau',
+    [CustomerPasswordController::class, 'resetPassword']
+)
+    ->middleware('throttle:5,1')
+    ->name('password.update');
 Route::post(
     '/dang-nhap-tai-cho',
     [AuthController::class, 'loginInline']

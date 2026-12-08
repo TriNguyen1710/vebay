@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -32,7 +31,6 @@
             flex-shrink: 0;
         }
 
-        /* KHUNG MENU: CÙNG KÍCH THƯỚC TRANG CHỦ ADMIN */
         .sidebar {
             position: fixed;
             top: 0;
@@ -930,6 +928,7 @@
 {{-- MENU ADMIN --}}
 
 <aside class="sidebar">
+
     <a class="logo" href="{{ route('admin.trang-chu') }}">
         Viet<span>jet</span>
     </a>
@@ -958,6 +957,7 @@
                 </span>
 
                 <span>{{ $menuName }}</span>
+
             </a>
 
         @endforeach
@@ -982,6 +982,7 @@
         </form>
 
     </div>
+
 </aside>
 
 <div class="page">
@@ -991,6 +992,7 @@
     <header class="topbar">
 
         <div>
+
             <strong class="topbar-title">
                 VietJet Administration
             </strong>
@@ -998,36 +1000,20 @@
             <small>
                 Kiểm tra và đối soát yêu cầu thanh toán của khách hàng
             </small>
-        </div>
-
-        <div class="buttons">
-
-            <a
-                class="button secondary"
-                href="{{ route('admin.bookings.index') }}"
-            >
-                <svg class="icon" aria-hidden="true">
-                    <use href="#pr-ticket"></use>
-                </svg>
-
-                Quản lý vé
-            </a>
-
-            <a
-                class="button"
-                href="{{ route('admin.payment-reviews.index') }}"
-            >
-                <svg class="icon" aria-hidden="true">
-                    <use href="#pr-payment"></use>
-                </svg>
-
-                Đối soát thanh toán
-            </a>
 
         </div>
 
-        @include('admin.partials.notifications')
-</header>
+        <div style="display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-shrink:0;">
+
+            @include('admin.partials.notifications')
+
+            <span style="padding:7px 11px;border:1px solid #cbdce7;border-radius:5px;background:#edf5fb;color:#003b70;font-size:10px;font-weight:bold;white-space:nowrap;">
+                ADMIN
+            </span>
+
+        </div>
+
+    </header>
 
     <main class="content">
 
@@ -1486,9 +1472,7 @@
 
             <div class="grid">
 
-                {{-- ============================================= --}}
-                {{-- HÓA ĐƠN KHÁCH GỬI - PHẦN ĐÃ SỬA HIỂN THỊ ẢNH --}}
-                {{-- ============================================= --}}
+                {{-- HÓA ĐƠN KHÁCH GỬI --}}
 
                 <section class="card">
 
@@ -1538,8 +1522,6 @@
 
                     @else
 
-                        {{-- Thông báo khi không đọc được ảnh --}}
-
                         <div
                             class="notice"
                             style="text-align: center;"
@@ -1578,9 +1560,7 @@
 
                 </section>
 
-                {{-- ============================================= --}}
-                {{-- THÔNG TIN THANH TOÁN - GIỮ NGUYÊN --}}
-                {{-- ============================================= --}}
+                {{-- THÔNG TIN THANH TOÁN --}}
 
                 <section class="card">
 
@@ -1721,7 +1701,7 @@
                                     <use href="#pr-ticket"></use>
                                 </svg>
 
-                                Xem đơn vé
+                                Xem đơn đặt vé
 
                             </a>
 
@@ -1837,9 +1817,7 @@
 
             </div>
 
-            {{-- ============================================= --}}
-            {{-- VÉ TRONG ĐƠN - GIỮ NGUYÊN --}}
-            {{-- ============================================= --}}
+            {{-- VÉ TRONG ĐƠN --}}
 
             @if($booking)
 
@@ -1951,9 +1929,7 @@
 
             @endif
 
-            {{-- ============================================= --}}
-            {{-- DUYỆT VÀ TỪ CHỐI THANH TOÁN - GIỮ NGUYÊN --}}
-            {{-- ============================================= --}}
+            {{-- DUYỆT VÀ TỪ CHỐI THANH TOÁN --}}
 
             @if($review->status === 'pending')
 

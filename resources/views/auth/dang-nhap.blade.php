@@ -619,6 +619,28 @@
 
         }
 
+/* QUÊN MẬT KHẨU */
+
+.forgot-password {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -5px;
+    margin-bottom: 18px;
+}
+
+.forgot-password a {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.forgot-password a:hover {
+    color: var(--primary-soft);
+    text-decoration: underline;
+}
+
+
     </style>
 
 </head>
@@ -865,7 +887,18 @@
                     </div>
 
                 </div>
+<div class="forgot-password"
+     style="flex-direction: column; align-items: flex-end; gap: 4px;">
 
+    <a href="{{ route('password.request') }}">
+        Quên mật khẩu?
+    </a>
+
+    <span style="font-size: 11px; color: #788797;">
+        (Chỉ dành cho khách hàng và nhân viên)
+    </span>
+
+</div>
 
                 <button
                     type="submit"
